@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { unroll } from './unroll'
-import { Portrait } from './Portraits'
 import { rng } from './random'
 import { GAME, MONARCHS } from './monarchLore'
 
@@ -80,8 +79,7 @@ function Scroll({ m, onClose }) {
   return (
     <motion.article className="monarch-scroll mt-6" {...unroll} style={{ ...unroll.style, '--trim': m.colors.trim, '--cloth': m.colors.cloth }}>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="portrait-frame" style={{ '--trim': m.colors.trim }}><Portrait id={m.id} size={150} /></div>
-        <div className="min-w-0 flex-1">
+        <div>
           <h2 className="font-display text-3xl font-bold text-[#2b1d12]">{m.name}</h2>
           <p className="font-display text-sm tracking-[0.2em] text-[#6b4a2b]">{m.title.toUpperCase()}</p>
           <p className="mt-1 text-lg italic text-[#5a4330]">{m.realm} · the crown: <b>{m.crown}</b></p>

@@ -787,7 +787,3 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
 
 /* The banner's cloth ripples in a breeze while you hover it */
 .banner.active .banner-cloth { filter: url(#cloth-wave); }
-
-/* Monarch portraits, in an oval frame of their trim */
-.portrait-frame { flex-shrink: 0; padding: 5px; border-radius: 50%; background: var(--trim); box-shadow: 0 0 0 2px #3b2416, 0 10px 24px rgb(60 40 20 / 0.35); }
-.portrait-frame .portrait { border-radius: 50%; }
