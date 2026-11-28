@@ -3,7 +3,8 @@
 //   title   what the record is called on the jukebox
 //   url     the Spotify link
 export const RECORDS = [
-  // { title: 'Grove nights', url: 'https://open.spotify.com/playlist/…' },
+  { title: 'A medley of my likes', url: 'https://open.spotify.com/playlist/1tDcXmzlr4BKEQBVgd8fyl' },
+  // { title: 'Another record', url: 'https://open.spotify.com/playlist/…' },
 ]
 
 // 'https://open.spotify.com/intl-es/playlist/abc123?si=…' → 'spotify:playlist:abc123'
