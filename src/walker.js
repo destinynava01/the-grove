@@ -2,22 +2,16 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { reducedMotion } from './travelerLook'
 
 // The traveler walks along a winding path (an SVG <path>), so where they are is just how far along it they've gone.
-export const HOME_Y = 104
 const KEY_SPEED = 300 // pixels a second when walking with the keys
 
-// Turns a list of points into a path with rounded corners
-export function roundedPath(pts, radius) {
+// A smooth curve through a list of points (Catmull-Rom, drawn as cubic Béziers)
+export function smoothPath(pts) {
   let d = `M${pts[0].x} ${pts[0].y}`
-  for (let i = 1; i < pts.length - 1; i++) {
-    const [a, b, c] = [pts[i - 1], pts[i], pts[i + 1]]
-    const l1 = Math.hypot(b.x - a.x, b.y - a.y)
-    const l2 = Math.hypot(c.x - b.x, c.y - b.y)
-    if (!l1 || !l2) continue
-    const r = Math.min(radius, l1 / 2, l2 / 2)
-    d += ` L${b.x + ((a.x - b.x) * r) / l1} ${b.y + ((a.y - b.y) * r) / l1} Q${b.x} ${b.y} ${b.x + ((c.x - b.x) * r) / l2} ${b.y + ((c.y - b.y) * r) / l2}`
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [p0, p1, p2, p3] = [pts[i - 1] ?? pts[i], pts[i], pts[i + 1], pts[i + 2] ?? pts[i + 1]]
+    d += ` C${p1.x + (p2.x - p0.x) / 6} ${p1.y + (p2.y - p0.y) / 6} ${p2.x - (p3.x - p1.x) / 6} ${p2.y - (p3.y - p1.y) / 6} ${p2.x} ${p2.y}`
   }
-  const z = pts[pts.length - 1]
-  return `${d} L${z.x} ${z.y}`
+  return d
 }
 
 export function usePathWalker(pathRef, d, onMove) {

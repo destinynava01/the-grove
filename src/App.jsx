@@ -9,14 +9,15 @@ import { GladeScene, JournalScene, WellScene, WorkshopScene } from './Scenes'
 import { Seed, Stone } from './Stones'
 import { TravelerMaker, Walker } from './Traveler'
 import { useTraveler } from './travelerLook'
-import { HOME_Y, roundedPath, useArrowKeys, usePathWalker } from './walker'
+import { smoothPath, useArrowKeys, usePathWalker } from './walker'
 import { WellPage } from './Well'
 
 // The Grove: my home page. The clearing (#/) shows four portals; each opens its own place: the Workshop, the Memory
-// Glade, the Wishing Well (projects and notes) and the Journal (every note).
+// Glade, the Starfall Well (projects and notes) and the Journal (every note). Wells drop you into their own world.
 const JOURNAL = { id: 'journal', title: 'The Journal', subtitle: 'Every note I\'ve left in the Grove', rune: 'ᚨ', glow: '#86efac' }
 const PLACES = [...AREAS, JOURNAL]
-const SCENES = { workshop: WorkshopScene, memories: GladeScene, wishes: WellScene, journal: JournalScene }
+const OWN_SCENES = { workshop: WorkshopScene, memories: GladeScene, journal: JournalScene }
+const SCENES = Object.fromEntries(PLACES.map((p) => [p.id, OWN_SCENES[p.id] ?? (p.kind === 'well' ? WellScene : JournalScene)]))
 
 export default function App() {
   const route = useRoute()
@@ -29,8 +30,8 @@ export default function App() {
       <Forest />
       <main className="relative mx-auto max-w-6xl px-4 pb-24 sm:px-8">
         {!place && <Clearing api={api} look={look} setLook={setLook} />}
-        {place?.id === 'wishes' && <WellPage place={place} api={api} look={look} />}
-        {place && place.id !== 'journal' && place.id !== 'wishes' && <PlacePage place={place} api={api} />}
+        {place?.kind === 'well' && <WellPage place={place} api={api} look={look} />}
+        {place && place.id !== 'journal' && place.kind !== 'well' && <PlacePage place={place} api={api} />}
         {place?.id === 'journal' && <JournalPage api={api} />}
         <Footer session={session} api={api} />
       </main>
@@ -41,48 +42,42 @@ export default function App() {
 // Where the traveler last went in, so they come back out beside the same portal
 let lastStop = null
 
-// The winding path through the clearing: it starts at the top, passes beside each portal's door, and crosses over
-// between them. Measured from where the portals actually sit, so it fits any screen.
-function useTrail(area, rows) {
+// The path along the trail: it runs left to right beneath the portals, dipping and rising between them, with a stop
+// under each portal's door. Measured from where the portals actually sit, so it fits any screen.
+function useTrail(track, cards) {
   const [trail, setTrail] = useState(null)
   useLayoutEffect(() => {
-    const el = area.current
+    const el = track.current
     if (!el) return
     const measure = () => {
-      const W = el.clientWidth
-      const rs = rows.current.filter(Boolean).map((w, i) => {
-        const left = i % 2 === 0
-        const x0 = w.offsetLeft
-        const x1 = x0 + w.offsetWidth
-        const empty = left ? W - x1 : x0
-        const off = Math.min(empty / 2, Math.max(36, empty * 0.24))
-        const art = w.querySelector('.portal-art')
-        return { id: w.dataset.place, left, top: w.offsetTop, bottom: w.offsetTop + w.offsetHeight, x: left ? x1 + off : x0 - off, door: w.offsetTop + art.offsetTop + art.offsetHeight - 6 }
+      const cs = cards.current.filter(Boolean)
+      if (!cs.length) return
+      const y = Math.max(...cs.map((c) => c.offsetTop + c.offsetHeight)) + 54
+      const stops = cs.map((c) => ({ id: c.dataset.place, x: c.offsetLeft + c.offsetWidth / 2, y }))
+      const pts = [{ x: 24, y: y + 6 }]
+      stops.forEach((s, i) => {
+        const prev = i ? stops[i - 1].x : 24
+        pts.push({ x: (prev + s.x) / 2, y: y + (i % 2 ? -16 : 16) }, { x: s.x, y })
       })
-      if (!rs.length) return
-      const pts = [{ x: rs[0].x, y: HOME_Y }]
-      rs.forEach((r, i) => {
-        pts.push({ x: r.x, y: r.door })
-        const next = rs[i + 1]
-        if (next) { const gy = (r.bottom + next.top) / 2; pts.push({ x: r.x, y: gy }, { x: next.x, y: gy }) }
-        else pts.push({ x: r.x, y: r.bottom + 40 })
-      })
-      const d = roundedPath(pts, 46)
-      setTrail((t) => (t?.d === d ? t : { d, stops: rs.map((r) => ({ id: r.id, x: r.x, y: r.door, left: r.left })) }))
+      const last = stops[stops.length - 1].x
+      pts.push({ x: (last + el.scrollWidth - 24) / 2, y: y + (stops.length % 2 ? -16 : 16) }, { x: el.scrollWidth - 24, y })
+      const d = smoothPath(pts)
+      setTrail((t) => (t?.d === d ? t : { d, stops, width: el.scrollWidth }))
     }
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [area, rows])
+  }, [track, cards])
   return trail
 }
 
 function Clearing({ api, look, setLook }) {
-  const area = useRef(null)
-  const rows = useRef([])
+  const scroller = useRef(null)
+  const track = useRef(null)
+  const cards = useRef([])
   const pathRef = useRef(null)
-  const trail = useTrail(area, rows)
+  const trail = useTrail(track, cards)
   const [making, setMaking] = useState(false)
   const stopL = useRef([]) // how far along the path each portal's stop is
   const near = useRef(null)
@@ -99,21 +94,31 @@ function Clearing({ api, look, setLook }) {
     return best
   }
   const setNear = (i) => {
-    const portal = i === null ? null : rows.current[i]?.querySelector('a.portal') ?? null
+    const portal = i === null ? null : cards.current[i]?.querySelector('a.portal') ?? null
     if (near.current === portal) return
     near.current?.classList.remove('near')
     portal?.classList.add('near')
     near.current = portal
   }
+  // Slide the view sideways so the traveler stays in the middle part of it
+  const follow = (x, smooth = false) => {
+    const sc = scroller.current
+    if (!sc) return
+    const margin = sc.clientWidth * 0.3
+    let to = sc.scrollLeft
+    if (x < sc.scrollLeft + margin) to = x - margin
+    else if (x > sc.scrollLeft + sc.clientWidth - margin) to = x - sc.clientWidth + margin
+    if (to !== sc.scrollLeft) sc.scrollTo({ left: to, behavior: smooth ? 'smooth' : 'instant' })
+  }
 
-  // While walking: light up the portal you're beside, and (with the keys) keep you in view
+  // While walking: light up the portal you're beside, and keep you in view
   const walker = usePathWalker(pathRef, trail?.d, (L, p, byKeys) => {
     const i = stopL.current.findIndex((s) => Math.abs(s - L) < 40)
     setNear(i >= 0 ? i : null)
+    follow(p.x)
     if (!byKeys) return
-    const feet = area.current.getBoundingClientRect().top + p.y
-    if (feet > window.innerHeight - 90) window.scrollBy(0, feet - (window.innerHeight - 90))
-    else if (feet < 150) window.scrollBy(0, feet - 150)
+    const r = scroller.current.getBoundingClientRect()
+    if (r.top < 0 || r.bottom > window.innerHeight) window.scrollBy(0, r.top < 0 ? r.top - 20 : r.bottom - window.innerHeight + 20)
   })
   const { pose, walkTo, jump, enter } = walker
 
@@ -122,10 +127,18 @@ function Clearing({ api, look, setLook }) {
     if (!trail || !pathRef.current) return
     stopL.current = trail.stops.map((s) => lengthNear(s.x, s.y))
     const back = trail.stops.findIndex((s) => s.id === lastStop)
-    if (back >= 0 && walker.st.current.L === 0) { jump(stopL.current[back]); setNear(back) }
+    if (back >= 0 && walker.st.current.L === 0) {
+      jump(stopL.current[back])
+      setNear(back)
+      follow(trail.stops[back].x)
+    }
   }, [trail]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const goThrough = (id) => { lastStop = id; enter(() => go(id, id === 'wishes' ? 'fall' : null)) }
+  const goThrough = (id) => {
+    lastStop = id
+    const place = PLACES.find((p) => p.id === id)
+    enter(() => go(id, place?.kind === 'well' ? 'fall' : null))
+  }
 
   useArrowKeys({
     walker,
@@ -137,58 +150,61 @@ function Clearing({ api, look, setLook }) {
     },
   })
 
-  // Walk along the path to L (popping onto the path nearby first if the traveler is out of sight), then do `then`
-  const travel = (L, then) => {
-    const s = walker.st.current
-    const here = pathRef.current.getPointAtLength(s.L)
-    const feet = area.current.getBoundingClientRect().top + here.y
-    if (feet < 0 || feet > window.innerHeight) jump(Math.max(0, L + (L > s.L ? -320 : 320)))
-    walkTo(L, then)
-  }
-  // Clicking a portal: walk the path to its door and step through (down the Wishing Well, you fall)
+  // Clicking a portal: walk the path to its door and step through (down a well, you fall)
   const visit = (e, place) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !trail) return
     e.preventDefault()
     const i = trail.stops.findIndex((s) => s.id === place.id)
-    travel(stopL.current[i], () => goThrough(place.id))
+    walkTo(stopL.current[i], () => goThrough(place.id))
   }
   // Clicking the ground: walk to the nearest bit of path
   const wander = (e) => {
     if (e.target.closest('a, button') || !trail) return
-    const a = area.current.getBoundingClientRect()
-    travel(lengthNear(e.clientX - a.left, e.clientY - a.top))
+    const r = track.current.getBoundingClientRect()
+    walkTo(lengthNear(e.clientX - r.left, e.clientY - r.top))
   }
+  // The ‹ › buttons slide the view without moving the traveler
+  const slide = (dir) => scroller.current?.scrollBy({ left: dir * scroller.current.clientWidth * 0.7, behavior: 'smooth' })
 
   return (
     <>
-      <header className="flex min-h-[72vh] flex-col items-center justify-center text-center">
+      <header className="flex min-h-[64vh] flex-col items-center justify-center text-center">
         <p className="rise font-display text-xs tracking-[0.6em] text-moss/80 sm:text-sm">ENTER QUIETLY</p>
         <h1 className="rise glow-title mt-4 text-[13vw] leading-none sm:text-8xl" style={{ animationDelay: '0.15s' }}>The Grove</h1>
         <p className="rise mt-6 max-w-xl text-xl italic text-lichen/85 sm:text-2xl" style={{ animationDelay: '0.3s' }}>
-          A hidden clearing for the things I make: experiments, memories turned into games, and the games I always wanted to build.
+          A hidden clearing for the things I make: experiments, memories turned into games, and fan worlds to fall into.
         </p>
-        <button type="button" onClick={() => document.getElementById('portals')?.scrollIntoView({ behavior: 'smooth' })}
+        <button type="button" onClick={() => document.getElementById('portals')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
           className="rise mt-12 flex flex-col items-center gap-2 text-moss/70 transition hover:text-moss" style={{ animationDelay: '0.45s' }} aria-label="Walk into the forest">
           <span className="font-display text-xs tracking-[0.4em]">WALK IN</span>
           <svg width="22" height="34" viewBox="0 0 22 34" className="animate-bounce" aria-hidden="true"><path d="M11 2 L11 30 M3 22 L11 31 L19 22" stroke="currentColor" strokeWidth="1.8" fill="none" /></svg>
         </button>
       </header>
 
-      <section id="portals" ref={area} onClick={wander} className="relative scroll-mt-8 pb-16">
-        {trail && <Trail d={trail.d} stops={trail.stops} pathRef={pathRef} />}
-        <p className="relative text-center font-display text-xs tracking-[0.5em] text-moss/70">A PATH WINDS THROUGH THE GROVE</p>
-        <p className="relative mt-2 hidden text-center font-display text-[0.65rem] tracking-[0.35em] text-moss/40 sm:block">ARROW KEYS TO WALK THE PATH · ENTER TO GO IN</p>
-        <button type="button" onClick={() => setMaking(true)} className="absolute left-0 top-9 z-30 font-display text-xs tracking-[0.25em] text-moss/60 transition hover:text-moss">
-          {look.name ? `✎ ${look.name.toUpperCase()}` : '✎ YOUR TRAVELER'}
-        </button>
-        <div className="mt-24 flex flex-col gap-14 sm:gap-20">
-          {PLACES.map((p, i) => (
-            <div key={p.id} ref={(el) => { rows.current[i] = el }} data-place={p.id} className={`w-[78%] sm:w-1/2 ${i % 2 ? 'ml-auto' : ''}`}>
-              <Portal place={p} api={api} delay={i * 0.12} onVisit={visit} />
-            </div>
-          ))}
+      <section id="portals" className="relative scroll-mt-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <button type="button" onClick={() => setMaking(true)} className="font-display text-xs tracking-[0.25em] text-moss/60 transition hover:text-moss">
+            {look.name ? `✎ ${look.name.toUpperCase()}` : '✎ YOUR TRAVELER'}
+          </button>
+          <p className="font-display text-xs tracking-[0.45em] text-moss/70">A PATH WINDS THROUGH THE GROVE</p>
+          <p className="hidden font-display text-[0.65rem] tracking-[0.3em] text-moss/40 sm:block">← → TO WALK · ENTER TO GO IN</p>
         </div>
-        <Walker look={look} pose={pose} ready={Boolean(trail)} walkerRef={walker.el} />
+
+        <div className="trail-view relative mt-6 -mx-4 sm:-mx-8">
+          <div ref={scroller} className="trail-scroller overflow-x-auto overflow-y-hidden">
+            <div ref={track} onClick={wander} className="relative flex w-max items-start gap-24 px-28 pb-28 pt-6 sm:gap-32 sm:px-40">
+              {trail && <Trail d={trail.d} stops={trail.stops} width={trail.width} pathRef={pathRef} />}
+              {PLACES.map((p, i) => (
+                <div key={p.id} ref={(el) => { cards.current[i] = el }} data-place={p.id} className="relative w-[min(78vw,330px)] shrink-0">
+                  <Portal place={p} api={api} delay={i * 0.12} onVisit={visit} />
+                </div>
+              ))}
+              <Walker look={look} pose={pose} ready={Boolean(trail)} walkerRef={walker.el} />
+            </div>
+          </div>
+          <button type="button" onClick={() => slide(-1)} className="trail-arrow left-1 sm:left-2" aria-label="Look left along the path">‹</button>
+          <button type="button" onClick={() => slide(1)} className="trail-arrow right-1 sm:right-2" aria-label="Look right along the path">›</button>
+        </div>
       </section>
       {making && <TravelerMaker look={look} onSave={setLook} onClose={() => setMaking(false)} />}
 
@@ -197,28 +213,32 @@ function Clearing({ api, look, setLook }) {
   )
 }
 
-// The path itself: packed earth with pebbles, and a lantern at each portal's stop
-function Trail({ d, stops, pathRef }) {
+// The path itself: packed earth with pebbles, a glowing stepping stone under each portal, lanterns between
+function Trail({ d, stops, width, pathRef }) {
   const glow = Object.fromEntries(PLACES.map((p) => [p.id, p.glow]))
+  const lanterns = stops.slice(1).map((s, i) => ({ x: (stops[i].x + s.x) / 2, y: s.y }))
   return (
-    <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-      <path d={d} fill="none" stroke="#9fe3b8" strokeOpacity="0.05" strokeWidth="64" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke="#21180f" strokeOpacity="0.85" strokeWidth="34" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke="#3d2f20" strokeOpacity="0.9" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className="pointer-events-none absolute left-0 top-0 h-full overflow-visible" width={width} aria-hidden="true">
+      <path d={d} fill="none" stroke="#9fe3b8" strokeOpacity="0.05" strokeWidth="64" strokeLinecap="round" />
+      <path d={d} fill="none" stroke="#21180f" strokeOpacity="0.85" strokeWidth="34" strokeLinecap="round" />
+      <path d={d} fill="none" stroke="#3d2f20" strokeOpacity="0.9" strokeWidth="24" strokeLinecap="round" />
       <path d={d} fill="none" stroke="#8a7660" strokeOpacity="0.45" strokeWidth="3.5" strokeDasharray="1 19" strokeLinecap="round" />
       <path ref={pathRef} d={d} fill="none" stroke="none" />
-      {stops.map((s) => {
-        const x = s.x + (s.left ? 30 : -30)
-        const c = glow[s.id]
-        return (
-          <g key={s.id}>
-            <circle cx={x} cy={s.y - 34} r="22" fill={c} opacity="0.12" />
-            <line x1={x} y1={s.y} x2={x} y2={s.y - 30} stroke="#3d3022" strokeWidth="3" strokeLinecap="round" />
-            <rect x={x - 4} y={s.y - 40} width="8" height="10" rx="2" fill={c} className="flicker" />
-            <path d={`M${x - 5} ${s.y - 40} L${x + 5} ${s.y - 40} L${x} ${s.y - 45} Z`} fill="#3d3022" />
-          </g>
-        )
-      })}
+      {stops.map((s) => (
+        <g key={s.id}>
+          <line x1={s.x} y1={s.y - 54} x2={s.x} y2={s.y - 12} stroke={glow[s.id]} strokeOpacity="0.25" strokeWidth="2" strokeDasharray="2 5" />
+          <ellipse cx={s.x} cy={s.y} rx="22" ry="7" fill={glow[s.id]} opacity="0.35" />
+          <ellipse cx={s.x} cy={s.y} rx="42" ry="14" fill={glow[s.id]} opacity="0.08" />
+        </g>
+      ))}
+      {lanterns.map((l, i) => (
+        <g key={i}>
+          <circle cx={l.x} cy={l.y + 2 - 34 - 18} r="20" fill="#fde68a" opacity="0.1" />
+          <line x1={l.x} y1={l.y - 22} x2={l.x} y2={l.y - 48} stroke="#3d3022" strokeWidth="3" strokeLinecap="round" />
+          <rect x={l.x - 4} y={l.y - 58} width="8" height="10" rx="2" fill="#fde68a" className="flicker" />
+          <path d={`M${l.x - 5} ${l.y - 58} L${l.x + 5} ${l.y - 58} L${l.x} ${l.y - 63} Z`} fill="#3d3022" />
+        </g>
+      ))}
     </svg>
   )
 }

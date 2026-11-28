@@ -1,6 +1,6 @@
 // Everything that lives in the Grove. To add a project, add an entry to PROJECTS:
 //   name    what it's called
-//   area    'workshop' (feature tests), 'memories' (diary games) or 'wishes' (games I've wanted to make)
+//   area    'workshop' (feature tests), 'memories' (diary games) or 'wishes' (fan games, in the Starfall Well)
 //   blurb   one line about it
 //   status  'seed' (just an idea), 'sprout' (being built) or 'bloom' (done)
 //   url     where it lives (leave it out until it has a link)
@@ -22,9 +22,13 @@ export const AREAS = [
     glow: '#f0abfc',
   },
   {
+    // A well: going in, you fall down it into its own world ('space': its projects orbit you as planets).
+    // To add another well, give it its own id, kind: 'well' and a world (and allow its id in grove_notes.sql).
     id: 'wishes',
-    title: 'The Wishing Well',
-    subtitle: 'Games I always wanted to make',
+    kind: 'well',
+    world: 'space',
+    title: 'The Starfall Well',
+    subtitle: 'Fan games, orbiting the worlds I love',
     rune: 'ᚹ',
     glow: '#fde68a',
   },

@@ -4,7 +4,7 @@ import { NOTE_COLORS } from './noteStore'
 
 // Notes look like glowing parchment leaves pinned in the forest. Click one to edit it.
 
-const PLACE_NAMES = { journal: 'The Journal', workshop: 'The Workshop', memories: 'The Memory Glade', wishes: 'The Wishing Well' }
+const PLACE_NAMES = { journal: 'The Journal', workshop: 'The Workshop', memories: 'The Memory Glade', wishes: 'The Starfall Well' }
 const tilt = (id) => { let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) | 0; return ((Math.abs(h) % 7) - 3) * 0.5 }
 const when = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) } catch { return '' } }
 

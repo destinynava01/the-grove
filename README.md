@@ -4,7 +4,7 @@ My own home page: a night forest that holds everything I make for myself. Three 
 
 - **The Workshop**: feature tests and experiments
 - **The Memory Glade**: diary games, made from my own life
-- **The Wishing Well**: games I always wanted to make
+- **The Starfall Well**: fan games. Going in, you fall down the well into space, where each one orbits you as a planet
 
 This is a personal project. It has nothing to do with the PLTL games and doesn't use their database, keys or links.
 
@@ -16,14 +16,14 @@ Open `src/projects.js` and add an entry to `PROJECTS`:
 { name: 'Lantern Keeper', area: 'wishes', blurb: 'A cozy night-time puzzle game', status: 'sprout', url: 'https://…', rune: 'ᛞ' },
 ```
 
-- `area`: `workshop`, `memories` or `wishes`
+- `area`: `workshop`, `memories` or `wishes` (the Starfall Well)
 - `status`: `seed` (an idea), `sprout` (being built) or `bloom` (done)
 - `url`: where it lives (leave it out until there's a link; the stone just won't be clickable)
 - `rune`: any one character to carve on its stone
 
 ## Places and notes
 
-The clearing (`#/`) has four portals: the Workshop, the Memory Glade, the Wishing Well and the Journal. Each place has
+The clearing (`#/`) is a side-scrolling path past four portals: the Workshop, the Memory Glade, the Starfall Well and the Journal. Walk it with the arrow keys (Enter goes in) or by clicking. Each place has
 its stones (projects) and its own notes; the Journal shows every note, with search and filters.
 
 Notes are kept in this browser until the Grove's own database is connected. To connect it (once):

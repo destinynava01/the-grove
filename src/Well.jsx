@@ -7,8 +7,8 @@ import { WellScene } from './Scenes'
 import { Sprite } from './Traveler'
 import { reducedMotion } from './travelerLook'
 
-// The Wishing Well: you fall down the well and float in the middle of space, with each wish (a project) orbiting you
-// as its own world.
+// A well (the Starfall Well, for fan games): you fall down it and float in the middle of space, with each project
+// orbiting you as its own world.
 
 const hash = (s) => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h) }
 const WORLD_COLORS = ['#fde68a', '#f9a8d4', '#7dd3fc', '#c4b5fd', '#86efac', '#fdba74', '#fca5a5', '#5eead4']
@@ -190,7 +190,7 @@ function Orbits({ place, look, wishes, onFall }) {
           ) : (
             <>
               <h2 className="font-display text-xl font-bold text-white">An unmade wish</h2>
-              <p className="mt-1 text-lg italic text-lichen/75">A world still waiting to be wished into being. Add a game to the Wishing Well and it will start to orbit here.</p>
+              <p className="mt-1 text-lg italic text-lichen/75">A world still waiting to be wished into being. Add a fan game to the Starfall Well and it will start to orbit here.</p>
             </>
           )}
         </div>
