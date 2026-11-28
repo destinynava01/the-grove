@@ -36,6 +36,12 @@ export function MonarchsPage() {
             </feTurbulence>
             <feDisplacementMap in="SourceGraphic" scale="9" />
           </filter>
+          <filter id="cloth-wave" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02 0.008" numOctaves="1" seed="5">
+              <animate attributeName="baseFrequency" dur="4s" values="0.02 0.008;0.026 0.012;0.02 0.008" repeatCount="indefinite" />
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" scale="5" />
+          </filter>
           <filter id="water-ripple" x="-5%" y="-5%" width="110%" height="110%">
             <feTurbulence type="turbulence" baseFrequency="0.008 0.025" numOctaves="2" seed="8">
               <animate attributeName="baseFrequency" dur="9s" values="0.008 0.025;0.011 0.018;0.008 0.025" repeatCount="indefinite" />
@@ -102,97 +108,271 @@ function Scroll({ m, onClose }) {
   )
 }
 
-// A hanging banner with its monarch's crest, plus the marks other worlds leave on it (scorch, soak, gilt, vines)
+// ---- The banners ----
+// Each is drawn on a 160 × 280 canvas: a themed rod, a cloth with its own cut, folds and woven texture, an embroidered
+// border, the monarch's crest, and a ribbon with their name. Marks from the other monarchs' worlds sit on top.
+const INK = '#1c130c'
+const SHAPES = {
+  // Iara: the hem curls into waves
+  iara: 'M22 28 H138 V226 Q132 240 122 233 Q112 226 104 238 Q96 252 80 266 Q64 252 56 238 Q48 226 38 233 Q28 240 22 226 Z',
+  // Pyraxis: the hem splits into tongues of flame
+  pyraxis: 'M22 28 H138 V222 L131 246 L120 232 L108 258 L96 238 L80 272 L64 238 L52 258 L40 232 L29 246 L22 222 Z',
+  // Virello: a point, finished with gold fringe
+  virello: 'M22 28 H138 V226 L80 262 L22 226 Z',
+  // Marisyl: scalloped like petals
+  marisyl: 'M22 28 H138 V224 Q140 246 122 248 Q114 264 98 256 Q80 276 62 256 Q46 264 38 248 Q20 246 22 224 Z',
+}
+// How each border is stitched: [dash pattern, width, line cap]
+const STITCH = { iara: ['0.1 6.5', 4.2, 'round'], pyraxis: ['7 3 2 3', 2.4, 'butt'], virello: ['0.1 4.5', 3.2, 'round'], marisyl: ['5 3', 2.6, 'round'] }
+
 function Banner({ m }) {
   const { cloth, deep, trim } = m.colors
-  const shape = 'M14 20 L106 20 L106 168 L60 194 L14 168 Z'
-  const clip = `clip-${m.id}`
+  const shape = SHAPES[m.id]
+  const id = m.id
+  const [dash, sw, cap] = STITCH[id]
   return (
-    <svg viewBox="0 0 120 204" className="banner-svg mx-auto block w-full max-w-[190px] overflow-visible" aria-hidden="true">
-      <defs><clipPath id={clip}><path d={shape} /></clipPath></defs>
-      <rect x="4" y="12" width="112" height="7" rx="3.5" fill="#5a3d22" stroke="#241a17" strokeWidth="1.2" />
-      <circle cx="5" cy="15.5" r="5" fill={trim} stroke="#241a17" strokeWidth="1" /><circle cx="115" cy="15.5" r="5" fill={trim} stroke="#241a17" strokeWidth="1" />
+    <svg viewBox="0 0 160 286" className="banner-svg mx-auto block w-full max-w-[210px] overflow-visible" aria-hidden="true">
+      <defs>
+        <clipPath id={`clip-${id}`}><path d={shape} /></clipPath>
+        <linearGradient id={`folds-${id}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#000" stopOpacity="0.32" />
+          <stop offset="0.14" stopColor="#fff" stopOpacity="0.1" />
+          <stop offset="0.3" stopColor="#000" stopOpacity="0.16" />
+          <stop offset="0.5" stopColor="#fff" stopOpacity="0.12" />
+          <stop offset="0.7" stopColor="#000" stopOpacity="0.14" />
+          <stop offset="0.86" stopColor="#fff" stopOpacity="0.08" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.34" />
+        </linearGradient>
+        <linearGradient id={`fall-${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#000" stopOpacity="0.38" />
+          <stop offset="0.08" stopColor="#000" stopOpacity="0" />
+          <stop offset="0.85" stopColor="#000" stopOpacity="0" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.3" />
+        </linearGradient>
+        <pattern id={`weave-${id}`} width="3" height="3" patternUnits="userSpaceOnUse">
+          <path d="M0 0.5 H3 M0.5 0 V3" stroke="#000" strokeOpacity="0.07" strokeWidth="0.6" />
+        </pattern>
+      </defs>
+
+      <Hanger id={id} trim={trim} />
+
       <g className="banner-cloth">
-        <path d={shape} fill={cloth} stroke="#241a17" strokeWidth="1.5" />
-        <g clipPath={`url(#${clip})`}>
-          <path d="M14 20 L40 20 L36 194 L14 194 Z" fill="#000" opacity="0.12" />
-          <path d="M20 26 L100 26 L100 164 L60 187 L20 164 Z" fill="none" stroke={trim} strokeWidth="2" />
-          <Crest id={m.id} trim={trim} deep={deep} />
-          {/* marks left by the other monarchs' worlds */}
-          <g className="mark mark-fire">
-            <path d="M0 150 L14 140 L22 156 L34 138 L44 158 L56 142 L66 160 L78 140 L90 158 L102 138 L120 152 L120 204 L0 204 Z" fill="#160b05" opacity="0.88" />
-            <path d="M0 24 L10 34 L4 52 L12 70 L0 86 Z M120 30 L110 44 L116 62 L108 78 L120 96 Z" fill="#160b05" opacity="0.7" />
-            {[[30, 150], [62, 156], [92, 148], [12, 60]].map(([x, y]) => <circle key={x} className="ember-dot" cx={x} cy={y} r="1.6" fill="#ff8a3d" />)}
+        {/* loops that hold the cloth to the rod */}
+        {[34, 58, 80, 102, 126].map((x) => <rect key={x} x={x - 5} y="14" width="10" height="18" rx="3" fill={deep} stroke={INK} strokeWidth="1" />)}
+        <path d={shape} fill={cloth} stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+        <g clipPath={`url(#clip-${id})`}>
+          <rect width="160" height="286" fill={`url(#weave-${id})`} />
+          {/* the embroidered border: a band of trim with a line of stitching through it */}
+          <path d={shape} fill="none" stroke={deep} strokeWidth="22" opacity="0.55" />
+          <path d={shape} fill="none" stroke={trim} strokeWidth="13" />
+          <path d={shape} fill="none" stroke={deep} strokeWidth="9" />
+          <path d={shape} fill="none" stroke={trim} strokeWidth={sw} strokeDasharray={dash} strokeLinecap={cap} />
+          <Crest id={id} trim={trim} deep={deep} cloth={cloth} />
+          {/* the ribbon with their name */}
+          <g>
+            <path d="M28 196 L40 192 L40 212 L28 216 L34 206 Z" fill={deep} stroke={INK} strokeWidth="0.8" />
+            <path d="M132 196 L120 192 L120 212 L132 216 L126 206 Z" fill={deep} stroke={INK} strokeWidth="0.8" />
+            <path d="M38 190 Q80 184 122 190 L122 210 Q80 204 38 210 Z" fill={trim} stroke={INK} strokeWidth="1" />
+            <text x="80" y="203.5" textAnchor="middle" fontFamily="Cinzel, serif" fontWeight="700" fontSize="11" letterSpacing="2.4" fill={INK}>{m.name.toUpperCase()}</text>
           </g>
-          <g className="mark mark-water">
-            <rect width="120" height="204" fill="#0b2a44" opacity="0.32" />
-            {[24, 46, 70, 94].map((x, i) => <path key={x} d={`M${x} 20 Q${x + 2} ${70 + i * 10} ${x - 1} ${120 + i * 14}`} stroke="#bfe6ff" strokeOpacity="0.45" strokeWidth="1.4" fill="none" />)}
-          </g>
-          <g className="mark mark-gold">
-            <path d={shape} fill="none" stroke="#ffd966" strokeWidth="5" opacity="0.85" />
-            {[[30, 40], [86, 60], [48, 150], [94, 130], [22, 110]].map(([x, y], i) => <path key={i} className="twinkle" style={{ animationDelay: `${-i}s` }} d={`M${x} ${y - 4} L${x + 1.2} ${y - 1.2} L${x + 4} ${y} L${x + 1.2} ${y + 1.2} L${x} ${y + 4} L${x - 1.2} ${y + 1.2} L${x - 4} ${y} L${x - 1.2} ${y - 1.2} Z`} fill="#fff4c2" />)}
-          </g>
-          <g className="mark mark-land">
-            <path d="M8 200 Q20 160 12 130 Q4 100 22 80 Q38 62 28 34 M112 196 Q98 170 108 140 Q118 112 100 96" fill="none" stroke="#3f6b2a" strokeWidth="3" strokeLinecap="round" />
-            {[[16, 150, -30], [10, 112, 20], [24, 86, -40], [30, 50, 30], [106, 160, 40], [110, 124, -20], [100, 102, 30]].map(([x, y, r], i) => <ellipse key={i} cx={x} cy={y} rx="6" ry="3" transform={`rotate(${r} ${x} ${y})`} fill="#6aa84f" stroke="#2f4524" strokeWidth="0.6" />)}
-            <circle cx="28" cy="34" r="3.4" fill="#f9a8d4" /><circle cx="100" cy="96" r="3" fill="#fde68a" />
-          </g>
+          {/* folds and light across the cloth */}
+          <rect width="160" height="286" fill={`url(#folds-${id})`} />
+          <rect width="160" height="286" fill={`url(#fall-${id})`} />
+          <Marks />
         </g>
+        {id === 'virello' && <Fringe trim={trim} />}
       </g>
       {/* drips under a soaked banner */}
-      <g className="mark mark-water">{[40, 60, 82].map((x, i) => <ellipse key={x} className="drip" style={{ animationDelay: `${-i * 0.6}s` }} cx={x} cy={x === 60 ? 196 : 178} rx="1.6" ry="2.4" fill="#bfe6ff" />)}</g>
-      {[34, 86].map((x) => <path key={x} d={`M${x} 168 L${x} 190`} stroke={trim} strokeWidth="2" />)}
-      {[34, 86].map((x) => <path key={`t${x}`} d={`M${x - 3} 190 L${x + 3} 190 L${x + 2} 198 L${x - 2} 198 Z`} fill={trim} />)}
+      <g className="mark mark-water">{[54, 80, 106].map((x, i) => <ellipse key={x} className="drip" style={{ animationDelay: `${-i * 0.6}s` }} cx={x} cy={x === 80 ? 270 : 250} rx="2" ry="3" fill="#bfe6ff" />)}</g>
     </svg>
   )
 }
 
-// Each monarch's crest, drawn in their trim colour
-function Crest({ id, trim, deep }) {
-  const ink = { stroke: '#241a17', strokeWidth: 1.2, strokeLinejoin: 'round' }
-  if (id === 'iara') return (
-    // A jellyfish whose bell is a closed eye, over the waves
+// The rod each banner hangs from, with finials (and tassels) to match the monarch
+function Hanger({ id, trim }) {
+  if (id === 'marisyl') return (
+    // a living branch, leafing at both ends
     <g>
-      <circle cx="60" cy="84" r="34" fill={deep} opacity="0.55" />
-      <path d="M36 82 Q60 50 84 82 Z" fill={trim} {...ink} />
-      <path d="M42 80 Q60 92 78 80" fill="none" stroke="#241a17" strokeWidth="2" strokeLinecap="round" />
-      {[45, 52, 60, 68, 75].map((x, i) => <path key={x} d={`M${x} ${86 + (i % 2)} q-3 8 0 14 q3 6 0 12`} fill="none" stroke={trim} strokeWidth="2" strokeLinecap="round" />)}
-      <path d="M28 132 q8 -6 16 0 t16 0 t16 0 t16 0" fill="none" stroke={trim} strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M34 142 q7 -5 13 0 t13 0 t13 0 t13 0" fill="none" stroke={trim} strokeOpacity="0.6" strokeWidth="2" strokeLinecap="round" />
+      <path d="M6 20 Q40 14 80 19 Q120 24 154 18" fill="none" stroke="#5a3d22" strokeWidth="6" strokeLinecap="round" />
+      <path d="M6 20 Q40 14 80 19 Q120 24 154 18" fill="none" stroke="#7a5532" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+      {[[10, 12, -30], [18, 26, 30], [146, 10, 30], [150, 26, -20], [80, 12, 0]].map(([x, y, r], i) => <ellipse key={i} cx={x} cy={y} rx="6" ry="3.2" transform={`rotate(${r} ${x} ${y})`} fill="#6aa84f" stroke={INK} strokeWidth="0.7" />)}
+      <circle cx="152" cy="14" r="2.6" fill="#f4c2d7" />
+    </g>
+  )
+  const rod = <rect x="8" y="15" width="144" height="8" rx="4" fill={id === 'pyraxis' ? '#2b2b2b' : '#5a3d22'} stroke={INK} strokeWidth="1.2" />
+  const ends = [8, 152]
+  if (id === 'iara') return (
+    <g>
+      {rod}
+      {ends.map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="19" r="7" fill="#f4f1ea" stroke={INK} strokeWidth="1" />
+          <circle cx={x - 2} cy="17" r="2.2" fill="#fff" />
+          <path d={`M${x} 26 Q${x + (x < 80 ? -3 : 3)} 40 ${x} 52`} fill="none" stroke={trim} strokeWidth="1.4" />
+          <circle cx={x} cy="55" r="3.4" fill="#f4f1ea" stroke={INK} strokeWidth="0.8" />
+        </g>
+      ))}
     </g>
   )
   if (id === 'pyraxis') return (
-    // A sword wreathed in flame: the swordsman and the mage, made one
     <g>
-      <circle cx="60" cy="88" r="34" fill={deep} opacity="0.6" />
-      <path d="M60 56 Q74 70 66 86 Q80 80 76 100 Q70 118 60 122 Q48 118 44 102 Q40 86 52 82 Q46 70 60 56 Z" fill="#ff8a3d" opacity="0.9" {...ink} />
-      <path d="M60 72 Q68 84 62 96 Q66 106 60 112 Q54 104 56 94 Q52 84 60 72 Z" fill="#ffd166" />
-      <path d="M58 46 L62 46 L62 118 L60 124 L58 118 Z" fill="#e5e7eb" {...ink} />
-      <rect x="48" y="118" width="24" height="5" rx="2" fill={trim} {...ink} />
-      <rect x="57.5" y="123" width="5" height="12" fill="#5a3d22" {...ink} />
-      <circle cx="60" cy="138" r="3.4" fill={trim} {...ink} />
-    </g>
-  )
-  if (id === 'virello') return (
-    // A crowned golden sun-coin over the dunes
-    <g>
-      {Array.from({ length: 16 }, (_, i) => <path key={i} d="M60 54 L60 44" transform={`rotate(${i * 22.5} 60 86)`} stroke={trim} strokeWidth="2.4" strokeLinecap="round" />)}
-      <circle cx="60" cy="86" r="26" fill={trim} {...ink} />
-      <circle cx="60" cy="86" r="19" fill="none" stroke="#7a5a1a" strokeWidth="1.2" />
-      <path d="M48 92 L50 78 L55 84 L60 74 L65 84 L70 78 L72 92 Z" fill="#fff4c2" {...ink} />
-      <path d="M22 140 Q40 126 60 138 Q80 126 98 140" fill="none" stroke={deep} strokeWidth="3" strokeLinecap="round" />
-      <path d="M30 150 Q46 140 62 148 Q78 140 92 150" fill="none" stroke={deep} strokeOpacity="0.7" strokeWidth="2.4" strokeLinecap="round" />
+      {rod}
+      {ends.map((x) => {
+        const d = x < 80 ? -1 : 1
+        return (
+          <g key={x}>
+            <path d={`M${x} 13 L${x + d * 14} 19 L${x} 25 Z`} fill="#3a3a3a" stroke={INK} strokeWidth="1" />
+            <path d={`M${x + d * 2} 16 L${x + d * 10} 19`} stroke="#9a9a9a" strokeWidth="0.8" />
+            <path d={`M${x} 25 L${x} 46`} stroke="#2b2b2b" strokeWidth="1.4" />
+            <path d={`M${x - 3} 46 L${x + 3} 46 L${x + 2} 56 L${x - 2} 56 Z`} fill={trim} stroke={INK} strokeWidth="0.6" />
+          </g>
+        )
+      })}
     </g>
   )
   return (
-    // A flower in a wreath of leaves, with wheat
+    // gold orbs set with a gem, and fat gold tassels
     <g>
-      <circle cx="60" cy="88" r="34" fill={deep} opacity="0.55" />
-      {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx="60" cy="74" rx="7" ry="12" transform={`rotate(${a} 60 86)`} fill="#f4c2d7" {...ink} />)}
-      <circle cx="60" cy="86" r="6" fill={trim} {...ink} />
-      <path d="M30 120 Q44 140 60 142 Q76 140 90 120" fill="none" stroke="#9fc97a" strokeWidth="2.4" />
-      {[[36, 126, -40], [46, 135, -20], [74, 135, 20], [84, 126, 40]].map(([x, y, r]) => <ellipse key={x} cx={x} cy={y} rx="6" ry="3" transform={`rotate(${r} ${x} ${y})`} fill="#9fc97a" {...ink} />)}
-      {[42, 78].map((x) => <path key={x} d={`M${x} 64 L${x} 40 M${x} 46 l-4 -4 M${x} 46 l4 -4 M${x} 54 l-4 -4 M${x} 54 l4 -4`} stroke={trim} strokeWidth="1.8" strokeLinecap="round" />)}
+      {rod}
+      {ends.map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="19" r="7.5" fill="#e0b43a" stroke={INK} strokeWidth="1" />
+          <circle cx={x} cy="19" r="2.8" fill="#2f6f78" stroke={INK} strokeWidth="0.6" />
+          <circle cx={x - 2.5} cy="16" r="1.6" fill="#fff4c2" />
+          <path d={`M${x} 27 L${x} 44`} stroke="#c9a227" strokeWidth="1.6" />
+          <path d={`M${x - 4} 44 L${x + 4} 44 L${x + 5} 60 L${x - 5} 60 Z`} fill="#e0b43a" stroke={INK} strokeWidth="0.7" />
+          {[-3, -1, 1, 3].map((dx) => <path key={dx} d={`M${x + dx} 48 L${x + dx} 59`} stroke="#9a7a1a" strokeWidth="0.6" />)}
+        </g>
+      ))}
+    </g>
+  )
+}
+
+// Gold fringe along the hem of Virello's banner
+function Fringe({ trim }) {
+  const strands = []
+  for (let t = 0.04; t < 1; t += 0.045) {
+    const left = t < 0.5
+    const k = left ? t / 0.5 : (t - 0.5) / 0.5
+    const x = left ? 22 + 58 * k : 80 + 58 * k
+    const y = left ? 226 + 36 * k : 262 - 36 * k
+    strands.push(<path key={t} d={`M${x} ${y} l0 9`} stroke={trim} strokeWidth="1.6" strokeLinecap="round" />)
+  }
+  return <g>{strands}</g>
+}
+
+// The marks other monarchs' worlds leave (scorch, soak, gilt, vines), scaled to the cloth
+function Marks() {
+  return (
+    <g transform="scale(1.334 1.39)">
+      <g className="mark mark-fire">
+        <path d="M0 166 L14 158 L22 170 L34 156 L44 172 L56 160 L66 174 L78 158 L90 172 L102 156 L120 168 L120 204 L0 204 Z" fill="#160b05" opacity="0.88" />
+        <path d="M0 24 L10 34 L4 52 L12 70 L0 86 Z M120 30 L110 44 L116 62 L108 78 L120 96 Z" fill="#160b05" opacity="0.7" />
+        {[[30, 166], [62, 170], [92, 162], [12, 60]].map(([x, y]) => <circle key={x} className="ember-dot" cx={x} cy={y} r="1.6" fill="#ff8a3d" />)}
+      </g>
+      <g className="mark mark-water">
+        <rect width="120" height="204" fill="#0b2a44" opacity="0.32" />
+        {[24, 46, 70, 94].map((x, i) => <path key={x} d={`M${x} 20 Q${x + 2} ${70 + i * 10} ${x - 1} ${120 + i * 14}`} stroke="#bfe6ff" strokeOpacity="0.45" strokeWidth="1.4" fill="none" />)}
+      </g>
+      <g className="mark mark-gold">
+        <rect x="2" y="2" width="116" height="200" fill="none" stroke="#ffd966" strokeWidth="4" opacity="0.7" />
+        {[[30, 40], [86, 60], [48, 150], [94, 130], [22, 110]].map(([x, y], i) => <path key={i} className="twinkle" style={{ animationDelay: `${-i}s` }} d={`M${x} ${y - 4} L${x + 1.2} ${y - 1.2} L${x + 4} ${y} L${x + 1.2} ${y + 1.2} L${x} ${y + 4} L${x - 1.2} ${y + 1.2} L${x - 4} ${y} L${x - 1.2} ${y - 1.2} Z`} fill="#fff4c2" />)}
+      </g>
+      <g className="mark mark-land">
+        <path d="M8 200 Q20 160 12 130 Q4 100 22 80 Q38 62 28 34 M112 196 Q98 170 108 140 Q118 112 100 96" fill="none" stroke="#3f6b2a" strokeWidth="3" strokeLinecap="round" />
+        {[[16, 150, -30], [10, 112, 20], [24, 86, -40], [30, 50, 30], [106, 160, 40], [110, 124, -20], [100, 102, 30]].map(([x, y, r], i) => <ellipse key={i} cx={x} cy={y} rx="6" ry="3" transform={`rotate(${r} ${x} ${y})`} fill="#6aa84f" stroke="#2f4524" strokeWidth="0.6" />)}
+        <circle cx="28" cy="34" r="3.4" fill="#f9a8d4" /><circle cx="100" cy="96" r="3" fill="#fde68a" />
+      </g>
+    </g>
+  )
+}
+
+// ---- The crests ----
+function Crest({ id, trim, deep, cloth }) {
+  const ink = { stroke: INK, strokeWidth: 1.2, strokeLinejoin: 'round' }
+  if (id === 'iara') return (
+    // A pearl-rimmed medallion: her jellyfish lance rising through the waves, its bell a closed eye
+    <g>
+      <ellipse cx="80" cy="112" rx="44" ry="56" fill={deep} {...ink} />
+      <ellipse cx="80" cy="112" rx="44" ry="56" fill="none" stroke={trim} strokeWidth="2.4" />
+      <ellipse cx="80" cy="112" rx="38" ry="50" fill="none" stroke={trim} strokeOpacity="0.5" strokeWidth="1" />
+      {Array.from({ length: 22 }, (_, i) => {
+        const a = (i / 22) * Math.PI * 2
+        return <circle key={i} cx={80 + Math.cos(a) * 44} cy={112 + Math.sin(a) * 56} r="2" fill="#f4f1ea" stroke={INK} strokeWidth="0.4" />
+      })}
+      {/* the lance */}
+      <path d="M80 64 L80 160" stroke={trim} strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M77 150 L83 150 L82 162 L78 162 Z" fill="#f4f1ea" stroke={INK} strokeWidth="0.6" />
+      {/* the bell: a closed eye */}
+      <path d="M56 98 Q80 62 104 98 Z" fill={trim} {...ink} />
+      <path d="M58 96 Q80 84 102 96" fill="none" stroke="#fff4c2" strokeOpacity="0.5" strokeWidth="1.2" />
+      <path d="M61 95 Q80 108 99 95" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+      {[66, 73, 80, 87, 94].map((x, i) => <path key={x} d={`M${x} ${100 + (i === 2 ? 2 : i % 2)} l${(x - 80) * 0.06} 4`} stroke={INK} strokeWidth="1.2" strokeLinecap="round" />)}
+      {/* tentacles, flowing down into the waves */}
+      {[62, 70, 90, 98].map((x, i) => <path key={x} d={`M${x} 100 q${i < 2 ? -5 : 5} 10 0 20 q${i < 2 ? 5 : -5} 10 0 20`} fill="none" stroke={trim} strokeWidth="1.8" strokeLinecap="round" />)}
+      <path d="M44 146 q9 -6 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#bfe6ff" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M48 156 q8 -5 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#bfe6ff" strokeOpacity="0.55" strokeWidth="2" strokeLinecap="round" />
+    </g>
+  )
+  if (id === 'pyraxis') return (
+    // A heater shield: his sword wreathed in flame, over volcanic peaks, crowned with fire
+    <g>
+      <path d="M64 60 Q62 50 68 44 Q68 52 72 54 Q72 42 80 34 Q88 42 88 54 Q92 52 92 44 Q98 50 96 60 Q88 56 80 58 Q72 56 64 60 Z" fill="#ff8a3d" {...ink} />
+      <path d="M74 56 Q76 48 80 44 Q84 48 86 56 Q82 54 80 56 Q78 54 74 56 Z" fill="#ffd166" />
+      <path d="M44 62 H116 V116 Q116 152 80 172 Q44 152 44 116 Z" fill={deep} {...ink} />
+      <path d="M50 68 H110 V116 Q110 148 80 165 Q50 148 50 116 Z" fill="none" stroke={trim} strokeWidth="2" />
+      <path d="M52 150 L66 124 L74 136 L84 112 L96 134 L102 126 L110 142 Q100 158 80 166 Q62 158 52 150 Z" fill="#2a0d08" />
+      <path d="M84 112 L88 122 L80 128 Z" fill="#ff6a00" />
+      <path d="M80 70 Q98 86 90 104 Q104 100 98 122 Q92 138 80 142 Q68 138 62 122 Q56 100 70 104 Q62 86 80 70 Z" fill="#ff8a3d" opacity="0.92" {...ink} />
+      <path d="M80 88 Q90 100 84 114 Q88 124 80 132 Q72 124 76 114 Q70 100 80 88 Z" fill="#ffd166" />
+      <path d="M78 64 L82 64 L82 140 L80 146 L78 140 Z" fill="#e5e7eb" {...ink} />
+      <rect x="68" y="140" width="24" height="5" rx="2" fill={trim} {...ink} />
+      <rect x="77.5" y="145" width="5" height="10" fill="#3a2214" {...ink} />
+      <circle cx="80" cy="158" r="3.4" fill={trim} {...ink} />
+    </g>
+  )
+  if (id === 'virello') return (
+    // A jewelled sunburst coin, crowned, on a bed of laurels over the dunes
+    <g>
+      {Array.from({ length: 24 }, (_, i) => (
+        <path key={i} d={i % 2 ? 'M80 72 L80 60' : 'M80 72 L80 50'} transform={`rotate(${i * 15} 80 108)`} stroke={i % 2 ? '#e0b43a' : trim} strokeWidth={i % 2 ? 2 : 3} strokeLinecap="round" />
+      ))}
+      {[0, 180].map((r) => <path key={r} d="M80 46 L84 52 L80 58 L76 52 Z" transform={`rotate(${r} 80 108)`} fill="#9f1239" stroke={INK} strokeWidth="0.8" />)}
+      <circle cx="80" cy="108" r="32" fill="#e0b43a" {...ink} />
+      <circle cx="80" cy="108" r="27" fill="none" stroke="#8a6a1a" strokeWidth="1.2" />
+      <circle cx="80" cy="108" r="24" fill="#f0c95a" />
+      <path d="M66 118 L68 98 L74 106 L80 94 L86 106 L92 98 L94 118 Z" fill="#fff4c2" {...ink} />
+      {[68, 80, 92].map((x, i) => <circle key={x} cx={x} cy={[98, 94, 98][i]} r="1.8" fill="#9f1239" />)}
+      <rect x="66" y="117" width="28" height="4" rx="1.5" fill="#c9a227" {...ink} />
+      {[-1, 1].map((s) => (
+        <g key={s} transform={s < 0 ? 'translate(160 0) scale(-1 1)' : undefined}>
+          <path d="M84 168 Q108 160 114 136" fill="none" stroke="#7a5a1a" strokeWidth="1.6" />
+          {[[90, 164], [98, 160], [105, 154], [110, 146], [113, 138]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx="5" ry="2.4" transform={`rotate(${-30 - i * 12} ${x} ${y})`} fill="#c9a227" stroke={INK} strokeWidth="0.6" />)}
+        </g>
+      ))}
+      <path d="M40 182 Q60 172 80 180 Q100 172 120 182" fill="none" stroke={deep} strokeWidth="2.6" strokeLinecap="round" />
+      <ellipse cx="80" cy="108" rx="40" ry="40" fill="none" stroke={cloth} strokeOpacity="0" />
+    </g>
+  )
+  return (
+    // A wreath of leaves around a blooming flower, with sheaves of wheat
+    <g>
+      <circle cx="80" cy="108" r="46" fill={deep} {...ink} />
+      <circle cx="80" cy="108" r="40" fill="none" stroke={trim} strokeOpacity="0.6" strokeWidth="1" />
+      {Array.from({ length: 18 }, (_, i) => {
+        const a = (i / 18) * 360
+        return <ellipse key={i} cx="80" cy="66" rx="5.2" ry="9" transform={`rotate(${a} 80 108) rotate(35 80 66)`} fill={i % 2 ? '#6aa84f' : '#8fbf6a'} stroke={INK} strokeWidth="0.7" />
+      })}
+      {[-1, 1].map((s) => (
+        <g key={s} transform={s < 0 ? 'translate(160 0) scale(-1 1)' : undefined}>
+          <path d="M84 150 Q96 130 102 104" fill="none" stroke={trim} strokeWidth="1.8" />
+          {[[100, 112], [98, 122], [95, 132], [91, 141]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx="3.4" ry="1.8" transform={`rotate(-50 ${x} ${y})`} fill={trim} stroke={INK} strokeWidth="0.5" />)}
+        </g>
+      ))}
+      {Array.from({ length: 8 }, (_, i) => <ellipse key={`b${i}`} cx="80" cy="91" rx="7" ry="13" transform={`rotate(${i * 45 + 22} 80 106)`} fill="#e89ab8" {...ink} />)}
+      {Array.from({ length: 6 }, (_, i) => <ellipse key={`f${i}`} cx="80" cy="96" rx="5.5" ry="10" transform={`rotate(${i * 60} 80 106)`} fill="#f9c6da" {...ink} />)}
+      <circle cx="80" cy="106" r="5.4" fill={trim} {...ink} />
+      {[[78, 104], [82, 105], [80, 108]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="0.8" fill="#7a5a1a" />)}
     </g>
   )
 }

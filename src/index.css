@@ -784,3 +784,6 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
   .crowns .crowns-sky, .crowns .crowns-fx, .crowns .banner-svg { filter: none !important; }
   .space-stars, .nebula { transform: none; }
 }
+
+/* The banner's cloth ripples in a breeze while you hover it */
+.banner.active .banner-cloth { filter: url(#cloth-wave); }
