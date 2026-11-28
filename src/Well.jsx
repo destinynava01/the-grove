@@ -138,7 +138,9 @@ function Orbits({ place, look, wishes, onFall }) {
 
   return (
     <section ref={box} className="space rise mt-4" style={{ '--glow': place.glow, viewTransitionName: 'place-art' }}>
-      {SPACE_STARS.map((s, i) => <span key={i} className="space-star twinkle" style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s, height: s.s, animationDelay: `${-s.d}s` }} />)}
+      <div className="space-stars">
+        {SPACE_STARS.map((s, i) => <span key={i} className="space-star twinkle" style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s, height: s.s, animationDelay: `${-s.d}s` }} />)}
+      </div>
       <div className="nebula" />
 
       {size.w > 0 && (
@@ -174,7 +176,7 @@ function Orbits({ place, look, wishes, onFall }) {
         <button key={w.key} ref={(el) => { worldEls.current[i] = el }} type="button" className={`world ${w.project ? '' : 'unmade'}`} {...hold}
           style={{ '--c': w.color, width: w.size, height: w.size }} onClick={() => setPicked(i)}
           aria-label={w.project ? `${w.project.name}: ${w.project.blurb}` : 'An unmade wish'}>
-          <span className="world-ball" />
+          <span className="world-ball"><span className="world-bands" style={{ animationDuration: `${10 + (i % 3) * 4}s` }} /></span>
           {w.ring && <span className="world-ring" />}
           <span className="world-name">{w.project ? w.project.name : 'an unmade wish'}</span>
         </button>

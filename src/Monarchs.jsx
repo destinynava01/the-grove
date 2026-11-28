@@ -29,6 +29,20 @@ export function MonarchsPage() {
       </header>
 
       <section className={`crowns world-${world} mt-8`} onMouseLeave={() => setHover(null)}>
+        <svg width="0" height="0" className="absolute" aria-hidden="true">
+          <filter id="heat-haze" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="2" seed="3">
+              <animate attributeName="baseFrequency" dur="6s" values="0.012 0.06;0.016 0.09;0.012 0.06" repeatCount="indefinite" />
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" scale="9" />
+          </filter>
+          <filter id="water-ripple" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="turbulence" baseFrequency="0.008 0.025" numOctaves="2" seed="8">
+              <animate attributeName="baseFrequency" dur="9s" values="0.008 0.025;0.011 0.018;0.008 0.025" repeatCount="indefinite" />
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" scale="12" />
+          </filter>
+        </svg>
         <div className="crowns-sky" aria-hidden="true" />
         {['fire', 'water', 'gold', 'land'].map((w) => (
           <div key={w} className={`crowns-fx fx-${w}`} aria-hidden="true">

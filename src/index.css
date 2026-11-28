@@ -703,3 +703,84 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
   .drift { transition: none; }
   .cursor-light { display: none; }
 }
+
+/* ---- Round two ---- */
+/* The title: letters rise in one by one, then a shimmer of light sweeps across now and then */
+.title-letter { display: inline-block; animation: letter-rise 0.9s cubic-bezier(0.2, 0.8, 0.3, 1.2) backwards; }
+@keyframes letter-rise { from { opacity: 0; transform: translateY(0.45em) rotate(6deg); filter: blur(6px); } }
+.title-shimmer { position: relative; }
+.title-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -10% -5%;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 240 / 0.55) 50%, transparent 60%);
+  background-size: 250% 100%;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  animation: shimmer 7s ease-in-out 2.2s infinite;
+}
+@keyframes shimmer { 0%, 70% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
+
+/* Shooting stars, now and then */
+.shooting-star {
+  position: absolute;
+  top: 8%;
+  left: 60%;
+  width: 140px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.9), transparent);
+  filter: drop-shadow(0 0 6px #e2f7ff);
+  opacity: 0;
+  transform: rotate(-28deg);
+  animation: shoot 11s ease-in infinite;
+}
+.shooting-star.s1 { top: 18%; left: 85%; animation-duration: 17s; animation-delay: 6s; }
+.shooting-star.s2 { top: 4%; left: 35%; animation-duration: 23s; animation-delay: 13s; }
+@keyframes shoot {
+  0%, 90% { opacity: 0; transform: rotate(-28deg) translateX(0); }
+  92% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(-28deg) translateX(-460px); }
+}
+
+/* The monarchs' worlds bend the air: heat haze for fire, a water ripple for water */
+.crowns.world-fire .crowns-sky, .crowns.world-fire .crowns-fx, .crowns.world-fire .banner:not(.active) .banner-svg { filter: url(#heat-haze); }
+.crowns.world-water .crowns-sky, .crowns.world-water .crowns-fx, .crowns.world-water .banner:not(.active) .banner-svg { filter: url(#water-ripple); }
+
+/* A sheen of light sweeps across portals and stones on hover */
+.portal::before, a.stone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.13) 48%, transparent 60%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  transition: background-position 0s;
+}
+.portal:hover::before, a.stone:hover::before { background-position: -60% 0; transition: background-position 0.9s ease; }
+
+/* The Starfall Well: banded worlds that turn, and stars that shift with the mouse */
+.world-ball { overflow: hidden; }
+.world-bands {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: repeating-linear-gradient(170deg, transparent 0 14%, rgb(255 255 255 / 0.16) 14% 20%, transparent 20% 31%, rgb(0 0 0 / 0.14) 31% 38%);
+  background-size: 200% 100%;
+  mix-blend-mode: soft-light;
+  animation: planet-turn 12s linear infinite;
+}
+.world.unmade .world-bands { display: none; }
+@keyframes planet-turn { from { background-position: 0 0; } to { background-position: -200% 0; } }
+.space-stars { position: absolute; inset: -20px; transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -10px)); transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1); }
+.nebula { transform: translate(calc(var(--mx, 0) * -26px), calc(var(--my, 0) * -16px)); transition: transform 1s cubic-bezier(0.2, 0.7, 0.3, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .title-letter, .title-shimmer::after, .shooting-star, .world-bands { animation: none !important; }
+  .shooting-star { display: none; }
+  .crowns .crowns-sky, .crowns .crowns-fx, .crowns .banner-svg { filter: none !important; }
+  .space-stars, .nebula { transform: none; }
+}

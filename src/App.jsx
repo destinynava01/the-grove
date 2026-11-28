@@ -225,7 +225,9 @@ function Clearing({ api, look, music, playMusic }) {
     <>
       <header className="flex min-h-[64vh] flex-col items-center justify-center text-center">
         <p className="rise font-display text-xs tracking-[0.6em] text-moss/80 sm:text-sm">ENTER QUIETLY</p>
-        <h1 className="rise glow-title mt-4 text-[13vw] leading-none sm:text-8xl" style={{ animationDelay: '0.15s' }}>The Grove</h1>
+        <h1 className="glow-title title-shimmer mt-4 text-[13vw] leading-none sm:text-8xl" aria-label="The Grove">
+          {[...'The Grove'].map((ch, i) => <span key={i} className="title-letter" style={{ animationDelay: `${0.15 + i * 0.07}s` }} aria-hidden="true">{ch === ' ' ? '\u00a0' : ch}</span>)}
+        </h1>
         <p className="rise mt-6 max-w-xl text-xl italic text-lichen/85 sm:text-2xl" style={{ animationDelay: '0.3s' }}>
           A hidden clearing for the things I make: experiments, memories turned into games, and fan worlds to fall into.
         </p>
