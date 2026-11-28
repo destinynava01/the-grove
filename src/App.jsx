@@ -24,13 +24,13 @@ export default function App() {
   const route = useRoute()
   const session = useSession()
   const api = useNotes(session)
-  const [look, setLook] = useTraveler()
+  const [look, setLook, lookSynced] = useTraveler(session)
   const place = PLACES.find((p) => p.id === route)
   return (
     <>
       <Forest />
       <main className="relative mx-auto max-w-6xl px-4 pb-24 sm:px-8">
-        {!place && route === 'wardrobe' && <WardrobePage look={look} setLook={setLook} />}
+        {!place && route === 'wardrobe' && <WardrobePage look={look} setLook={setLook} synced={lookSynced} />}
         {!place && route !== 'wardrobe' && <Clearing api={api} look={look} />}
         {place?.kind === 'well' && <WellPage place={place} api={api} look={look} />}
         {place && place.id !== 'journal' && place.kind !== 'well' && <PlacePage place={place} api={api} />}

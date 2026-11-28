@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { cloud } from './cloud'
 
-// The little traveler who walks the Grove. Every part can be swapped; their look is kept in this browser.
+// The little traveler who walks the Grove. Every part can be swapped. Their look is kept in this browser, and when
+// signed in, in your account too (the grove_traveler table), so it's the same on every device.
 
 // Pick-one parts: [id, label]
 export const PARTS = {
@@ -64,27 +66,53 @@ export const DEFAULT_LOOK = {
 
 const KEY = 'grove-traveler-2'
 
-function load() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || 'null')
-    if (!saved) return DEFAULT_LOOK
+// Fill in anything an older saved look doesn't have
+function normalize(saved) {
+  if (!saved || typeof saved !== 'object') return DEFAULT_LOOK
     // Looks saved before clothes were split into a top and a bottom
     if (saved.outfitColor && !saved.topColor) saved.topColor = saved.outfitColor
     if (saved.outfit && !saved.top) saved.top = { hoodie: 'hoodie', cloak: 'cloak', robe: 'dress' }[saved.outfit] ?? 'hoodie'
-    if (saved.hair === 'short') saved.hair = 'pixie'
-    return { ...DEFAULT_LOOK, ...saved }
-  } catch {
-    return DEFAULT_LOOK
-  }
+  if (saved.hair === 'short') saved.hair = 'pixie'
+  return { ...DEFAULT_LOOK, ...saved }
 }
 
-export function useTraveler() {
-  const [look, setLook] = useState(load)
+function readLocal() {
+  try { return normalize(JSON.parse(localStorage.getItem(KEY) || 'null')) } catch { return DEFAULT_LOOK }
+}
+function writeLocal(look) {
+  try { localStorage.setItem(KEY, JSON.stringify(look)) } catch { /* storage blocked */ }
+}
+
+// The traveler's look. Signed in, it comes from (and saves to) your account; the first time, what this browser has is
+// copied up. If the account table isn't there yet, it quietly stays in this browser.
+export function useTraveler(session) {
+  const [look, setLook] = useState(readLocal)
+  const userId = session?.user?.id
+  useEffect(() => {
+    if (!cloud || !userId) return
+    let gone = false
+    cloud.from('grove_traveler').select('look').eq('user_id', userId).maybeSingle().then(({ data, error }) => {
+      if (gone || error) return
+      if (data?.look) {
+        const next = normalize(data.look)
+        setLook(next)
+        writeLocal(next)
+      } else {
+        cloud.from('grove_traveler').upsert({ user_id: userId, look: readLocal() }).then(() => {})
+      }
+    })
+    return () => { gone = true }
+  }, [userId])
   const save = (next) => {
     setLook(next)
-    try { localStorage.setItem(KEY, JSON.stringify(next)) } catch { /* storage blocked */ }
+    writeLocal(next)
+    if (cloud && userId) {
+      cloud.from('grove_traveler').upsert({ user_id: userId, look: next, updated_at: new Date().toISOString() }).then(({ error }) => {
+        if (error) console.warn('The Grove could not save your traveler to your account:', error.message)
+      })
+    }
   }
-  return [look, save]
+  return [look, save, Boolean(cloud && userId)]
 }
 
 // A random traveler, for "Surprise me"

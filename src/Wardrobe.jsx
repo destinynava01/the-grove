@@ -18,7 +18,7 @@ const DRAWERS = [
 const LABEL = 'font-display text-xs tracking-[0.3em] text-lichen/60'
 const chip = (on) => `rounded-full border px-3 py-1 font-display text-sm transition ${on ? 'border-white bg-white/10 text-white' : 'border-white/15 text-lichen/70 hover:border-white/40'}`
 
-export function WardrobePage({ look, setLook }) {
+export function WardrobePage({ look, setLook, synced }) {
   const [draft, setDraft] = useState({ ...DEFAULT_LOOK, ...look })
   const [drawer, setDrawer] = useState('hair')
   const [walking, setWalking] = useState(false)
@@ -103,7 +103,7 @@ export function WardrobePage({ look, setLook }) {
       </div>
 
       <div className="wardrobe-bar">
-        <span className="hidden text-lg italic text-lichen/60 sm:inline">{changed ? 'Not worn yet' : 'This is what you’re wearing'}</span>
+        <span className="hidden text-lg italic text-lichen/60 sm:inline">{changed ? 'Not worn yet' : 'This is what you’re wearing'} · {synced ? 'saved to your account' : 'saved in this browser'}</span>
         <button type="button" onClick={leave} className="rounded-full border border-white/20 px-5 py-2.5 font-display text-lichen/80 hover:bg-white/5">Cancel</button>
         <button type="button" onClick={wear} className="rounded-full px-6 py-2.5 font-display font-bold tracking-wide text-[#06140f] transition hover:brightness-110" style={{ background: draft.light }}>
           Wear it
