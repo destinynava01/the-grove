@@ -633,3 +633,49 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
   border: 1px solid rgb(255 255 255 / 0.08);
   min-height: 140px;
 }
+
+/* ---- The Four Monarchs: banners that change the world ---- */
+.crowns { position: relative; overflow: hidden; border-radius: 24px; border: 1px solid rgb(255 255 255 / 0.1); box-shadow: 0 24px 50px rgb(0 0 0 / 0.5); }
+.crowns-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0d1424, #151a26 60%, #1b1a1e); transition: background 0.6s ease; }
+.crowns.world-fire .crowns-sky { background: linear-gradient(180deg, #2a0a05, #5a1a08 55%, #b2420e); }
+.crowns.world-water .crowns-sky { background: linear-gradient(180deg, #04121f, #0a2d45 55%, #12506b); }
+.crowns.world-gold .crowns-sky { background: linear-gradient(180deg, #2b1f08, #6b4e17 55%, #c9a227); }
+.crowns.world-land .crowns-sky { background: linear-gradient(180deg, #0b1a0c, #1f3b1a 55%, #3f6b2a); }
+.crowns-fx { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.6s ease; z-index: 1; }
+.crowns-fx i { position: absolute; display: block; animation-iteration-count: infinite; animation-timing-function: linear; }
+.crowns.world-fire .fx-fire, .crowns.world-water .fx-water, .crowns.world-gold .fx-gold, .crowns.world-land .fx-land { opacity: 1; }
+.fx-fire i { bottom: -10px; width: calc(5px * var(--s)); height: calc(5px * var(--s)); border-radius: 50%; background: #ffb347; box-shadow: 0 0 8px 2px #ff6a00; animation-name: ember-rise; }
+.fx-water i { top: -20px; width: 1.5px; height: calc(18px * var(--s)); background: linear-gradient(transparent, #bfe6ff); animation-name: rain-fall; animation-duration: 0.9s !important; }
+.fx-gold i { top: -10px; width: calc(4px * var(--s)); height: calc(4px * var(--s)); background: #ffe58a; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter: drop-shadow(0 0 3px #ffd966); animation-name: gold-drift; }
+.fx-land i { top: -12px; width: calc(9px * var(--s)); height: calc(5px * var(--s)); border-radius: 50% 0; background: #f4c2d7; animation-name: petal-fall; }
+.fx-land i:nth-child(3n) { background: #8fbf6a; }
+@keyframes ember-rise { from { transform: translateY(0); opacity: 1; } to { transform: translate(20px, -440px); opacity: 0; } }
+@keyframes rain-fall { from { transform: translate(0, 0); } to { transform: translate(-30px, 480px); } }
+@keyframes gold-drift { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(60px, 440px) rotate(180deg); opacity: 0; } }
+@keyframes petal-fall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(30px, 220px) rotate(160deg); } 100% { transform: translate(-10px, 460px) rotate(320deg); } }
+.banner { position: relative; padding: 4px; border-radius: 16px; text-align: center; transition: transform 0.35s ease, filter 0.5s ease; }
+.banner-cloth { transform-box: fill-box; transform-origin: 50% 0; transition: transform 0.4s ease; }
+.banner:hover .banner-cloth, .banner.active .banner-cloth { animation: banner-sway 2.6s ease-in-out infinite; }
+@keyframes banner-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+.banner.active { transform: translateY(-8px); filter: drop-shadow(0 0 22px rgb(255 255 255 / 0.25)); }
+.banner.open .banner-svg { filter: drop-shadow(0 0 14px rgb(253 230 138 / 0.5)); }
+.banner:focus-visible { outline: 2px solid #fde68a; outline-offset: 4px; }
+.banner .mark { opacity: 0; transition: opacity 0.6s ease; }
+.crowns.world-fire .banner:not(.active) .mark-fire, .crowns.world-water .banner:not(.active) .mark-water,
+.crowns.world-gold .banner:not(.active) .mark-gold, .crowns.world-land .banner:not(.active) .mark-land { opacity: 1; }
+.crowns.world-fire .banner:not(.active) { filter: sepia(0.35) brightness(0.82); }
+.crowns.world-water .banner:not(.active) { filter: saturate(0.75) brightness(0.85); }
+.crowns.world-gold .banner:not(.active) { filter: brightness(1.08) saturate(1.15); }
+.ember-dot { animation: flicker 1.4s ease-in-out infinite; }
+.drip { animation: drip 1.6s ease-in infinite; }
+@keyframes drip { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+.monarch-scroll {
+  padding: 1.75rem 1.75rem 1.5rem;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 30% 10%, #fbf3df, #f1e3c2 60%, #e3cf9f);
+  border-top: 10px solid var(--cloth);
+  border-bottom: 10px solid var(--cloth);
+  box-shadow: inset 0 0 40px rgb(120 80 30 / 0.25), 0 0 0 2px var(--trim), 0 24px 50px rgb(0 0 0 / 0.5);
+}
+.monarch-scroll .spoiler { padding: 0.6rem 0.9rem; border-radius: 8px; background: rgb(122 46 30 / 0.08); border: 1px dashed rgb(122 46 30 / 0.35); }
+@media (prefers-reduced-motion: reduce) { .crowns-fx i, .banner-cloth, .ember-dot, .drip { animation: none !important; } }

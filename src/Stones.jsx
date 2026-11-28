@@ -6,7 +6,7 @@ export function Stone({ project, glow }) {
   const Tag = project.url ? 'a' : 'div'
   return (
     <Tag className="stone flex min-h-64 flex-col items-center px-7 pb-8 pt-12 text-center" style={{ '--glow': glow }}
-      {...(project.url ? { href: project.url, target: '_blank', rel: 'noreferrer' } : {})}>
+      {...(project.url ? (project.url.startsWith('#') ? { href: project.url } : { href: project.url, target: '_blank', rel: 'noreferrer' }) : {})}>
       <span className="carved rune text-6xl leading-none" aria-hidden="true">{project.rune ?? 'ᛟ'}</span>
       <h3 className="mt-5 font-display text-2xl font-bold tracking-wide text-white">{project.name}</h3>
       <p className="mt-2 text-lg leading-snug text-lichen/80">{project.blurb}</p>

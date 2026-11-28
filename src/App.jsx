@@ -10,6 +10,7 @@ import { Seed, Stone } from './Stones'
 import { PetWalker, Resident, Walker } from './Traveler'
 import { WardrobePage } from './Wardrobe'
 import { Workbench } from './Workshop'
+import { MonarchsPage } from './Monarchs'
 import { JukeboxProp, MusicBoundary, MusicPlayer } from './Jukebox'
 import { RECORDS } from './music'
 import { useTraveler } from './travelerLook'
@@ -37,7 +38,8 @@ export default function App() {
       <Forest />
       <main className="relative mx-auto max-w-6xl px-4 pb-24 sm:px-8">
         {!place && route === 'wardrobe' && <WardrobePage look={look} setLook={setLook} synced={lookSynced} />}
-        {!place && route !== 'wardrobe' && <Clearing api={api} look={look} music={music} playMusic={playMusic} />}
+        {!place && route === 'monarchs' && <MonarchsPage />}
+        {!place && route !== 'wardrobe' && route !== 'monarchs' && <Clearing api={api} look={look} music={music} playMusic={playMusic} />}
         {place?.kind === 'well' && <WellPage place={place} api={api} look={look} />}
         {place && place.id !== 'journal' && place.kind !== 'well' && <PlacePage place={place} api={api} look={look} />}
         {place?.id === 'journal' && <JournalPage api={api} look={look} />}

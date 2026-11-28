@@ -41,5 +41,6 @@ export const STATUS = {
 }
 
 export const PROJECTS = [
+  { name: 'The Four Monarchs', area: 'memories', blurb: 'Four rulers, four kingdoms, one cycle to break', status: 'seed', url: '#/monarchs', rune: 'ᛟ' },
   // { name: 'Firefly Trails', area: 'workshop', blurb: 'Trying out particle effects', status: 'sprout', url: 'https://…', rune: 'ᛃ' },
 ]
