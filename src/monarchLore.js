@@ -18,7 +18,7 @@ export const MONARCHS = [
     crown: 'Chosen',
     colors: { cloth: '#2f6f78', deep: '#1d4a51', trim: '#d4af37' },
     notes: [
-      ['How she came to the throne', 'When a monarch of the islands dies, they are believed to be reborn at once. The advisors then choose a child who is “chosen”, though the people are unsure what marks them. Only this kingdom crowns its rulers this way.'],
+      ['How she came to the throne', 'When a monarch of the islands dies, they are believed to be reborn at once. The advisors choose the newborn who is “chosen”: monarchs are chosen at birth, though the people are unsure what marks them. Only this kingdom crowns its rulers this way.'],
       ['Her mysteries', 'Her eyes have been closed her entire life. Her neck and legs are never seen, hidden by a high collar and a floor-length gown, so the player is never quite sure she is entirely human.'],
       ['Her look', 'Long, wavy dark brown hair, a teal gown with a high gold-trimmed collar, a dusty rose sash, and a teal teardrop earring.'],
       ['Her weapon', 'A long lance whose head is shaped like a jellyfish. Twisting its midsection unwraps the tentacles, making it even more deadly, and a dagger can be drawn from the other end.'],

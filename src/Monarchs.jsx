@@ -291,27 +291,49 @@ function Marks() {
 function Crest({ id, trim, deep, cloth }) {
   const ink = { stroke: INK, strokeWidth: 1.2, strokeLinejoin: 'round' }
   if (id === 'iara') return (
-    // A pearl-rimmed medallion: her jellyfish lance rising through the waves, its bell a closed eye
+    // A pearl-rimmed medallion holding the sea: a scallop shell rising from the waves, shells on the seabed, and her
+    // jellyfish above it, its bell a closed eye, trailing its tentacles into the water
     <g>
+      <defs>
+        <clipPath id="iara-medal"><ellipse cx="80" cy="112" rx="44" ry="56" /></clipPath>
+        <linearGradient id="iara-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5aa9b3" /><stop offset="1" stopColor="#1d4a51" /></linearGradient>
+        <linearGradient id="iara-shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fbeadf" /><stop offset="1" stopColor="#e7b3a3" /></linearGradient>
+      </defs>
       <ellipse cx="80" cy="112" rx="44" ry="56" fill={deep} {...ink} />
+      <g clipPath="url(#iara-medal)">
+        <rect x="30" y="50" width="100" height="130" fill="url(#iara-sky)" />
+        <circle cx="104" cy="74" r="6" fill="#f4f1ea" opacity="0.8" />
+        {/* the lance, rising behind the shell */}
+        <path d="M80 60 L80 168" stroke={trim} strokeWidth="2.4" strokeLinecap="round" />
+        {/* the scallop shell */}
+        <path d="M80 140 L36.8 124.3 Q33.5 114.5 43.5 112.0 Q43.3 101.7 53.6 102.3 Q56.6 92.5 66.2 96.1 Q71.9 87.6 80.0 94.0 Q88.1 87.6 93.8 96.1 Q103.4 92.5 106.4 102.3 Q116.7 101.7 116.5 112.0 Q126.5 114.5 123.2 124.3 Z" fill="url(#iara-shell)" stroke={INK} strokeWidth="1.1" strokeLinejoin="round" />
+        <path d="M80 140 L43.5 112.0 M80 140 L53.6 102.3 M80 140 L66.2 96.1 M80 140 L80.0 94.0 M80 140 L93.8 96.1 M80 140 L106.4 102.3 M80 140 L116.5 112.0" stroke="#c98a7a" strokeWidth="1" opacity="0.8" />
+        <path d="M72 140 L66 148 L80 146 Z M88 140 L94 148 L80 146 Z" fill="#e7b3a3" stroke={INK} strokeWidth="0.8" />
+        {/* the sea */}
+        <path d="M28 132 Q40 124 52 132 T76 132 T100 132 T124 132 T148 132 V182 H28 Z" fill="#1f6f80" />
+        <path d="M28 132 Q40 124 52 132 T76 132 T100 132 T124 132 T148 132" fill="none" stroke="#e6f7fb" strokeOpacity="0.7" strokeWidth="1.4" />
+        <path d="M24 146 Q38 136 52 146 T80 146 T108 146 T136 146 V182 H24 Z" fill="#2b8ca0" />
+        {[[40, 141], [66, 141], [94, 141], [120, 141]].map(([x, y]) => <path key={x} d={`M${x - 6} ${y + 2} Q${x} ${y - 6} ${x + 6} ${y - 1} Q${x + 2} ${y - 2} ${x + 1} ${y + 1}`} fill="none" stroke="#f4fbff" strokeWidth="1.6" strokeLinecap="round" />)}
+        <path d="M26 156 Q42 149 58 156 T90 156 T122 156 T154 156 V182 H26 Z" fill="#17566a" />
+        {/* shells on the seabed: a spiral conch, a starfish, pearls */}
+        <g transform="translate(61 154) rotate(-20)">
+          <path d="M-8 2 Q-9 -6 0 -7 Q8 -6 8 0 Q7 5 0 5 Q-4 4 -3 0 Q-2 -3 2 -2" fill="#f2d3b8" stroke={INK} strokeWidth="0.8" />
+          <path d="M8 0 L12 3 L8 4" fill="#f2d3b8" stroke={INK} strokeWidth="0.8" />
+        </g>
+        <path d="M99 148 L101 153 L106 153 L102 156 L104 161 L99 158 L94 161 L96 156 L92 153 L97 153 Z" fill="#f08a6b" stroke={INK} strokeWidth="0.7" strokeLinejoin="round" />
+        {[[74, 158], [86, 160], [108, 157]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.8" fill="#f4f1ea" stroke={INK} strokeWidth="0.4" />)}
+        {/* her jellyfish: the bell a closed eye, tentacles trailing into the water */}
+        {[66, 73, 87, 94].map((x, i) => <path key={x} d={`M${x} 82 q${i < 2 ? -4 : 4} 12 0 24 q${i < 2 ? 4 : -4} 12 0 26`} fill="none" stroke={trim} strokeWidth="1.5" strokeLinecap="round" opacity="0.9" />)}
+        <path d="M60 82 Q80 52 100 82 Z" fill={trim} {...ink} />
+        <path d="M63 80 Q80 70 97 80" fill="none" stroke="#fff4c2" strokeOpacity="0.55" strokeWidth="1.1" />
+        <path d="M64 79 Q80 90 96 79" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+        {[69, 75, 80, 85, 91].map((x, i) => <path key={x} d={`M${x} ${83 + (i === 2 ? 1.6 : i % 2)} l${(x - 80) * 0.06} 3.6`} stroke={INK} strokeWidth="1.1" strokeLinecap="round" />)}
+      </g>
       <ellipse cx="80" cy="112" rx="44" ry="56" fill="none" stroke={trim} strokeWidth="2.4" />
-      <ellipse cx="80" cy="112" rx="38" ry="50" fill="none" stroke={trim} strokeOpacity="0.5" strokeWidth="1" />
       {Array.from({ length: 22 }, (_, i) => {
         const a = (i / 22) * Math.PI * 2
         return <circle key={i} cx={80 + Math.cos(a) * 44} cy={112 + Math.sin(a) * 56} r="2" fill="#f4f1ea" stroke={INK} strokeWidth="0.4" />
       })}
-      {/* the lance */}
-      <path d="M80 64 L80 160" stroke={trim} strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M77 150 L83 150 L82 162 L78 162 Z" fill="#f4f1ea" stroke={INK} strokeWidth="0.6" />
-      {/* the bell: a closed eye */}
-      <path d="M56 98 Q80 62 104 98 Z" fill={trim} {...ink} />
-      <path d="M58 96 Q80 84 102 96" fill="none" stroke="#fff4c2" strokeOpacity="0.5" strokeWidth="1.2" />
-      <path d="M61 95 Q80 108 99 95" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
-      {[66, 73, 80, 87, 94].map((x, i) => <path key={x} d={`M${x} ${100 + (i === 2 ? 2 : i % 2)} l${(x - 80) * 0.06} 4`} stroke={INK} strokeWidth="1.2" strokeLinecap="round" />)}
-      {/* tentacles, flowing down into the waves */}
-      {[62, 70, 90, 98].map((x, i) => <path key={x} d={`M${x} 100 q${i < 2 ? -5 : 5} 10 0 20 q${i < 2 ? 5 : -5} 10 0 20`} fill="none" stroke={trim} strokeWidth="1.8" strokeLinecap="round" />)}
-      <path d="M44 146 q9 -6 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#bfe6ff" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M48 156 q8 -5 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#bfe6ff" strokeOpacity="0.55" strokeWidth="2" strokeLinecap="round" />
     </g>
   )
   if (id === 'pyraxis') return (
