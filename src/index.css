@@ -181,3 +181,136 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
   .flicker, .spark, .float, .rise-star { animation: none !important; }
   .leaf { transform: none; }
 }
+
+/* ---- The traveler ---- */
+.walker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  pointer-events: none;
+  transition-property: transform;
+  transition-timing-function: linear;
+}
+.walker-body { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
+.walker-body.entering { animation: step-in 0.45s ease-in forwards; }
+@keyframes step-in { to { transform: translate(-50%, -130%) scale(0.35); opacity: 0; } }
+.walker-name { position: absolute; top: 100%; margin-top: 2px; white-space: nowrap; font-family: var(--font-display); font-size: 0.65rem; letter-spacing: 0.25em; opacity: 0.8; }
+.sprite .leg { transform-box: fill-box; transform-origin: 50% 0; }
+.sprite.walking .leg-l { animation: stride 0.34s ease-in-out infinite alternate; }
+.sprite.walking .leg-r { animation: stride 0.34s ease-in-out infinite alternate-reverse; }
+.sprite.walking .sprite-body { animation: bob 0.17s ease-in-out infinite alternate; }
+@keyframes stride { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes bob { to { transform: translateY(-1.5px); } }
+.sprite .lantern { transform-box: fill-box; transform-origin: 20% 0; animation: swing 2.6s ease-in-out infinite; }
+@keyframes swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.traveler-stage {
+  border-radius: 46% 46% 14px 14px / 38% 38% 14px 14px;
+  background: radial-gradient(ellipse at 50% 80%, color-mix(in srgb, var(--glow) 22%, transparent), transparent 65%), rgb(0 0 0 / 0.25);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+@keyframes float-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.float-slow { animation: float-slow 3.2s ease-in-out infinite; }
+
+/* ---- The Wishing Well: space ---- */
+.space {
+  position: relative;
+  height: clamp(560px, 82vh, 800px);
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid color-mix(in srgb, var(--glow) 30%, transparent);
+  background: radial-gradient(ellipse at 50% 56%, #1a1640 0%, #0a0a22 45%, #03040c 100%);
+  box-shadow: 0 0 80px -30px var(--glow), 0 30px 60px rgb(0 0 0 / 0.5);
+}
+.space-star, .fall-stars span { position: absolute; border-radius: 9999px; background: #f4f1ff; }
+.nebula {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 30% at 18% 28%, rgb(240 171 252 / 0.13), transparent 70%),
+    radial-gradient(ellipse 35% 28% at 82% 70%, rgb(125 211 252 / 0.1), transparent 70%),
+    radial-gradient(ellipse 30% 22% at 70% 18%, rgb(253 230 138 / 0.08), transparent 70%);
+}
+@keyframes drift-space { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
+.drift-space { animation: drift-space 6s ease-in-out infinite; }
+
+.world { position: absolute; left: 0; top: 0; border-radius: 9999px; cursor: pointer; will-change: transform; }
+.world-ball {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.75) 0, var(--c) 22%, color-mix(in srgb, var(--c) 35%, #000) 78%);
+  box-shadow: 0 0 26px -4px var(--c), inset -5px -7px 12px rgb(0 0 0 / 0.4);
+  transition: box-shadow 0.3s ease;
+}
+.world-ring {
+  position: absolute;
+  left: -38%;
+  right: -38%;
+  top: 36%;
+  height: 28%;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--c) 75%, white);
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+.world-name {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--c);
+  opacity: 0.75;
+}
+.world:hover .world-ball, .world:focus-visible .world-ball { box-shadow: 0 0 44px 2px var(--c), inset -5px -7px 12px rgb(0 0 0 / 0.4); }
+.world:hover .world-name, .world:focus-visible .world-name { opacity: 1; }
+.world:focus-visible { outline: 2px solid var(--c); outline-offset: 6px; }
+.world.unmade .world-ball {
+  background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.25) 0, color-mix(in srgb, var(--c) 35%, transparent) 30%, transparent 80%);
+  border: 1.5px dashed color-mix(in srgb, var(--c) 55%, transparent);
+  box-shadow: 0 0 22px -8px var(--c);
+}
+.world.unmade .world-name { font-style: italic; opacity: 0.55; }
+
+/* ---- Falling down the well ---- */
+.fall { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: #03040c; cursor: pointer; animation: fall-out 0.6s ease-in 2.9s both; }
+@keyframes fall-out { to { opacity: 0; visibility: hidden; } }
+.fall-well-box { position: absolute; left: 50%; top: 50%; width: max(100vw, 160vh); aspect-ratio: 16 / 10; transform: translate(-50%, -50%); }
+.fall-well { width: 100%; height: 100%; transform-origin: 50% 64%; animation: well-zoom 1.15s cubic-bezier(0.6, 0, 0.9, 0.45) both; }
+@keyframes well-zoom { 0% { transform: scale(1); opacity: 1; } 75% { opacity: 1; } 100% { transform: scale(11); opacity: 0; } }
+.fall-shaft { position: absolute; inset: 0; opacity: 0; animation: shaft 2.1s linear 0.8s both; background: radial-gradient(circle, #1a1408 0%, #050402 70%); }
+@keyframes shaft { 0% { opacity: 0; } 12% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
+.shaft-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 70vmax;
+  height: 70vmax;
+  margin: -35vmax 0 0 -35vmax;
+  border-radius: 50%;
+  border: 0.8vmax solid #5a5247;
+  box-shadow: inset 0 0 40px rgb(253 230 138 / 0.15), 0 0 30px rgb(0 0 0 / 0.8);
+  animation: ring-rush 0.7s linear infinite;
+}
+@keyframes ring-rush { from { transform: scale(0.05); opacity: 0; } 30% { opacity: 0.9; } to { transform: scale(2.4); opacity: 0; } }
+.streak { position: absolute; top: 0; width: 2px; border-radius: 2px; background: linear-gradient(transparent, #fde68a); animation: streak 0.6s linear infinite; }
+@keyframes streak { from { transform: translateY(110vh); } to { transform: translateY(-30vh); } }
+.fall-stars { position: absolute; inset: 0; opacity: 0; animation: stars-in 0.9s ease-out 2.3s both; background: radial-gradient(ellipse at 50% 56%, #1a1640 0%, #0a0a22 45%, #03040c 100%); }
+@keyframes stars-in { to { opacity: 1; } }
+.fall-traveler { position: absolute; left: 50%; top: 50%; margin: -43px 0 0 -32px; animation: tumble 2.5s cubic-bezier(0.2, 0.7, 0.3, 1) 0.45s both; }
+@keyframes tumble {
+  0% { transform: translateY(-60vh) rotate(0deg) scale(0.5); opacity: 0; }
+  10% { opacity: 1; }
+  75% { transform: translateY(0) rotate(660deg) scale(1.15); }
+  100% { transform: translateY(0) rotate(720deg) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite *, .float-slow, .drift-space, .walker-body.entering { animation: none !important; }
+  .walker { transition: none !important; }
+}

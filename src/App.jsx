@@ -1,12 +1,16 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { cloud } from './cloud'
 import Forest from './Forest'
 import { NoteBoard, NoteCard, NoteEditor } from './Notes'
 import { useNotes, useSession } from './noteStore'
 import { AREAS, PROJECTS } from './projects'
-import { useRoute } from './router'
+import { go, useRoute } from './router'
 import { GladeScene, JournalScene, WellScene, WorkshopScene } from './Scenes'
 import { Seed, Stone } from './Stones'
+import { TravelerMaker, Walker } from './Traveler'
+import { useTraveler } from './travelerLook'
+import { HOME_Y, useWalker } from './walker'
+import { WellPage } from './Well'
 
 // The Grove: my home page. The clearing (#/) shows four portals; each opens its own place: the Workshop, the Memory
 // Glade, the Wishing Well (projects and notes) and the Journal (every note).
@@ -18,13 +22,15 @@ export default function App() {
   const route = useRoute()
   const session = useSession()
   const api = useNotes(session)
+  const [look, setLook] = useTraveler()
   const place = PLACES.find((p) => p.id === route)
   return (
     <>
       <Forest />
       <main className="relative mx-auto max-w-6xl px-4 pb-24 sm:px-8">
-        {!place && <Clearing api={api} />}
-        {place && place.id !== 'journal' && <PlacePage place={place} api={api} />}
+        {!place && <Clearing api={api} look={look} setLook={setLook} />}
+        {place?.id === 'wishes' && <WellPage place={place} api={api} look={look} />}
+        {place && place.id !== 'journal' && place.id !== 'wishes' && <PlacePage place={place} api={api} />}
         {place?.id === 'journal' && <JournalPage api={api} />}
         <Footer session={session} api={api} />
       </main>
@@ -32,7 +38,24 @@ export default function App() {
   )
 }
 
-function Clearing({ api }) {
+function Clearing({ api, look, setLook }) {
+  const area = useRef(null)
+  const { s, walkTo, enter } = useWalker(area)
+  const [making, setMaking] = useState(false)
+  // Clicking a portal: the traveler walks up to it and steps through (down the Wishing Well, they fall)
+  const visit = (e, place) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    const a = area.current.getBoundingClientRect()
+    const art = e.currentTarget.querySelector('.portal-art').getBoundingClientRect()
+    walkTo(art.left - a.left + art.width / 2, art.bottom - a.top - 4, () => enter(() => go(place.id, place.id === 'wishes' ? 'fall' : null)))
+  }
+  // Clicking the ground: wander there
+  const wander = (e) => {
+    if (e.target.closest('a, button')) return
+    const a = area.current.getBoundingClientRect()
+    walkTo(e.clientX - a.left, Math.max(HOME_Y, e.clientY - a.top))
+  }
   return (
     <>
       <header className="flex min-h-[72vh] flex-col items-center justify-center text-center">
@@ -48,25 +71,30 @@ function Clearing({ api }) {
         </button>
       </header>
 
-      <section id="portals" className="scroll-mt-8">
+      <section id="portals" ref={area} onClick={wander} className="relative scroll-mt-8">
         <p className="text-center font-display text-xs tracking-[0.5em] text-moss/70">FOUR PATHS LEAD FROM THE CLEARING</p>
-        <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
-          {PLACES.map((p, i) => <Portal key={p.id} place={p} api={api} delay={i * 0.12} />)}
+        <button type="button" onClick={() => setMaking(true)} className="absolute right-0 top-9 font-display text-xs tracking-[0.25em] text-moss/60 transition hover:text-moss">
+          {look.name ? `✎ ${look.name.toUpperCase()}` : '✎ YOUR TRAVELER'}
+        </button>
+        <div className="mt-24 grid grid-cols-1 gap-8 sm:grid-cols-2">
+          {PLACES.map((p, i) => <Portal key={p.id} place={p} api={api} delay={i * 0.12} onVisit={visit} />)}
         </div>
+        <Walker look={look} s={s} />
       </section>
+      {making && <TravelerMaker look={look} onSave={setLook} onClose={() => setMaking(false)} />}
 
       {api.mode !== 'locked' && api.mode !== 'loading' && api.notes.length > 0 && <Recent api={api} />}
     </>
   )
 }
 
-function Portal({ place, api, delay }) {
+function Portal({ place, api, delay, onVisit }) {
   const Scene = SCENES[place.id]
   const stones = PROJECTS.filter((p) => p.area === place.id).length
   const notes = api.mode === 'locked' ? null : api.notes.filter((n) => place.id === 'journal' || n.section === place.id).length
   const bits = [place.id !== 'journal' && `${stones} ${stones === 1 ? 'stone' : 'stones'}`, notes !== null && `${notes} ${notes === 1 ? 'note' : 'notes'}`].filter(Boolean)
   return (
-    <a href={`#/${place.id}`} className="portal rise group" style={{ '--glow': place.glow, animationDelay: `${delay}s` }}>
+    <a href={`#/${place.id}`} onClick={(e) => onVisit(e, place)} className="portal rise group" style={{ '--glow': place.glow, animationDelay: `${delay}s` }}>
       <div className="portal-art"><Scene /></div>
       <div className="relative px-6 pb-6 pt-4">
         <div className="flex items-center gap-3">

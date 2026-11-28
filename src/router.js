@@ -13,4 +13,8 @@ export function useRoute() {
   return route
 }
 
-export const go = (path) => { window.location.hash = `/${path}` }
+// How the traveler arrives at the next place (say, 'fall' down the Wishing Well). Read once by the page they land on.
+let entrance = null
+export const go = (path, how = null) => { entrance = how; window.location.hash = `/${path}` }
+export const peekEntrance = () => entrance
+export const clearEntrance = () => { entrance = null }

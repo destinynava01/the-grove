@@ -1,16 +1,9 @@
 import { useEffect, useRef } from 'react'
+import { rng } from './random'
 
 // The night forest behind everything: sky, stars, the moon, misty hills and layers of trees that drift at different
 // speeds as you scroll, plus fireflies. Pure SVG and CSS; nothing here is clickable.
 
-// A small seeded random so the forest looks the same on every visit
-function rng(seed) {
-  let s = seed
-  return () => {
-    s = (s * 16807) % 2147483647
-    return (s - 1) / 2147483646
-  }
-}
 
 // A jagged line of pine trees along the bottom of a 1440-wide layer
 function pines(seed, { base, minH, maxH, step }) {
