@@ -16,10 +16,11 @@ export function smoothPath(pts) {
 
 export function usePathWalker(pathRef, d, onMove) {
   const el = useRef(null)
+  const pet = useRef(null) // the companion's element, if there is one
   const moved = useRef(onMove)
   useEffect(() => { moved.current = onMove })
   const [pose, setPose] = useState({ walking: false, facing: 1, entering: false })
-  const st = useRef({ L: 0, target: null, then: null, keys: null, speed: KEY_SPEED, raf: 0, last: 0, busy: false, facing: 1 })
+  const st = useRef({ L: 0, target: null, then: null, keys: null, speed: KEY_SPEED, raf: 0, last: 0, busy: false, facing: 1, lastDir: 1, petL: null, petX: null })
 
   const point = (L) => pathRef.current.getPointAtLength(L)
   const total = () => pathRef.current?.getTotalLength() ?? 0
@@ -41,6 +42,39 @@ export function usePathWalker(pathRef, d, onMove) {
     setPose((p) => (p.walking ? { ...p, walking: false } : p))
   }
   useEffect(() => () => cancelAnimationFrame(st.current.raf), [])
+
+  // The companion trots a little way behind you along the path, catching up when you stop
+  useEffect(() => {
+    let raf = 0
+    let last = performance.now()
+    const loop = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000)
+      last = now
+      const s = st.current
+      const path = pathRef.current
+      const p = pet.current
+      if (path && p) {
+        const end = path.getTotalLength()
+        let target = s.L - 30 * s.lastDir
+        if (target < 0 || target > end) target = s.L + 30 * s.lastDir
+        target = Math.min(Math.max(target, 0), end)
+        const from = s.petL ?? target
+        const next = reducedMotion() ? target : from + (target - from) * Math.min(1, dt * 4)
+        if (s.petL === null || Math.abs(next - from) > 0.05) {
+          const at = path.getPointAtLength(next)
+          if (s.petX !== null && Math.abs(at.x - s.petX) > 0.2) p.style.setProperty('--face', at.x < s.petX ? -1 : 1)
+          p.style.transform = `translate(${at.x}px, ${at.y}px)`
+          s.petX = at.x
+        }
+        const moving = Math.abs(target - next) > 1.5
+        if (moving !== p.classList.contains('moving')) p.classList.toggle('moving', moving)
+        s.petL = next
+      }
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(raf)
+  }, [pathRef])
 
   function tick(now) {
     const s = st.current
@@ -70,6 +104,7 @@ export function usePathWalker(pathRef, d, onMove) {
       then?.()
       return
     }
+    s.lastDir = dir
     const before = point(s.L)
     s.L = Math.min(Math.max(s.L + dir * step, 0), total())
     const p = put()
@@ -127,7 +162,29 @@ export function usePathWalker(pathRef, d, onMove) {
     setTimeout(() => { s.busy = false; then() }, reducedMotion() ? 0 : 450)
   }
 
-  return { el, pose, st, walkTo, jump, setKeys, enter }
+  return { el, pet, pose, st, walkTo, jump, setKeys, enter }
+}
+
+// Stand still for a while and the traveler does something: waves, yawns, hops, or sits down (until they move again)
+const IDLE_POSES = [['wave', 2200], ['yawn', 2400], ['hop', 1300], ['sit', 0]]
+export function useIdlePose(moving) {
+  const [pose, setPose] = useState(null)
+  useEffect(() => {
+    const timers = []
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms))
+    if (moving || reducedMotion()) {
+      later(() => setPose(null), 0)
+    } else {
+      const next = () => later(() => {
+        const [name, ms] = IDLE_POSES[Math.floor(Math.random() * IDLE_POSES.length)]
+        setPose(name)
+        if (ms) later(() => { setPose(null); next() }, ms)
+      }, 4000 + Math.random() * 4000)
+      next()
+    }
+    return () => timers.forEach(clearTimeout)
+  }, [moving])
+  return moving ? null : pose
 }
 
 // Arrow keys (or W A S D) walk the traveler; Enter or Space does whatever onAction says (say, go through a portal)

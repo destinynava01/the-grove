@@ -444,3 +444,50 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
   border: 1px solid rgb(255 255 255 / 0.1);
   backdrop-filter: blur(6px);
 }
+
+/* ---- Companions ---- */
+.pet { position: absolute; left: 0; top: 0; z-index: 19; pointer-events: none; transition: opacity 0.3s ease; }
+.pet-inner { transform: translate(-50%, -100%); }
+.pet-face { transform: scaleX(var(--face, 1)); }
+@keyframes pet-trot { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
+@keyframes pet-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.95); } }
+@keyframes pet-float { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(-9px); } }
+@keyframes firefly-orbit { from { transform: rotate(0deg) translateX(7px) rotate(0deg); } to { transform: rotate(360deg) translateX(7px) rotate(-360deg); } }
+.pet-svg { transform-origin: 50% 100%; animation: pet-breathe 2.6s ease-in-out infinite; }
+.pet.moving .pet-svg, .mirror-pet.moving .pet-svg { animation: pet-trot 0.22s ease-in-out infinite alternate; }
+.pet-ghost, .pet-fireflies, .pet.moving .pet-ghost, .pet.moving .pet-fireflies { animation: pet-float 2.4s ease-in-out infinite; }
+.firefly-orbit { transform-box: view-box; transform-origin: 12px 14px; animation: firefly-orbit 2.7s linear infinite; }
+.mirror-pet { position: absolute; left: 12%; bottom: 13%; }
+.mirror-glass { position: relative; }
+
+/* ---- Walking trails ---- */
+.fx { position: absolute; pointer-events: none; transform: translate(-50%, -50%); animation-fill-mode: forwards; }
+.fx-sparkles, .fx-stars { width: 7px; height: 7px; background: var(--c); filter: drop-shadow(0 0 4px var(--c)); }
+.fx-sparkles { clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: fx-twinkle 0.9s ease-out; }
+.fx-stars { width: 9px; height: 9px; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); animation: fx-drift 1.3s ease-out; }
+.fx-petals { width: 7px; height: 4px; border-radius: 50%; background: #f9a8d4; animation: fx-petal 1.7s ease-in; }
+.fx-bubbles { width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.75); background: rgb(255 255 255 / 0.12); animation: fx-bubble 1.6s ease-out; }
+.fx-footprints { width: 5px; height: 3px; border-radius: 50%; background: rgb(0 0 0 / 0.55); animation: fx-fade 3s ease-in; }
+@keyframes fx-twinkle { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); } 100% { opacity: 0; transform: translate(-50%, -80%) scale(0.4); } }
+@keyframes fx-drift { 0% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg); } 100% { opacity: 0; transform: translate(-50%, -260%) rotate(90deg); } }
+@keyframes fx-petal { 0% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg); } 100% { opacity: 0; transform: translate(-10%, 220%) rotate(220deg); } }
+@keyframes fx-bubble { 0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.6); } 100% { opacity: 0; transform: translate(-50%, -380%) scale(1.3); } }
+@keyframes fx-fade { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---- Idle poses ---- */
+.sprite .sprite-body, .sprite .leg { transition: transform 0.3s ease; }
+.sprite.pose-wave .arm-r { animation: wave-arm 0.42s ease-in-out infinite alternate; }
+@keyframes wave-arm { from { transform: rotate(-155deg); } to { transform: rotate(-118deg); } }
+.sprite.pose-yawn .sprite-body { animation: yawn-stretch 2.4s ease-in-out; transform-origin: 50% 100%; transform-box: fill-box; }
+.sprite.pose-yawn .arm-l { animation: yawn-arm-l 2.4s ease-in-out; }
+.sprite.pose-yawn .arm-r { animation: yawn-arm-r 2.4s ease-in-out; }
+@keyframes yawn-stretch { 0%, 100% { transform: none; } 35%, 65% { transform: scaleY(1.05); } }
+@keyframes yawn-arm-l { 0%, 100% { transform: none; } 35%, 65% { transform: rotate(150deg); } }
+@keyframes yawn-arm-r { 0%, 100% { transform: none; } 35%, 65% { transform: rotate(-150deg); } }
+.sprite.pose-hop { animation: hop 0.65s ease-out 2; }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-7%); } }
+.sprite.pose-sit .leg { transform: scaleY(0.42); }
+.sprite.pose-sit .sprite-body { transform: translateY(5.6px); }
+@media (prefers-reduced-motion: reduce) {
+  .pet-svg, .firefly-orbit, .fx, .sprite[class*="pose-"], .sprite[class*="pose-"] * { animation: none !important; }
+}

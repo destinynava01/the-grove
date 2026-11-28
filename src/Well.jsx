@@ -4,6 +4,7 @@ import { NoteBoard } from './Notes'
 import { PROJECTS, STATUS } from './projects'
 import { clearEntrance, peekEntrance } from './router'
 import { WellScene } from './Scenes'
+import { Companion } from './Companion'
 import { Sprite } from './Traveler'
 import { reducedMotion } from './travelerLook'
 
@@ -161,6 +162,9 @@ function Orbits({ place, look, wishes, onFall }) {
         <div className="pointer-events-none absolute z-20" style={{ left: cx, top: cy, transform: 'translate(-50%, -55%)' }} aria-hidden="true">
           <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: `radial-gradient(circle, ${look.light}33, transparent 65%)` }} />
           <div className="drift-space"><Sprite look={look} size={58} /></div>
+          {look.companion && look.companion !== 'none' && (
+            <div className="drift-space absolute -left-9 top-6" style={{ animationDelay: '-2s' }}><Companion kind={look.companion} color={look.companionColor} size={32} /></div>
+          )}
           {look.name && <p className="mt-1 text-center font-display text-xs tracking-[0.3em]" style={{ color: look.light }}>{look.name.toUpperCase()}</p>}
         </div>
       )}

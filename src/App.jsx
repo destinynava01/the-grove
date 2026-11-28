@@ -7,10 +7,10 @@ import { AREAS, PROJECTS } from './projects'
 import { go, useRoute } from './router'
 import { GladeScene, JournalScene, WellScene, WorkshopScene } from './Scenes'
 import { Seed, Stone } from './Stones'
-import { Walker } from './Traveler'
+import { PetWalker, Walker } from './Traveler'
 import { WardrobePage } from './Wardrobe'
 import { useTraveler } from './travelerLook'
-import { smoothPath, useArrowKeys, usePathWalker } from './walker'
+import { smoothPath, useArrowKeys, useIdlePose, usePathWalker } from './walker'
 import { WellPage } from './Well'
 
 // The Grove: my home page. The clearing (#/) shows four portals; each opens its own place: the Workshop, the Memory
@@ -117,11 +117,31 @@ function Clearing({ api, look }) {
     const i = stopL.current.findIndex((s) => Math.abs(s - L) < 40)
     setNear(i >= 0 ? i : null)
     follow(p.x)
+    sprinkle(L, p)
     if (!byKeys) return
     const r = scroller.current.getBoundingClientRect()
     if (r.top < 0 || r.bottom > window.innerHeight) window.scrollBy(0, r.top < 0 ? r.top - 20 : r.bottom - window.innerHeight + 20)
   })
   const { pose, walkTo, jump, enter } = walker
+  const idle = useIdlePose(pose.walking || pose.entering)
+
+  // Walking trails: every few steps, drop a sparkle (or petal, star, bubble, footprint) behind you
+  const fx = useRef(null)
+  const lastFx = useRef({ L: 0, n: 0 })
+  function sprinkle(L, p) {
+    const kind = look.trail
+    if (!kind || kind === 'none' || !fx.current || Math.abs(L - lastFx.current.L) < 15) return
+    const n = ++lastFx.current.n
+    lastFx.current.L = L
+    const dot = document.createElement('span')
+    dot.className = `fx fx-${kind}`
+    const side = kind === 'footprints' ? (n % 2 ? -3 : 3) : (Math.random() - 0.5) * 18
+    dot.style.left = `${p.x + (kind === 'footprints' ? 0 : side)}px`
+    dot.style.top = `${p.y - (kind === 'footprints' ? 2 + side / 3 : 6 + Math.random() * 22)}px`
+    dot.style.setProperty('--c', look.light)
+    dot.addEventListener('animationend', () => dot.remove())
+    fx.current.appendChild(dot)
+  }
 
   // Once the path is drawn: find each stop on it, and put the traveler back where they left
   useLayoutEffect(() => {
@@ -200,7 +220,9 @@ function Clearing({ api, look }) {
                   <Portal place={p} api={api} delay={i * 0.12} onVisit={visit} />
                 </div>
               ))}
-              <Walker look={look} pose={pose} ready={Boolean(trail)} walkerRef={walker.el} />
+              <div ref={fx} className="pointer-events-none absolute inset-0 z-[15]" aria-hidden="true" />
+              <PetWalker look={look} ready={Boolean(trail)} petRef={walker.pet} />
+              <Walker look={look} pose={pose} idle={idle} ready={Boolean(trail)} walkerRef={walker.el} />
             </div>
           </div>
           <button type="button" onClick={() => slide(-1)} className="trail-arrow left-1 sm:left-2" aria-label="Look left along the path">‹</button>

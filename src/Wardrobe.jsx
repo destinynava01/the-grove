@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import { Companion, TrailIcon } from './Companion'
 import { Sprite } from './Traveler'
+import { useIdlePose } from './walker'
 import { COLORS, DEFAULT_LOOK, PARTS, randomLook } from './travelerLook'
 
 // The Dress-up Room: a big mirror on one side, drawers of clothes and looks on the other. Every option shows a little
@@ -13,6 +15,7 @@ const DRAWERS = [
   ['clothes', 'Clothes', '👕'],
   ['hats', 'Hats', '🎩'],
   ['things', 'Things', '🏮'],
+  ['friends', 'Friends & trails', '🐾'],
 ]
 
 const LABEL = 'font-display text-xs tracking-[0.3em] text-lichen/60'
@@ -23,6 +26,7 @@ export function WardrobePage({ look, setLook, synced }) {
   const [drawer, setDrawer] = useState('hair')
   const [walking, setWalking] = useState(false)
   const [turned, setTurned] = useState(false)
+  const idle = useIdlePose(walking)
   const changed = JSON.stringify(draft) !== JSON.stringify({ ...DEFAULT_LOOK, ...look })
   const set = (k, v) => setDraft((d) => ({ ...d, [k]: v }))
   const leave = () => { window.location.hash = '/' }
@@ -57,8 +61,11 @@ export function WardrobePage({ look, setLook, synced }) {
           <div className="mirror mx-auto" style={{ '--glow': draft.light }}>
             <div className="mirror-glass">
               <div className={walking ? '' : 'float-slow'} style={{ transform: `scaleX(${turned ? -1 : 1})` }}>
-                <Sprite look={draft} size={170} walking={walking} />
+                <Sprite look={draft} size={170} walking={walking} pose={idle} />
               </div>
+              {draft.companion !== 'none' && (
+                <div className={`mirror-pet ${walking ? 'moving' : ''}`}><Companion kind={draft.companion} color={draft.companionColor} size={70} /></div>
+              )}
             </div>
           </div>
           <input value={draft.name} onChange={(e) => set('name', e.target.value)} maxLength={24} placeholder="A name (or leave it blank)" aria-label="Traveler's name"
@@ -98,6 +105,13 @@ export function WardrobePage({ look, setLook, synced }) {
             )}
             {drawer === 'hats' && <>{tiles('hat', 'HAT', 'head')}{color('hatColor', 'HAT COLOUR')}</>}
             {drawer === 'things' && <>{tiles('item', 'CARRYING')}{color('light', 'GLOW', true)}</>}
+            {drawer === 'friends' && (
+              <>
+                <Picks k="companion" title="COMPANION" draft={draft} set={set} render={(id) => (id === 'none' ? <span className="text-3xl opacity-40">∅</span> : <Companion kind={id} color={draft.companionColor} size={56} />)} />
+                {draft.companion !== 'none' && color('companionColor', 'COMPANION COLOUR')}
+                <Picks k="trail" title="WALKING TRAIL" draft={draft} set={set} render={(id) => <TrailIcon kind={id} color={draft.light} />} />
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -124,6 +138,23 @@ function Tiles({ k, title, draft, set, crop }) {
             <span className="flex h-[74px] items-end justify-center overflow-hidden">
               <Sprite look={{ ...draft, [k]: id }} size={crop === 'head' ? 70 : crop === 'body' ? 66 : 54} crop={crop} />
             </span>
+            <span className="mt-1 block text-center font-display text-[0.7rem] leading-tight tracking-wide">{name}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// Like Tiles, but each option draws its own little picture
+function Picks({ k, title, draft, set, render }) {
+  return (
+    <div>
+      <p className={LABEL}>{title}</p>
+      <div className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-2">
+        {PARTS[k].map(([id, name]) => (
+          <button key={id} type="button" onClick={() => set(k, id)} aria-pressed={draft[k] === id} className={`wardrobe-tile ${draft[k] === id ? 'on' : ''}`} style={{ '--glow': draft.light }}>
+            <span className="flex h-[74px] items-center justify-center overflow-hidden">{render(id)}</span>
             <span className="mt-1 block text-center font-display text-[0.7rem] leading-tight tracking-wide">{name}</span>
           </button>
         ))}

@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { Companion } from './Companion'
 import { DEFAULT_LOOK } from './travelerLook'
 
 // The traveler, drawn in SVG (48 × 64, feet at the bottom) from swappable parts: body, hair, horns, ears, face,
@@ -14,15 +15,16 @@ const darker = (hex, t) => {
 }
 const BODY_SCALE = { small: 'translate(24 62) scale(0.86) translate(-24 -62)', tall: 'translate(24 62) scale(1.1) translate(-24 -62)' }
 
-export function Sprite({ look: given, walking = false, size = 48, crop }) {
+export function Sprite({ look: given, walking = false, size = 48, crop, pose }) {
   const look = { ...DEFAULT_LOOK, ...given }
+  const face = pose === 'yawn' ? { ...look, eyes: 'closed', mouth: 'open' } : look
   const ghost = look.body === 'ghost'
   const w = look.body === 'round' ? 8.6 : 6.6 // half the width across the shoulders
   const pid = `pat${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const pat = look.pattern !== 'none' ? `url(#${pid})` : null
   const [vx, vy, vw, vh] = { head: [7, 1, 34, 34], body: [6, 27, 36, 37] }[crop] ?? [0, 0, 48, 64]
   return (
-    <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} width={size} height={(size * vh) / vw} className={`sprite block ${crop ? 'overflow-hidden' : 'overflow-visible'} ${walking ? 'walking' : ''} ${ghost ? 'ghost' : ''}`} aria-hidden="true">
+    <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} width={size} height={(size * vh) / vw} className={`sprite block ${crop ? 'overflow-hidden' : 'overflow-visible'} ${walking ? 'walking' : ''} ${ghost ? 'ghost' : ''} ${pose ? `pose-${pose}` : ''}`} aria-hidden="true">
       {pat && <defs><Pattern id={pid} kind={look.pattern} color={look.patternColor} /></defs>}
       <ellipse cx="24" cy="62" rx={ghost ? 8 : w + 5} ry="2.2" fill="#000" opacity={ghost ? 0.2 : 0.35} />
       <g transform={BODY_SCALE[look.body]}>
@@ -38,7 +40,7 @@ export function Sprite({ look: given, walking = false, size = 48, crop }) {
           <path d={HEAD} fill={look.skin} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />
           <Horns look={look} />
           {look.ears !== 'cat' && <Ears look={look} />}
-          <Face look={look} />
+          <Face look={face} />
           <FrontHair look={look} />
           <Glasses kind={look.glasses} />
           {look.ears === 'cat' && <Ears look={look} />}
@@ -620,13 +622,23 @@ function Item({ look, x }) {
   }
 }
 
-export function Walker({ look, pose, ready, walkerRef }) {
+export function Walker({ look, pose, idle, ready, walkerRef }) {
   return (
     <div ref={walkerRef} className="walker" style={{ opacity: ready ? 1 : 0 }} aria-hidden="true">
       <div className={`walker-body ${pose.entering ? 'entering' : ''}`}>
-        <div style={{ transform: `scaleX(${pose.facing})` }}><Sprite look={look} walking={pose.walking} size={52} /></div>
+        <div style={{ transform: `scaleX(${pose.facing})` }}><Sprite look={look} walking={pose.walking} size={52} pose={idle} /></div>
         {look.name && <span className="walker-name" style={{ color: look.light }}>{look.name}</span>}
       </div>
+    </div>
+  )
+}
+
+// The companion on the trail: moved along the path by the walker; sits when you stop
+export function PetWalker({ look, ready, petRef }) {
+  if (!look.companion || look.companion === 'none') return null
+  return (
+    <div ref={petRef} className="pet" style={{ opacity: ready ? 1 : 0 }} aria-hidden="true">
+      <div className="pet-inner"><div className="pet-face"><Companion kind={look.companion} color={look.companionColor} size={30} /></div></div>
     </div>
   )
 }

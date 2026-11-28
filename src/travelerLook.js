@@ -17,6 +17,8 @@ export const PARTS = {
   pattern: [['none', 'Plain'], ['stripes', 'Stripes'], ['dots', 'Dots'], ['stars', 'Stars'], ['hearts', 'Hearts'], ['checks', 'Checks']],
   bottom: [['pants', 'Pants'], ['shorts', 'Shorts'], ['skirt', 'Skirt'], ['longskirt', 'Long skirt'], ['overalls', 'Overalls']],
   hat: [['none', 'None'], ['beanie', 'Beanie'], ['beret', 'Beret'], ['bow', 'Bow'], ['flowers', 'Flower crown'], ['crown', 'Leaf crown'], ['tiara', 'Little crown'], ['catears', 'Cat ears'], ['frog', 'Frog hat'], ['witch', 'Witch hat'], ['wizard', 'Wizard hat'], ['mushroom', 'Mushroom cap'], ['headphones', 'Headphones'], ['halo', 'Halo'], ['hood', 'Hood']],
+  companion: [['none', 'Nobody'], ['cat', 'Cat'], ['fox', 'Fox'], ['slime', 'Slime'], ['ghost', 'Ghost'], ['frog', 'Frog'], ['dragon', 'Little dragon'], ['fireflies', 'Fireflies']],
+  trail: [['none', 'None'], ['sparkles', 'Sparkles'], ['stars', 'Stars'], ['petals', 'Petals'], ['bubbles', 'Bubbles'], ['footprints', 'Footprints']],
   item: [['none', 'Nothing'], ['lantern', 'Lantern'], ['jar', 'Firefly jar'], ['flower', 'Flower'], ['book', 'Spellbook'], ['wand', 'Wand'], ['staff', 'Staff'], ['sword', 'Sword'], ['rod', 'Fishing rod'], ['balloon', 'Balloon']],
 }
 
@@ -30,6 +32,7 @@ export const COLORS = {
   bottomColor: ['#3f3a4a', '#3b5ba5', '#5b4636', '#d6c7a1', '#2f6b4f', '#1f2937', '#f9a8d4'],
   shoeColor: ['#2b2420', '#f4f1ea', '#9f1239', '#3b5ba5', '#b45309'],
   patternColor: ['#9f1239', '#f4f1ea', '#fde68a', '#f9a8d4', '#7dd3fc', '#86efac', '#2b2420'],
+  companionColor: ['#f59e0b', '#f4f1ea', '#2b2420', '#86efac', '#c4b5fd', '#f9a8d4', '#7dd3fc'],
   hatColor: ['#9f1239', '#6d28d9', '#3b5ba5', '#2f6b4f', '#65a30d', '#f9a8d4', '#2b2420'],
   light: ['#fde68a', '#86efac', '#7dd3fc', '#f0abfc', '#fca5a5'],
 }
@@ -59,6 +62,9 @@ export const DEFAULT_LOOK = {
   glasses: 'none',
   freckles: false,
   hatColor: '#9f1239',
+  companion: 'none',
+  companionColor: '#f59e0b',
+  trail: 'none',
   hat: 'none',
   item: 'none',
   light: '#fde68a',
