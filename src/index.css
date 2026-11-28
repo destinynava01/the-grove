@@ -572,3 +572,64 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
 .lyric-line.past { color: rgb(216 243 220 / 0.28); }
 .lyric-line.current { color: #fff; transform: scale(1.06); text-shadow: 0 0 12px rgb(244 114 182 / 0.7); }
 @media (max-height: 640px) { .lyrics-box { height: 110px; } }
+
+/* ---- Inside the Workshop ---- */
+.cabin {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgb(125 211 252 / 0.25);
+  box-shadow: 0 0 70px -30px #7dd3fc, 0 24px 50px rgb(0 0 0 / 0.5);
+  min-height: 300px;
+}
+.bench-top {
+  position: relative;
+  z-index: 1;
+  height: 34px;
+  margin-top: -6px;
+  background: linear-gradient(180deg, #6b4a2b, #4a3220 40%, #2e1f12);
+  border-top: 2px solid #8b5a2b;
+  box-shadow: 0 -6px 16px rgb(0 0 0 / 0.4);
+}
+.bench-item {
+  padding: 8px 6px 10px;
+  border-radius: 16px;
+  text-align: center;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.bench-item:hover, .bench-item:focus-visible, .bench-item.on { transform: translateY(-6px); background: rgb(125 211 252 / 0.08); box-shadow: 0 0 40px -12px #7dd3fc; outline: none; }
+.bench-item.on { background: rgb(125 211 252 / 0.14); }
+.bench-notes text { font-size: 16px; animation: bench-bob 2s ease-in-out infinite; }
+.bench-notes text:nth-child(2) { animation-delay: -1s; }
+@keyframes bench-bob { 0%, 100% { transform: translateY(0); opacity: 0.6; } 50% { transform: translateY(-5px); opacity: 1; } }
+.lens-glow { filter: drop-shadow(0 0 6px #7dd3fc); animation: flicker 3s ease-in-out infinite; }
+.bench-panel {
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: linear-gradient(170deg, rgb(27 20 12 / 0.9), rgb(8 14 20 / 0.92));
+  border: 1px solid rgb(125 211 252 / 0.25);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+}
+.rhythm-stage {
+  position: relative;
+  height: min(440px, 70vh);
+  overflow: hidden;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 100%, rgb(125 211 252 / 0.14), transparent 60%), linear-gradient(180deg, #070b18, #0c1424);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+.sketch-paper {
+  position: relative;
+  aspect-ratio: 1200 / 750;
+  overflow: hidden;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 30% 20%, #fbf5e6, #f3ead8 60%, #e8dcc2);
+  box-shadow: inset 0 0 30px rgb(120 90 50 / 0.25), 0 10px 30px rgb(0 0 0 / 0.4);
+}
+.wiki-card {
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: rgb(0 0 0 / 0.28);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  min-height: 140px;
+}
