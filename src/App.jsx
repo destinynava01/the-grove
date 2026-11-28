@@ -10,6 +10,7 @@ import { Seed, Stone } from './Stones'
 import { PetWalker, Resident, Walker } from './Traveler'
 import { WardrobePage } from './Wardrobe'
 import { Workbench } from './Workshop'
+import { Cabinet } from './Cabinet'
 import { MonarchsPage } from './Monarchs'
 import { AnimatePresence, motion } from 'motion/react'
 import { Reveal } from './Reveal'
@@ -372,7 +373,7 @@ function PlacePage({ place, api, look }) {
   return (
     <>
       <PlaceHeader place={place} look={look} />
-      {place.id === 'workshop' && <Workbench />}
+      {place.id === 'workshop' && <><Workbench /><Cabinet /></>}
       <section className="mt-10">
         <h2 className="font-display text-2xl font-bold tracking-wide text-white">Stones</h2>
         <div className="mt-6 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
