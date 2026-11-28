@@ -362,3 +362,10 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 .trail-arrow:hover { border-color: rgb(159 227 184 / 0.7); color: #9fe3b8; }
+
+/* Character maker: the "any colour" swatch wears a rainbow ring */
+.any-color { background: conic-gradient(#f87171, #fbbf24, #a3e635, #34d399, #60a5fa, #a78bfa, #f472b6, #f87171); }
+/* Ghost travelers float instead of walking */
+@keyframes ghost-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.sprite.ghost .sprite-body { animation: ghost-float 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sprite.ghost .sprite-body { animation: none; } }
