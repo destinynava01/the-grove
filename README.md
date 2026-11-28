@@ -21,6 +21,19 @@ Open `src/projects.js` and add an entry to `PROJECTS`:
 - `url`: where it lives (leave it out until there's a link; the stone just won't be clickable)
 - `rune`: any one character to carve on its stone
 
+## Places and notes
+
+The clearing (`#/`) has four portals: the Workshop, the Memory Glade, the Wishing Well and the Journal. Each place has
+its stones (projects) and its own notes; the Journal shows every note, with search and filters.
+
+Notes are kept in this browser until the Grove's own database is connected. To connect it (once):
+
+1. In the Grove's Supabase project (never the PLTL one), run `supabase/grove_notes.sql` in the SQL Editor.
+2. Under Authentication → URL Configuration, set the Site URL to the Grove's Vercel address.
+3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` on Vercel (and in `.env.local` for running it here).
+4. Sign in on the site with your email, then turn off new sign-ups (Authentication → Sign In / Providers → "Allow new
+   users to sign up") so nobody else can make an account. Notes are locked to their owner either way.
+
 ## Running it
 
-`npm install`, then `npm run dev`. No database and no environment variables needed.
+`npm install`, then `npm run dev`.
