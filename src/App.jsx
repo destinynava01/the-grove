@@ -7,7 +7,8 @@ import { AREAS, PROJECTS } from './projects'
 import { go, useRoute } from './router'
 import { GladeScene, JournalScene, WellScene, WorkshopScene } from './Scenes'
 import { Seed, Stone } from './Stones'
-import { TravelerMaker, Walker } from './Traveler'
+import { Walker } from './Traveler'
+import { WardrobePage } from './Wardrobe'
 import { useTraveler } from './travelerLook'
 import { smoothPath, useArrowKeys, usePathWalker } from './walker'
 import { WellPage } from './Well'
@@ -29,7 +30,8 @@ export default function App() {
     <>
       <Forest />
       <main className="relative mx-auto max-w-6xl px-4 pb-24 sm:px-8">
-        {!place && <Clearing api={api} look={look} setLook={setLook} />}
+        {!place && route === 'wardrobe' && <WardrobePage look={look} setLook={setLook} />}
+        {!place && route !== 'wardrobe' && <Clearing api={api} look={look} />}
         {place?.kind === 'well' && <WellPage place={place} api={api} look={look} />}
         {place && place.id !== 'journal' && place.kind !== 'well' && <PlacePage place={place} api={api} />}
         {place?.id === 'journal' && <JournalPage api={api} />}
@@ -72,13 +74,12 @@ function useTrail(track, cards) {
   return trail
 }
 
-function Clearing({ api, look, setLook }) {
+function Clearing({ api, look }) {
   const scroller = useRef(null)
   const track = useRef(null)
   const cards = useRef([])
   const pathRef = useRef(null)
   const trail = useTrail(track, cards)
-  const [making, setMaking] = useState(false)
   const stopL = useRef([]) // how far along the path each portal's stop is
   const near = useRef(null)
 
@@ -142,7 +143,7 @@ function Clearing({ api, look, setLook }) {
 
   useArrowKeys({
     walker,
-    enabled: !making && Boolean(trail),
+    enabled: Boolean(trail),
     onAction: () => {
       if (!near.current) return false
       goThrough(near.current.dataset.place)
@@ -183,9 +184,9 @@ function Clearing({ api, look, setLook }) {
 
       <section id="portals" className="relative scroll-mt-8">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <button type="button" onClick={() => setMaking(true)} className="font-display text-xs tracking-[0.25em] text-moss/60 transition hover:text-moss">
-            {look.name ? `✎ ${look.name.toUpperCase()}` : '✎ YOUR TRAVELER'}
-          </button>
+          <a href="#/wardrobe" className="font-display text-xs tracking-[0.25em] text-moss/60 transition hover:text-moss">
+            {look.name ? `✎ ${look.name.toUpperCase()} · DRESS-UP ROOM` : '✎ DRESS-UP ROOM'}
+          </a>
           <p className="font-display text-xs tracking-[0.45em] text-moss/70">A PATH WINDS THROUGH THE GROVE</p>
           <p className="hidden font-display text-[0.65rem] tracking-[0.3em] text-moss/40 sm:block">← → TO WALK · ENTER TO GO IN</p>
         </div>
@@ -206,7 +207,6 @@ function Clearing({ api, look, setLook }) {
           <button type="button" onClick={() => slide(1)} className="trail-arrow right-1 sm:right-2" aria-label="Look right along the path">›</button>
         </div>
       </section>
-      {making && <TravelerMaker look={look} onSave={setLook} onClose={() => setMaking(false)} />}
 
       {api.mode !== 'locked' && api.mode !== 'loading' && api.notes.length > 0 && <Recent api={api} />}
     </>

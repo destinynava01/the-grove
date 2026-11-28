@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import { COLORS, DEFAULT_LOOK, PARTS, randomLook } from './travelerLook'
+import { useId } from 'react'
+import { DEFAULT_LOOK } from './travelerLook'
 
 // The traveler, drawn in SVG (48 × 64, feet at the bottom) from swappable parts: body, hair, horns, ears, face,
-// outfit, hat and something to carry. Inked outlines and soft shading, in a chibi style.
+// glasses, clothes (with prints), hat and something to carry. Inked outlines and soft shading, in a chibi style.
 const INK = '#241a17'
 const mirror = 'translate(48 0) scale(-1 1)'
 const HEAD = 'M13.6 19.6 Q13.6 9.8 24 9.8 Q34.4 9.8 34.4 19.6 Q34.4 26.6 29.8 30.1 Q26.9 32.2 24 32.2 Q21.1 32.2 18.2 30.1 Q13.6 26.6 13.6 19.6 Z'
@@ -14,12 +14,16 @@ const darker = (hex, t) => {
 }
 const BODY_SCALE = { small: 'translate(24 62) scale(0.86) translate(-24 -62)', tall: 'translate(24 62) scale(1.1) translate(-24 -62)' }
 
-export function Sprite({ look: given, walking = false, size = 48 }) {
+export function Sprite({ look: given, walking = false, size = 48, crop }) {
   const look = { ...DEFAULT_LOOK, ...given }
   const ghost = look.body === 'ghost'
   const w = look.body === 'round' ? 8.6 : 6.6 // half the width across the shoulders
+  const pid = `pat${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const pat = look.pattern !== 'none' ? `url(#${pid})` : null
+  const [vx, vy, vw, vh] = { head: [7, 1, 34, 34], body: [6, 27, 36, 37] }[crop] ?? [0, 0, 48, 64]
   return (
-    <svg viewBox="0 0 48 64" width={size} height={(size * 64) / 48} className={`sprite block overflow-visible ${walking ? 'walking' : ''} ${ghost ? 'ghost' : ''}`} aria-hidden="true">
+    <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} width={size} height={(size * vh) / vw} className={`sprite block ${crop ? 'overflow-hidden' : 'overflow-visible'} ${walking ? 'walking' : ''} ${ghost ? 'ghost' : ''}`} aria-hidden="true">
+      {pat && <defs><Pattern id={pid} kind={look.pattern} color={look.patternColor} /></defs>}
       <ellipse cx="24" cy="62" rx={ghost ? 8 : w + 5} ry="2.2" fill="#000" opacity={ghost ? 0.2 : 0.35} />
       <g transform={BODY_SCALE[look.body]}>
         {!ghost && <Legs look={look} w={w} />}
@@ -28,20 +32,35 @@ export function Sprite({ look: given, walking = false, size = 48 }) {
           {look.top === 'hoodie' && <path d="M17.6 34 Q16.4 29.6 20.4 29.8 L27.6 29.8 Q31.6 29.6 30.4 34 Z" fill={look.topColor} stroke={INK} strokeWidth="0.6" />}
           <rect x="21.7" y="29" width="4.6" height="4.4" fill={look.skin} stroke={INK} strokeWidth="0.5" />
           <path d="M21.7 30.4 Q24 33.6 26.3 30.4 L26.3 33.4 L21.7 33.4 Z" fill="#b8392c" opacity="0.55" />
-          <Top look={look} w={w} ghost={ghost} />
+          <Top look={look} w={w} ghost={ghost} pat={pat} />
           {!ghost && <Bottom look={look} w={w} />}
-          <Arms look={look} w={w} />
+          <Arms look={look} w={w} pat={pat} />
           <path d={HEAD} fill={look.skin} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />
           <Horns look={look} />
           {look.ears !== 'cat' && <Ears look={look} />}
           <Face look={look} />
           <FrontHair look={look} />
+          <Glasses kind={look.glasses} />
           {look.ears === 'cat' && <Ears look={look} />}
           <Hat look={look} />
-          {look.item === 'lantern' && <Lantern light={look.light} x={24 + w + 2.2} />}
+          <Item look={look} x={24 + w + 2} />
         </g>
       </g>
     </svg>
+  )
+}
+
+// Small repeating prints for clothes
+function Pattern({ id, kind, color }) {
+  const tile = { stripes: 3, dots: 3.2, stars: 5, hearts: 5, checks: 4 }[kind] ?? 4
+  return (
+    <pattern id={id} width={tile} height={tile} patternUnits="userSpaceOnUse">
+      {kind === 'stripes' && <rect width="3" height="1.1" fill={color} />}
+      {kind === 'dots' && <circle cx="1.6" cy="1.6" r="0.6" fill={color} />}
+      {kind === 'stars' && <path d="M2.5 1.2 L2.85 2.15 L3.85 2.2 L3.05 2.8 L3.35 3.8 L2.5 3.2 L1.65 3.8 L1.95 2.8 L1.15 2.2 L2.15 2.15 Z" fill={color} />}
+      {kind === 'hearts' && <path d="M2.5 3.6 Q1 2.6 1.4 1.8 Q1.9 1.1 2.5 1.8 Q3.1 1.1 3.6 1.8 Q4 2.6 2.5 3.6 Z" fill={color} />}
+      {kind === 'checks' && <><rect width="2" height="2" fill={color} opacity="0.55" /><rect x="2" y="2" width="2" height="2" fill={color} opacity="0.55" /></>}
+    </pattern>
   )
 }
 
@@ -63,7 +82,7 @@ function Legs({ look, w }) {
   ))
 }
 
-function Top({ look, w, ghost }) {
+function Top({ look, w, ghost, pat }) {
   const c = look.topColor
   const L = 24 - w
   const R = 24 + w
@@ -72,6 +91,7 @@ function Top({ look, w, ghost }) {
   if (look.top === 'cloak') return (
     <>
       <path d={`M${L - 1.6} 55 Q${L - 2.4} 36 ${L + 1} 32.2 Q24 29.6 ${R - 1} 32.2 Q${R + 2.4} 36 ${R + 1.6} 55 Q24 56.8 ${L - 1.6} 55 Z`} fill={c} stroke={INK} strokeWidth="0.8" />
+      {pat && <path d={`M${L - 1.6} 55 Q${L - 2.4} 36 ${L + 1} 32.2 Q24 29.6 ${R - 1} 32.2 Q${R + 2.4} 36 ${R + 1.6} 55 Q24 56.8 ${L - 1.6} 55 Z`} fill={pat} />}
       <path d={`M${L - 1.6} 55 Q${L - 2.4} 36 ${L + 1} 32.2 Q20 31 21.5 33 Q19 42 20 56 Q15 56 ${L - 1.6} 55 Z`} {...shade(0.12)} />
       <path d="M21.2 31.4 L24 34.4 L26.8 31.4" fill="none" stroke={INK} strokeWidth="0.6" />
       <circle cx="24" cy="34.4" r="1.3" fill={look.light} stroke={INK} strokeWidth="0.4" />
@@ -80,6 +100,7 @@ function Top({ look, w, ghost }) {
   return (
     <>
       <path d={torso} fill={c} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />
+      {pat && <path d={torso} fill={pat} />}
       {ghost && <path d={`M${L - 0.5} 52 L${L + 2} 56 L${L + 4.5} 52.6 L24 57 L${R - 4.5} 52.6 L${R - 2} 56 L${R + 0.5} 52 Z`} fill={c} stroke={INK} strokeWidth="0.7" strokeLinejoin="round" />}
       <path d={`M${L} 33.4 Q${L} 31.2 ${L + 3} 31 L${L + 4.2} 31 Q${L + 2} 38 ${L + 2.4} ${end} L${L - 0.5} ${end} Z`} {...shade(0.08)} />
       {/* neckline */}
@@ -111,7 +132,10 @@ function Top({ look, w, ghost }) {
         </>
       )}
       {look.top === 'dress' && (
-        <path d={`M${L - 0.5} 44 L${R + 0.5} 44 L${R + 3.6} 54.5 Q24 56.4 ${L - 3.6} 54.5 Z`} fill={c} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />
+        <>
+          <path d={`M${L - 0.5} 44 L${R + 0.5} 44 L${R + 3.6} 54.5 Q24 56.4 ${L - 3.6} 54.5 Z`} fill={c} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />
+          {pat && <path d={`M${L - 0.5} 44 L${R + 0.5} 44 L${R + 3.6} 54.5 Q24 56.4 ${L - 3.6} 54.5 Z`} fill={pat} />}
+        </>
       )}
       {look.top === 'dress' && <path d={`M${L - 0.4} 44 L${R + 0.4} 44`} stroke="#000" strokeOpacity="0.25" strokeWidth="0.9" />}
     </>
@@ -142,7 +166,7 @@ function Bottom({ look, w }) {
   )
 }
 
-function Arms({ look, w }) {
+function Arms({ look, w, pat }) {
   const top = look.top
   const sleeveTo = top === 'cloak' ? 0 : LONG_SLEEVES.includes(top) ? 1 : 0.42
   return [-1, 1].map((side) => {
@@ -157,6 +181,7 @@ function Arms({ look, w }) {
             <path d={arm} stroke={INK} strokeWidth="4.4" strokeLinecap="round" />
             <path d={arm} stroke={look.skin} strokeWidth="3.1" strokeLinecap="round" />
             <path d={mid} stroke={look.topColor} strokeWidth="3.3" strokeLinecap="round" />
+            {pat && sleeveTo > 0 && <path d={mid} stroke={pat} strokeWidth="3.3" strokeLinecap="round" />}
           </>
         )}
         <circle cx={hx} cy="44.4" r="1.9" fill={look.skin} stroke={INK} strokeWidth="0.6" />
@@ -290,8 +315,25 @@ function Face({ look }) {
   // side: -1 for the left eye, 1 for the right; o points toward the outer corner
   const eye = (x, side) => {
     const o = side
-    if (look.eyes === 'closed') return <path key={x} d={`M${x - 2} ${ey + 0.4} Q${x} ${ey - 1.6} ${x + 2} ${ey + 0.4}`} fill="none" stroke={INK} strokeWidth="0.95" strokeLinecap="round" />
-    if (look.eyes === 'sleepy') {
+    const kind = look.eyes === 'wink' ? (side < 0 ? 'closed' : 'round') : look.eyes
+    if (kind === 'cat') return (
+      <g key={x}>
+        <ellipse cx={x} cy={ey} rx="2.1" ry="1.9" fill={look.eyeColor} stroke={INK} strokeWidth="0.55" />
+        <ellipse cx={x} cy={ey} rx="0.45" ry="1.55" fill="#1a1416" />
+        <circle cx={x + 0.75} cy={ey - 0.7} r="0.45" fill="#fff" />
+        <path d={`M${x + 1.9 * o} ${ey - 1.2} L${x + 2.9 * o} ${ey - 1.9}`} stroke={INK} strokeWidth="0.55" strokeLinecap="round" />
+      </g>
+    )
+    if (kind === 'sharp') return (
+      <g key={x}>
+        <ellipse cx={x} cy={ey + 0.2} rx="1.8" ry="1.8" fill={look.eyeColor} stroke={INK} strokeWidth="0.5" />
+        <circle cx={x + 0.55} cy={ey - 0.4} r="0.5" fill="#fff" />
+        <path d={`M${x - 2.4 * o} ${ey - 0.6} L${x + 2.6 * o} ${ey - 1.9} L${x + 2.6 * o} ${ey - 3.4} L${x - 2.4 * o} ${ey - 3.4} Z`} fill={look.skin} />
+        <path d={`M${x - 2.3 * o} ${ey - 0.6} L${x + 2.7 * o} ${ey - 1.9}`} stroke={INK} strokeWidth="1" strokeLinecap="round" />
+      </g>
+    )
+    if (kind === 'closed') return <path key={x} d={`M${x - 2} ${ey + 0.4} Q${x} ${ey - 1.6} ${x + 2} ${ey + 0.4}`} fill="none" stroke={INK} strokeWidth="0.95" strokeLinecap="round" />
+    if (kind === 'sleepy') {
       const ix = x - 0.25 * o // the iris sits a little toward the nose
       return (
         <g key={x}>
@@ -307,7 +349,7 @@ function Face({ look }) {
         </g>
       )
     }
-    const big = look.eyes === 'sparkly'
+    const big = kind === 'sparkly'
     return (
       <g key={x}>
         <ellipse cx={x} cy={ey} rx={big ? 2 : 1.7} ry={big ? 2.4 : 2} fill={look.eyeColor} stroke={INK} strokeWidth="0.5" />
@@ -332,6 +374,19 @@ function Face({ look }) {
       </>
     ),
     flat: <path d="M22.4 28 L25.6 28" stroke={INK} strokeWidth="0.7" strokeLinecap="round" />,
+    cat: <path d="M22 27.6 Q23 28.9 24 27.9 Q25 28.9 26 27.6" fill="none" stroke={INK} strokeWidth="0.7" strokeLinecap="round" strokeLinejoin="round" />,
+    fang: (
+      <>
+        <path d="M22 27.4 Q24 29.2 26.2 27.2" fill="none" stroke={INK} strokeWidth="0.75" strokeLinecap="round" />
+        <path d="M24.7 28.2 L25.2 29.3 L25.7 28.05" fill="#fff" stroke={INK} strokeWidth="0.4" strokeLinejoin="round" />
+      </>
+    ),
+    tongue: (
+      <>
+        <path d="M23.3 28.2 Q24 30.2 24.9 28.2 Z" fill="#f47c7c" stroke={INK} strokeWidth="0.4" />
+        <path d="M22 27.4 Q24 29 26.2 27.2" fill="none" stroke={INK} strokeWidth="0.75" strokeLinecap="round" />
+      </>
+    ),
   }[look.mouth]
   return (
     <>
@@ -345,7 +400,9 @@ function Face({ look }) {
       )}
       {eye(20, -1)}
       {eye(28, 1)}
-      {look.eyes !== 'closed' && (
+      {look.freckles && [[17.6, 26.4], [18.8, 27.1], [19.6, 26.1], [28.4, 26.1], [29.2, 27.1], [30.4, 26.4]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="0.28" fill={darker(look.skin, 0.4)} />)}
+      {look.eyes === 'sharp' && <path d="M17.8 18.6 Q19.8 19.2 21.6 20 M30.2 18.6 Q28.2 19.2 26.4 20" fill="none" stroke={INK} strokeWidth="0.65" strokeLinecap="round" />}
+      {look.eyes !== 'closed' && look.eyes !== 'sharp' && (
         // worried brows, raised toward the middle
         <path d="M17.8 19.7 Q19.8 19.1 21.4 18.2 M30.2 19.7 Q28.2 19.1 26.6 18.2" fill="none" stroke={INK} strokeWidth="0.6" strokeLinecap="round" />
       )}
@@ -357,161 +414,210 @@ function Face({ look }) {
 }
 
 function Hat({ look }) {
-  const c = look.topColor
-  if (look.hat === 'hood') return (
-    <g transform="translate(24 21) scale(1.22) translate(-24 -21)">
-      <path d="M13.5 30 Q11 9 24 9 Q37 9 34.5 30 Q33 17 24 16 Q15 17 13.5 30 Z" fill={c} stroke={INK} strokeWidth="0.6" />
-      <path d="M13.5 30 Q11 9 24 9 Q16 12 15.5 22 Z" fill="#000" opacity="0.12" />
-    </g>
-  )
-  if (look.hat === 'wizard') return (
-    <g transform="translate(0 -4)">
-      <path d="M15 15 Q20 9 23 1 Q25 -2 26 2 Q28 10 34 15 Z" fill={c} stroke={INK} strokeWidth="0.7" />
-      <ellipse cx="24" cy="15" rx="14" ry="3" fill={c} stroke={INK} strokeWidth="0.7" />
-      <circle cx="25" cy="7" r="1.4" fill={look.light} />
-    </g>
-  )
-  if (look.hat === 'crown') return (
-    <g transform="translate(0 -3)">
-      {[[14.5, 15, -40], [19, 12.3, -20], [24, 11.4, 0], [29, 12.3, 20], [33.5, 15, 40]].map(([x, y, r], i) => (
-        <ellipse key={i} cx={x} cy={y} rx="2.5" ry="4.2" transform={`rotate(${r} ${x} ${y})`} fill={i % 2 ? '#4ade80' : '#22c55e'} stroke={INK} strokeWidth="0.5" />
-      ))}
-      <circle cx="24" cy="10.4" r="1.9" fill={look.light} stroke={INK} strokeWidth="0.4" />
-    </g>
-  )
-  if (look.hat === 'mushroom') return (
-    <g transform="translate(0 -3.5)">
-      <path d="M9 18 Q10 3.5 24 3.5 Q38 3.5 39 18 Q24 15 9 18 Z" fill="#dc2626" stroke={INK} strokeWidth="0.7" />
-      <circle cx="17.5" cy="10" r="1.9" fill="#fef2f2" /><circle cx="26" cy="7.2" r="1.6" fill="#fef2f2" /><circle cx="31.5" cy="12" r="1.8" fill="#fef2f2" />
-    </g>
-  )
-  return null
-}
-
-function Lantern({ light, x }) {
-  return (
-    <g className="lantern">
-      <path d={`M${x} 43.6 Q${x + 2.4} 43.4 ${x + 2.8} 45.6`} stroke="#3d3022" strokeWidth="1.2" fill="none" />
-      <circle cx={x + 3} cy="49.4" r="7.5" fill={light} opacity="0.22" />
-      <rect x={x + 0.6} y="46" width="5" height="6.6" rx="1.2" fill={light} stroke={INK} strokeWidth="0.5" />
-      <rect x={x + 0.1} y="45.2" width="6" height="1.5" rx="0.7" fill="#3d3022" />
-    </g>
-  )
-}
-
-// The dress-up screen
-const TABS = [
-  ['body', 'Body'],
-  ['hair', 'Hair'],
-  ['head', 'Horns & ears'],
-  ['face', 'Face'],
-  ['outfit', 'Clothes'],
-  ['extras', 'Hat & things'],
-]
-
-export function TravelerMaker({ look, onSave, onClose }) {
-  const [draft, setDraft] = useState({ ...DEFAULT_LOOK, ...look })
-  const [tab, setTab] = useState('body')
-  const close = useRef(onClose)
-  useEffect(() => { close.current = onClose })
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') close.current() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
-  const set = (k, v) => setDraft((d) => ({ ...d, [k]: v }))
-  const choice = (k, title) => <Choice title={title} options={PARTS[k]} value={draft[k]} onPick={(v) => set(k, v)} />
-  const color = (k, title, glow) => <ColorRow title={title} options={COLORS[k]} value={draft[k]} onPick={(v) => set(k, v)} glow={glow} />
-  const toggle = (k, title) => (
-    <button type="button" onClick={() => set(k, !draft[k])} aria-pressed={draft[k]} className={chip(draft[k])}>{draft[k] ? '✓ ' : ''}{title}</button>
-  )
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Your traveler"
-      onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="leaf-editor my-auto w-full max-w-2xl" style={{ '--leaf': draft.light }}>
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <h2 className="font-display text-2xl font-bold tracking-wide text-white">Your traveler</h2>
-            <p className="text-lg italic text-lichen/70">Who walks the Grove for you?</p>
-          </div>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => setDraft(randomLook(draft.name))} className={chip(false)}>🎲 Surprise me</button>
-            <button type="button" onClick={() => setDraft({ ...DEFAULT_LOOK, name: draft.name })} className={chip(false)}>↺ My character</button>
-          </div>
-        </div>
-        <div className="mt-5 flex flex-col items-center gap-6 sm:flex-row sm:items-start">
-          <div className="traveler-stage flex h-56 w-44 shrink-0 items-end justify-center pb-4" style={{ '--glow': draft.light }}>
-            <div className="float-slow"><Sprite look={draft} size={112} /></div>
-          </div>
-          <div className="w-full min-w-0 space-y-4">
-            <input value={draft.name} onChange={(e) => set('name', e.target.value)} maxLength={24} placeholder="A name (or leave it blank)" aria-label="Traveler's name"
-              className="w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-lg text-lichen placeholder:text-lichen/35 focus:border-white/30 focus:outline-none" />
-            <div className="flex flex-wrap gap-1 border-b border-white/10 pb-2" role="tablist">
-              {TABS.map(([id, name]) => (
-                <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
-                  className={`rounded-full px-3 py-1 font-display text-sm transition ${tab === id ? 'bg-white/15 text-white' : 'text-lichen/60 hover:text-lichen'}`}>{name}</button>
-              ))}
-            </div>
-            <div className="min-h-56 space-y-4">
-              {tab === 'body' && <>{choice('body', 'SHAPE')}{color('skin', 'SKIN')}</>}
-              {tab === 'hair' && <>{choice('hair', 'STYLE')}{color('hairColor', 'COLOUR')}</>}
-              {tab === 'head' && <>{choice('horns', 'HORNS')}{color('hornColor', 'HORN COLOUR')}{choice('ears', 'EARS')}</>}
-              {tab === 'face' && (
-                <>
-                  {choice('eyes', 'EYES')}{color('eyeColor', 'EYE COLOUR')}{choice('mouth', 'MOUTH')}
-                  <div><p className={LABEL}>EXTRAS</p><div className="mt-2 flex flex-wrap gap-2">{toggle('blush', 'Blush')}{toggle('mole', 'Beauty mark')}</div></div>
-                </>
-              )}
-              {tab === 'outfit' && <>{choice('top', 'TOP')}{color('topColor', 'TOP COLOUR')}{choice('bottom', 'BOTTOM')}{color('bottomColor', 'BOTTOM COLOUR')}{color('shoeColor', 'SHOES')}</>}
-              {tab === 'extras' && <>{choice('hat', 'HAT')}{choice('item', 'CARRYING')}{color('light', 'GLOW', true)}</>}
-            </div>
-          </div>
-        </div>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={() => { onSave({ ...draft, name: draft.name.trim() }); onClose() }}
-            className="rounded-full px-6 py-2.5 font-display font-bold tracking-wide text-[#06140f] transition hover:brightness-110" style={{ background: draft.light }}>
-            Set off
-          </button>
-          <button type="button" onClick={onClose} className="rounded-full border border-white/20 px-5 py-2.5 font-display text-lichen/80 hover:bg-white/5">Cancel</button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const LABEL = 'font-display text-xs tracking-[0.3em] text-lichen/60'
-const chip = (on) => `rounded-full border px-3 py-1 font-display text-sm transition ${on ? 'border-white bg-white/10 text-white' : 'border-white/15 text-lichen/70 hover:border-white/40'}`
-
-function Choice({ title, options, value, onPick }) {
-  return (
-    <div>
-      <p className={LABEL}>{title}</p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {options.map(([id, name]) => <button key={id} type="button" onClick={() => onPick(id)} aria-pressed={value === id} className={chip(value === id)}>{name}</button>)}
-      </div>
-    </div>
-  )
-}
-
-// Suggested colours, plus a rainbow circle that opens a picker for any colour at all
-function ColorRow({ title, options, value, onPick, glow }) {
-  const custom = !options.includes(value)
-  return (
-    <div>
-      <p className={LABEL}>{title}</p>
-      <div className="mt-2 flex flex-wrap items-center gap-2">
-        {options.map((c) => (
-          <button key={c} type="button" onClick={() => onPick(c)} aria-label={`${title.toLowerCase()} ${c}`} aria-pressed={value === c}
-            className={`h-7 w-7 rounded-full border-2 transition ${value === c ? 'scale-110 border-white' : 'border-transparent opacity-80 hover:opacity-100'}`}
-            style={{ background: c, boxShadow: value === c && glow ? `0 0 14px ${c}` : 'none' }} />
+  const c = look.hatColor
+  const line = { stroke: INK, strokeWidth: 0.6, strokeLinejoin: 'round' }
+  switch (look.hat) {
+    case 'hood': return (
+      <g transform="translate(24 21) scale(1.22) translate(-24 -21)">
+        <path d="M13.5 30 Q11 9 24 9 Q37 9 34.5 30 Q33 17 24 16 Q15 17 13.5 30 Z" fill={look.topColor} {...line} />
+        <path d="M13.5 30 Q11 9 24 9 Q16 12 15.5 22 Z" fill="#000" opacity="0.12" />
+      </g>
+    )
+    case 'wizard': return (
+      <g transform="translate(0 -4)">
+        <path d="M15 15 Q20 9 23 1 Q25 -2 26 2 Q28 10 34 15 Z" fill={c} {...line} />
+        <ellipse cx="24" cy="15" rx="14" ry="3" fill={c} {...line} />
+        <circle cx="25" cy="7" r="1.4" fill={look.light} />
+      </g>
+    )
+    case 'witch': return (
+      <g transform="translate(0 -2)">
+        <ellipse cx="24" cy="13" rx="16" ry="3.2" fill={c} {...line} />
+        <path d="M16.4 12.6 Q19 6 22.6 0.4 Q24.2 -2.8 28.4 -1.6 Q25.6 -0.6 26.2 2.4 Q28.6 7.6 31.6 12.6 Z" fill={c} {...line} />
+        <path d="M17 11 Q24 12.6 31 11 L31.4 12.6 Q24 14.2 16.6 12.6 Z" fill={look.light} />
+      </g>
+    )
+    case 'beanie': return (
+      <>
+        <path d="M12.6 15 Q12.6 5 24 5 Q35.4 5 35.4 15 Z" fill={c} {...line} />
+        <rect x="12" y="13" width="24" height="3.6" rx="1.6" fill={darker(c, 0.15)} {...line} />
+        <path d="M15 13.4 v2.8 M18 13.4 v2.8 M21 13.4 v2.8 M24 13.4 v2.8 M27 13.4 v2.8 M30 13.4 v2.8 M33 13.4 v2.8" stroke="#000" strokeOpacity="0.2" strokeWidth="0.5" />
+        <circle cx="24" cy="4.4" r="2.4" fill={look.light} {...line} />
+      </>
+    )
+    case 'flowers': return (
+      <>
+        <path d="M12.4 15.6 Q24 7.6 35.6 15.6" fill="none" stroke="#4d7c0f" strokeWidth="1.2" />
+        {[[13.6, 14.2], [18.4, 10.8], [24, 9.6], [29.6, 10.8], [34.4, 14.2]].map(([x, y], i) => (
+          <g key={x}>
+            {[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={x + 1.3 * Math.cos((a * Math.PI) / 180)} cy={y + 1.3 * Math.sin((a * Math.PI) / 180)} r="1.05" fill={i % 2 ? c : '#fdf2f8'} stroke={INK} strokeWidth="0.3" />)}
+            <circle cx={x} cy={y} r="0.7" fill="#fbbf24" />
+          </g>
         ))}
-        <label className={`any-color relative h-7 w-7 cursor-pointer rounded-full border-2 transition ${custom ? 'scale-110 border-white' : 'border-transparent'}`} title="Any colour">
-          <span className="absolute inset-[3px] rounded-full" style={{ background: value }} />
-          <input type="color" value={value} onChange={(e) => onPick(e.target.value)} className="absolute inset-0 cursor-pointer opacity-0" aria-label={`Any ${title.toLowerCase()}`} />
-        </label>
-      </div>
-    </div>
+      </>
+    )
+    case 'frog': return (
+      <>
+        <path d="M11.8 16 Q11 6.4 24 6.2 Q37 6.4 36.2 16 Q24 13.6 11.8 16 Z" fill={c} {...line} />
+        {[18, 30].map((x) => (
+          <g key={x}>
+            <circle cx={x} cy="6.4" r="3.4" fill={c} {...line} />
+            <circle cx={x} cy="6.4" r="2.1" fill="#fff" />
+            <circle cx={x + 0.3} cy="6.6" r="1.1" fill="#1a1416" />
+          </g>
+        ))}
+        <path d="M20.6 12.4 Q24 14.2 27.4 12.4" fill="none" stroke={INK} strokeWidth="0.6" strokeLinecap="round" />
+        <ellipse cx="16.4" cy="12.8" rx="1.3" ry="0.7" fill="#f472b6" opacity="0.5" /><ellipse cx="31.6" cy="12.8" rx="1.3" ry="0.7" fill="#f472b6" opacity="0.5" />
+      </>
+    )
+    case 'catears': return (
+      <>
+        <path d="M13 15.4 Q24 6.6 35 15.4" fill="none" stroke={c} strokeWidth="1.3" />
+        {[1, -1].map((s) => (
+          <g key={s} transform={s < 0 ? mirror : undefined}>
+            <path d="M14.6 13.4 L15.4 4.8 L21.4 9.6 Z" fill={c} {...line} />
+            <path d="M15.9 11.4 L16.3 7.2 L19.4 9.6 Z" fill="#f4a3b4" />
+          </g>
+        ))}
+      </>
+    )
+    case 'halo': return (
+      <>
+        <ellipse cx="24" cy="4" rx="7.4" ry="1.9" fill="none" stroke={look.light} strokeWidth="3.6" opacity="0.3" />
+        <ellipse cx="24" cy="4" rx="7.4" ry="1.9" fill="none" stroke={look.light} strokeWidth="1.3" />
+      </>
+    )
+    case 'tiara': return (
+      <>
+        <path d="M17.6 11.4 L18.2 5.6 L21.2 8.8 L24 4 L26.8 8.8 L29.8 5.6 L30.4 11.4 Z" fill="#fbbf24" {...line} />
+        <circle cx="24" cy="8.2" r="0.9" fill={c} /><circle cx="20.4" cy="9.6" r="0.6" fill={look.light} /><circle cx="27.6" cy="9.6" r="0.6" fill={look.light} />
+      </>
+    )
+    case 'bow': return (
+      <g transform="rotate(14 31 10)">
+        <path d="M31 10 Q26 5.2 25.4 8.6 Q24.8 12.6 31 10 Z" fill={c} {...line} />
+        <path d="M31 10 Q36 5.2 36.6 8.6 Q37.2 12.6 31 10 Z" fill={c} {...line} />
+        <circle cx="31" cy="10" r="1.3" fill={darker(c, 0.15)} {...line} />
+      </g>
+    )
+    case 'beret': return (
+      <>
+        <path d="M11.2 13 Q11.4 6 24.4 5.8 Q37 6.2 36.8 11.4 Q30.4 14 11.2 13 Z" fill={c} {...line} />
+        <path d="M24.6 5.8 L25.6 3.6" stroke={INK} strokeWidth="1" strokeLinecap="round" />
+      </>
+    )
+    case 'headphones': return (
+      <>
+        <path d="M12.6 21 Q11.6 6.4 24 6.2 Q36.4 6.4 35.4 21" fill="none" stroke={INK} strokeWidth="2.4" />
+        <path d="M12.6 21 Q11.6 6.4 24 6.2 Q36.4 6.4 35.4 21" fill="none" stroke={c} strokeWidth="1.4" />
+        <rect x="10.4" y="18" width="4" height="7" rx="1.8" fill={c} {...line} />
+        <rect x="33.6" y="18" width="4" height="7" rx="1.8" fill={c} {...line} />
+      </>
+    )
+    case 'crown': return (
+      <g transform="translate(0 -3)">
+        {[[14.5, 15, -40], [19, 12.3, -20], [24, 11.4, 0], [29, 12.3, 20], [33.5, 15, 40]].map(([x, y, r], i) => (
+          <ellipse key={i} cx={x} cy={y} rx="2.5" ry="4.2" transform={`rotate(${r} ${x} ${y})`} fill={i % 2 ? '#4ade80' : '#22c55e'} stroke={INK} strokeWidth="0.5" />
+        ))}
+        <circle cx="24" cy="10.4" r="1.9" fill={look.light} stroke={INK} strokeWidth="0.4" />
+      </g>
+    )
+    case 'mushroom': return (
+      <g transform="translate(0 -3.5)">
+        <path d="M9 18 Q10 3.5 24 3.5 Q38 3.5 39 18 Q24 15 9 18 Z" fill="#dc2626" {...line} />
+        <circle cx="17.5" cy="10" r="1.9" fill="#fef2f2" /><circle cx="26" cy="7.2" r="1.6" fill="#fef2f2" /><circle cx="31.5" cy="12" r="1.8" fill="#fef2f2" />
+      </g>
+    )
+    default: return null
+  }
+}
+
+function Glasses({ kind }) {
+  if (kind === 'none' || !kind) return null
+  const frame = { fill: kind === 'sun' ? '#1f2937' : '#fff', fillOpacity: kind === 'sun' ? 0.88 : 0.16, stroke: INK, strokeWidth: 0.6 }
+  return (
+    <>
+      {kind === 'square'
+        ? <><rect x="16.8" y="20.9" width="6.4" height="4.6" rx="0.9" {...frame} /><rect x="24.8" y="20.9" width="6.4" height="4.6" rx="0.9" {...frame} /></>
+        : <><circle cx="20" cy="23.2" r="2.9" {...frame} /><circle cx="28" cy="23.2" r="2.9" {...frame} /></>}
+      <path d="M22.9 22.9 Q24 22.2 25.1 22.9 M17.1 22.6 L13.9 21.8 M30.9 22.6 L34.1 21.8" fill="none" stroke={INK} strokeWidth="0.55" strokeLinecap="round" />
+      {kind === 'sun' && <path d="M18.4 22 L19.4 21.2 M26.4 22 L27.4 21.2" stroke="#fff" strokeOpacity="0.6" strokeWidth="0.5" strokeLinecap="round" />}
+    </>
   )
+}
+
+function Item({ look, x }) {
+  const y = 44.4
+  const light = look.light
+  switch (look.item) {
+    case 'lantern': return (
+      <g className="lantern">
+        <path d={`M${x} 43.6 Q${x + 2.4} 43.4 ${x + 2.8} 45.6`} stroke="#3d3022" strokeWidth="1.2" fill="none" />
+        <circle cx={x + 3} cy="49.4" r="7.5" fill={light} opacity="0.22" />
+        <rect x={x + 0.6} y="46" width="5" height="6.6" rx="1.2" fill={light} stroke={INK} strokeWidth="0.5" />
+        <rect x={x + 0.1} y="45.2" width="6" height="1.5" rx="0.7" fill="#3d3022" />
+      </g>
+    )
+    case 'staff': return (
+      <>
+        <path d={`M${x + 0.4} 28 L${x} 60`} stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+        <path d={`M${x + 0.4} 28 L${x} 60`} stroke="#8b5a2b" strokeWidth="1.3" strokeLinecap="round" />
+        <circle cx={x + 0.4} cy="26.6" r="5" fill={light} opacity="0.25" />
+        <circle cx={x + 0.4} cy="26.6" r="2.1" fill={light} stroke={INK} strokeWidth="0.5" />
+      </>
+    )
+    case 'wand': return (
+      <>
+        <path d={`M${x} ${y} L${x + 3.4} ${y - 7}`} stroke="#3d3022" strokeWidth="1" strokeLinecap="round" />
+        <path d={`M${x + 3.8} ${y - 10.4} L${x + 4.4} ${y - 8.6} L${x + 6.2} ${y - 8.4} L${x + 4.8} ${y - 7.2} L${x + 5.3} ${y - 5.4} L${x + 3.8} ${y - 6.4} L${x + 2.3} ${y - 5.4} L${x + 2.8} ${y - 7.2} L${x + 1.4} ${y - 8.4} L${x + 3.2} ${y - 8.6} Z`} fill={light} stroke={INK} strokeWidth="0.4" />
+      </>
+    )
+    case 'sword': return (
+      <>
+        <path d={`M${x + 0.2} ${y - 1} L${x + 1.6} ${y - 14}`} stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+        <path d={`M${x + 0.2} ${y - 1} L${x + 1.6} ${y - 14}`} stroke="#e5e7eb" strokeWidth="1.4" strokeLinecap="round" />
+        <path d={`M${x - 2} ${y - 1.6} L${x + 2.6} ${y - 1}`} stroke="#a16207" strokeWidth="1.3" strokeLinecap="round" />
+      </>
+    )
+    case 'book': return (
+      <>
+        <rect x={x - 1} y={y - 0.6} width="5.4" height="6.6" rx="0.6" fill="#7c3aed" stroke={INK} strokeWidth="0.5" />
+        <path d={`M${x + 3.8} ${y} L${x + 3.8} ${y + 5.4}`} stroke="#f5f0e1" strokeWidth="0.8" />
+        <circle cx={x + 1.6} cy={y + 2.6} r="0.8" fill={light} />
+      </>
+    )
+    case 'rod': return (
+      <>
+        <path d={`M${x} ${y + 1} L${x + 7} ${y - 16}`} stroke="#8b5a2b" strokeWidth="1" strokeLinecap="round" />
+        <path d={`M${x + 7} ${y - 16} L${x + 7.4} ${y - 4}`} stroke="#e5e7eb" strokeWidth="0.3" />
+        <circle cx={x + 7.4} cy={y - 3.6} r="0.9" fill="#ef4444" stroke={INK} strokeWidth="0.3" />
+      </>
+    )
+    case 'balloon': return (
+      <>
+        <path d={`M${x} ${y} Q${x + 2} ${y - 8} ${x + 3} ${y - 16}`} fill="none" stroke="#e5e7eb" strokeWidth="0.35" />
+        <ellipse cx={x + 3} cy={y - 20} rx="3.6" ry="4.3" fill={light} stroke={INK} strokeWidth="0.5" />
+        <path d={`M${x + 2.4} ${y - 15.8} L${x + 3.6} ${y - 15.8} L${x + 3} ${y - 15} Z`} fill={light} stroke={INK} strokeWidth="0.3" />
+        <ellipse cx={x + 1.8} cy={y - 21.6} rx="0.8" ry="1.3" fill="#fff" opacity="0.5" />
+      </>
+    )
+    case 'jar': return (
+      <g className="lantern">
+        <circle cx={x + 2.4} cy={y + 3.6} r="6" fill={light} opacity="0.18" />
+        <rect x={x - 0.2} y={y + 0.4} width="5.2" height="6.4" rx="1.4" fill="#e0f2fe" fillOpacity="0.35" stroke={INK} strokeWidth="0.5" />
+        <rect x={x + 0.2} y={y - 0.4} width="4.4" height="1.2" rx="0.4" fill="#8b5a2b" />
+        {[[1.4, 2.6], [3.4, 3.8], [2, 5.2]].map(([dx, dy]) => <circle key={dx} className="twinkle" cx={x + dx} cy={y + dy} r="0.6" fill={light} />)}
+      </g>
+    )
+    case 'flower': return (
+      <>
+        <path d={`M${x} ${y} Q${x + 1.6} ${y - 4} ${x + 1.2} ${y - 8}`} fill="none" stroke="#4d7c0f" strokeWidth="0.7" />
+        {[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={x + 1.2 + 1.4 * Math.cos((a * Math.PI) / 180)} cy={y - 9 + 1.4 * Math.sin((a * Math.PI) / 180)} r="1.1" fill="#f9a8d4" stroke={INK} strokeWidth="0.3" />)}
+        <circle cx={x + 1.2} cy={y - 9} r="0.7" fill="#fbbf24" />
+      </>
+    )
+    default: return null
+  }
 }
 
 export function Walker({ look, pose, ready, walkerRef }) {

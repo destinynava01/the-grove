@@ -8,12 +8,14 @@ export const PARTS = {
   hair: [['shaggy', 'Shaggy'], ['bob', 'Bob'], ['side', 'Side-swept'], ['pixie', 'Pixie'], ['long', 'Long'], ['wavy', 'Wavy'], ['ponytail', 'Ponytail'], ['buns', 'Buns'], ['twintails', 'Twin tails'], ['curly', 'Curly'], ['spiky', 'Spiky'], ['none', 'Bald']],
   horns: [['ram', 'Ram curls'], ['goat', 'Goat'], ['antlers', 'Antlers'], ['none', 'None']],
   ears: [['sheep', 'Sheep'], ['elf', 'Pointed'], ['cat', 'Cat'], ['round', 'Round'], ['none', 'Hidden']],
-  eyes: [['sleepy', 'Sleepy'], ['round', 'Round'], ['sparkly', 'Sparkly'], ['closed', 'Happy']],
-  mouth: [['grin', 'Toothy grin'], ['smile', 'Smile'], ['open', 'Open'], ['flat', 'Flat']],
+  eyes: [['sleepy', 'Sleepy'], ['round', 'Round'], ['sparkly', 'Sparkly'], ['closed', 'Happy'], ['wink', 'Wink'], ['cat', 'Cat'], ['sharp', 'Determined']],
+  mouth: [['grin', 'Toothy grin'], ['smile', 'Smile'], ['open', 'Open'], ['flat', 'Flat'], ['cat', 'Cat'], ['fang', 'Fang'], ['tongue', 'Tongue out']],
+  glasses: [['none', 'None'], ['round', 'Round'], ['square', 'Square'], ['sun', 'Sunglasses']],
   top: [['tee', 'T-shirt'], ['longsleeve', 'Long sleeves'], ['hoodie', 'Hoodie'], ['sweater', 'Sweater'], ['jacket', 'Jacket'], ['dress', 'Dress'], ['cloak', 'Cloak']],
+  pattern: [['none', 'Plain'], ['stripes', 'Stripes'], ['dots', 'Dots'], ['stars', 'Stars'], ['hearts', 'Hearts'], ['checks', 'Checks']],
   bottom: [['pants', 'Pants'], ['shorts', 'Shorts'], ['skirt', 'Skirt'], ['longskirt', 'Long skirt'], ['overalls', 'Overalls']],
-  hat: [['none', 'None'], ['hood', 'Hood'], ['wizard', 'Wizard hat'], ['crown', 'Leaf crown'], ['mushroom', 'Mushroom cap']],
-  item: [['none', 'Nothing'], ['lantern', 'Lantern']],
+  hat: [['none', 'None'], ['beanie', 'Beanie'], ['beret', 'Beret'], ['bow', 'Bow'], ['flowers', 'Flower crown'], ['crown', 'Leaf crown'], ['tiara', 'Little crown'], ['catears', 'Cat ears'], ['frog', 'Frog hat'], ['witch', 'Witch hat'], ['wizard', 'Wizard hat'], ['mushroom', 'Mushroom cap'], ['headphones', 'Headphones'], ['halo', 'Halo'], ['hood', 'Hood']],
+  item: [['none', 'Nothing'], ['lantern', 'Lantern'], ['jar', 'Firefly jar'], ['flower', 'Flower'], ['book', 'Spellbook'], ['wand', 'Wand'], ['staff', 'Staff'], ['sword', 'Sword'], ['rod', 'Fishing rod'], ['balloon', 'Balloon']],
 }
 
 // Colours: a few suggestions each (any colour can be picked too)
@@ -25,6 +27,8 @@ export const COLORS = {
   topColor: ['#f6d9cf', '#f4f1ea', '#2f6b4f', '#3b5ba5', '#6d28d9', '#b45309', '#9f1239', '#334155'],
   bottomColor: ['#3f3a4a', '#3b5ba5', '#5b4636', '#d6c7a1', '#2f6b4f', '#1f2937', '#f9a8d4'],
   shoeColor: ['#2b2420', '#f4f1ea', '#9f1239', '#3b5ba5', '#b45309'],
+  patternColor: ['#9f1239', '#f4f1ea', '#fde68a', '#f9a8d4', '#7dd3fc', '#86efac', '#2b2420'],
+  hatColor: ['#9f1239', '#6d28d9', '#3b5ba5', '#2f6b4f', '#65a30d', '#f9a8d4', '#2b2420'],
   light: ['#fde68a', '#86efac', '#7dd3fc', '#f0abfc', '#fca5a5'],
 }
 
@@ -48,6 +52,11 @@ export const DEFAULT_LOOK = {
   bottom: 'pants',
   bottomColor: '#3f3a4a',
   shoeColor: '#2b2420',
+  pattern: 'none',
+  patternColor: '#9f1239',
+  glasses: 'none',
+  freckles: false,
+  hatColor: '#9f1239',
   hat: 'none',
   item: 'none',
   light: '#fde68a',
@@ -86,6 +95,9 @@ export function randomLook(name = '') {
   for (const [k, list] of Object.entries(COLORS)) look[k] = pick(list)
   look.blush = Math.random() < 0.6
   look.mole = Math.random() < 0.3
+  look.freckles = Math.random() < 0.3
+  if (Math.random() < 0.5) look.pattern = 'none'
+  if (Math.random() < 0.6) look.glasses = 'none'
   return look
 }
 
