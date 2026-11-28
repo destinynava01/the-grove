@@ -9,6 +9,8 @@ import { GladeScene, JournalScene, WellScene, WorkshopScene } from './Scenes'
 import { Seed, Stone } from './Stones'
 import { PetWalker, Resident, Walker } from './Traveler'
 import { WardrobePage } from './Wardrobe'
+import { JukeboxProp, MusicPlayer } from './Jukebox'
+import { RECORDS } from './music'
 import { useTraveler } from './travelerLook'
 import { smoothPath, useArrowKeys, useIdlePose, usePathWalker } from './walker'
 import { WellPage } from './Well'
@@ -26,17 +28,21 @@ export default function App() {
   const api = useNotes(session)
   const [look, setLook, lookSynced] = useTraveler(session)
   const place = PLACES.find((p) => p.id === route)
+  // The jukebox's player lives up here so the music keeps playing from page to page
+  const [music, setMusic] = useState({ open: false, playing: false, small: false, record: 0 })
+  const playMusic = () => setMusic((m) => ({ ...m, open: true, small: false }))
   return (
     <>
       <Forest />
       <main className="relative mx-auto max-w-6xl px-4 pb-24 sm:px-8">
         {!place && route === 'wardrobe' && <WardrobePage look={look} setLook={setLook} synced={lookSynced} />}
-        {!place && route !== 'wardrobe' && <Clearing api={api} look={look} />}
+        {!place && route !== 'wardrobe' && <Clearing api={api} look={look} music={music} playMusic={playMusic} />}
         {place?.kind === 'well' && <WellPage place={place} api={api} look={look} />}
         {place && place.id !== 'journal' && place.kind !== 'well' && <PlacePage place={place} api={api} look={look} />}
         {place?.id === 'journal' && <JournalPage api={api} look={look} />}
         <Footer session={session} api={api} />
       </main>
+      {music.open && <MusicPlayer music={music} setMusic={setMusic} />}
     </>
   )
 }
@@ -74,7 +80,10 @@ function useTrail(track, cards) {
   return trail
 }
 
-function Clearing({ api, look }) {
+// The stops along the path: the jukebox (if it has records) and then each place
+const STOPS = [...(RECORDS.length ? [{ id: 'jukebox', glow: '#f472b6' }] : []), ...PLACES]
+
+function Clearing({ api, look, music, playMusic }) {
   const scroller = useRef(null)
   const track = useRef(null)
   const cards = useRef([])
@@ -95,7 +104,7 @@ function Clearing({ api, look }) {
     return best
   }
   const setNear = (i) => {
-    const portal = i === null ? null : cards.current[i]?.querySelector('a.portal') ?? null
+    const portal = i === null ? null : cards.current[i]?.querySelector('a.portal, .jukebox') ?? null
     if (near.current === portal) return
     near.current?.classList.remove('near')
     portal?.classList.add('near')
@@ -166,7 +175,8 @@ function Clearing({ api, look }) {
     enabled: Boolean(trail),
     onAction: () => {
       if (!near.current) return false
-      goThrough(near.current.dataset.place)
+      if (near.current.dataset.place === 'jukebox') playMusic()
+      else goThrough(near.current.dataset.place)
       return true
     },
   })
@@ -177,6 +187,11 @@ function Clearing({ api, look }) {
     e.preventDefault()
     const i = trail.stops.findIndex((s) => s.id === place.id)
     walkTo(stopL.current[i], () => goThrough(place.id))
+  }
+  // Clicking the jukebox: walk over to it and start the music
+  const toJukebox = () => {
+    if (!trail) return playMusic()
+    walkTo(stopL.current[trail.stops.findIndex((s) => s.id === 'jukebox')], playMusic)
   }
   // Clicking the ground: walk to the nearest bit of path
   const wander = (e) => {
@@ -215,11 +230,15 @@ function Clearing({ api, look }) {
           <div ref={scroller} className="trail-scroller overflow-x-auto overflow-y-hidden">
             <div ref={track} onClick={wander} className="relative flex w-max items-start gap-24 px-28 pb-28 pt-6 sm:gap-32 sm:px-40">
               {trail && <Trail d={trail.d} stops={trail.stops} width={trail.width} pathRef={pathRef} />}
-              {PLACES.map((p, i) => (
+              {STOPS.map((p, i) => (p.id === 'jukebox' ? (
+                <div key={p.id} ref={(el) => { cards.current[i] = el }} data-place={p.id} className="relative w-[120px] shrink-0 self-end sm:w-[140px]">
+                  <JukeboxProp playing={music.open && music.playing} onPlay={toJukebox} />
+                </div>
+              ) : (
                 <div key={p.id} ref={(el) => { cards.current[i] = el }} data-place={p.id} className="relative w-[min(78vw,330px)] shrink-0">
                   <Portal place={p} api={api} delay={i * 0.12} onVisit={visit} />
                 </div>
-              ))}
+              )))}
               <div ref={fx} className="pointer-events-none absolute inset-0 z-[15]" aria-hidden="true" />
               <PetWalker look={look} ready={Boolean(trail)} petRef={walker.pet} />
               <Walker look={look} pose={pose} idle={idle} ready={Boolean(trail)} walkerRef={walker.el} />
@@ -237,7 +256,7 @@ function Clearing({ api, look }) {
 
 // The path itself: packed earth with pebbles, a glowing stepping stone under each portal, lanterns between
 function Trail({ d, stops, width, pathRef }) {
-  const glow = Object.fromEntries(PLACES.map((p) => [p.id, p.glow]))
+  const glow = Object.fromEntries(STOPS.map((p) => [p.id, p.glow]))
   const lanterns = stops.slice(1).map((s, i) => ({ x: (stops[i].x + s.x) / 2, y: s.y }))
   return (
     <svg className="pointer-events-none absolute left-0 top-0 h-full overflow-visible" width={width} aria-hidden="true">

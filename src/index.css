@@ -512,3 +512,45 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
 @keyframes arrive { from { opacity: 0; transform: translateY(-18px) scale(0.4); } to { opacity: 1; transform: none; } }
 @media (max-width: 640px) { .resident { bottom: auto; top: 6%; left: 84% !important; } .resident .sprite { width: 54px; height: 72px; } .resident-pet svg { width: 26px; height: 26px; } }
 @media (prefers-reduced-motion: reduce) { .arrive { animation: none; } }
+
+/* ---- The jukebox ---- */
+.jukebox { position: relative; display: block; width: 100%; margin-bottom: 4px; cursor: pointer; transition: transform 0.3s ease, filter 0.3s ease; }
+.jukebox:hover, .jukebox:focus-visible, .jukebox.near { transform: translateY(-6px); filter: drop-shadow(0 0 18px rgb(244 114 182 / 0.55)); outline: none; }
+.jukebox.near::after {
+  content: "ENTER ⏎";
+  position: absolute; top: -26px; left: 50%; transform: translateX(-50%);
+  padding: 3px 10px; border-radius: 9999px; white-space: nowrap;
+  background: rgb(3 7 13 / 0.75); border: 1px solid rgb(244 114 182 / 0.6); color: #f9a8d4;
+  font-family: var(--font-display); font-size: 0.65rem; letter-spacing: 0.3em;
+}
+.jukebox-neon { filter: drop-shadow(0 0 4px #f472b6); animation: flicker 3s ease-in-out infinite; }
+.jukebox-disc { transform-box: fill-box; transform-origin: center; }
+.jukebox.playing .jukebox-disc, .music-record.spinning { animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.jukebox-notes { position: absolute; left: 50%; top: 4%; pointer-events: none; }
+.jukebox-notes i { position: absolute; font-style: normal; font-size: 1.1rem; color: #fde68a; opacity: 0; text-shadow: 0 0 8px #f472b6; }
+.jukebox.playing .jukebox-notes i { animation: note-rise 2.4s ease-out infinite; }
+.jukebox.playing .jukebox-notes i:nth-child(2) { animation-delay: 0.8s; color: #f9a8d4; }
+.jukebox.playing .jukebox-notes i:nth-child(3) { animation-delay: 1.6s; color: #7dd3fc; }
+@keyframes note-rise { 0% { opacity: 0; transform: translate(-50%, 0) rotate(-10deg); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + 22px), -60px) rotate(15deg); } }
+
+.music-player {
+  position: fixed; right: 16px; bottom: 16px; z-index: 55;
+  width: min(360px, calc(100vw - 32px));
+  padding: 12px 14px 14px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgb(42 26 14 / 0.95), rgb(8 12 20 / 0.95));
+  border: 1px solid rgb(244 114 182 / 0.35);
+  box-shadow: 0 0 40px -14px #f472b6, 0 20px 40px rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(6px);
+}
+.music-player.small .music-body { height: 0; overflow: hidden; }
+.music-player.small { width: min(260px, calc(100vw - 32px)); }
+.music-record {
+  width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%;
+  background: radial-gradient(circle, #f472b6 0 22%, #111 23% 30%, #222 31% 50%, #111 51% 70%, #222 71%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.music-btn { width: 28px; height: 28px; border-radius: 9999px; color: rgb(216 243 220 / 0.7); font-size: 1.2rem; line-height: 1; }
+.music-btn:hover { background: rgb(255 255 255 / 0.08); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .jukebox-disc, .music-record, .jukebox-notes i { animation: none !important; } }
