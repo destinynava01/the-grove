@@ -137,7 +137,7 @@ function Orbits({ place, look, wishes, onFall }) {
   const status = chosen?.project ? STATUS[chosen.project.status] ?? STATUS.seed : null
 
   return (
-    <section ref={box} className="space rise mt-4" style={{ '--glow': place.glow }}>
+    <section ref={box} className="space rise mt-4" style={{ '--glow': place.glow, viewTransitionName: 'place-art' }}>
       {SPACE_STARS.map((s, i) => <span key={i} className="space-star twinkle" style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s, height: s.s, animationDelay: `${-s.d}s` }} />)}
       <div className="nebula" />
 

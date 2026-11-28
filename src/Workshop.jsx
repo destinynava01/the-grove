@@ -1,4 +1,6 @@
 import { lazy, Suspense, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { unroll } from './unroll'
 
 // Inside the Workshop cabin: a workbench with three experiments on it. Click one to try it right here.
 const Rhythm = lazy(() => import('./experiments/Rhythm'))
@@ -27,7 +29,7 @@ export function Workbench() {
         <CabinWall />
         <div className="relative z-[1] grid grid-cols-3 items-end gap-2 px-3 pt-16 sm:gap-6 sm:px-10">
           {BENCH.map(({ id, name, blurb, Art }) => (
-            <button key={id} type="button" onClick={() => pick(id)} aria-pressed={open === id} className={`bench-item ${open === id ? 'on' : ''}`}>
+            <button key={id} type="button" onClick={() => pick(id)} aria-pressed={open === id} data-tilt className={`bench-item ${open === id ? 'on' : ''}`}>
               <span className="block"><Art /></span>
               <span className="mt-1 block font-display text-sm font-bold text-white sm:text-base">{name}</span>
               <span className="hidden text-sm italic text-lichen/65 sm:block">{blurb}</span>
@@ -37,8 +39,9 @@ export function Workbench() {
         <div className="bench-top" aria-hidden="true" />
       </div>
       <div ref={panel} className="scroll-mt-6">
+        <AnimatePresence mode="wait">
         {current && (
-          <div className="bench-panel mt-5">
+          <motion.div key={current.id} className="bench-panel mt-5" {...unroll}>
             <div className="mb-4 flex items-center justify-between gap-3">
               <h3 className="font-display text-xl font-bold text-white">{current.name}</h3>
               <button type="button" onClick={() => setOpen(null)} className="rounded-full border border-white/20 px-4 py-1 font-display text-sm text-lichen/70 hover:bg-white/5">Put it down</button>
@@ -46,8 +49,9 @@ export function Workbench() {
             <Suspense fallback={<p className="py-10 text-center italic text-lichen/60">Getting it out…</p>}>
               <current.Panel />
             </Suspense>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
     </section>
   )

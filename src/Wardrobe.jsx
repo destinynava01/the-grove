@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
 import { Companion, TrailIcon } from './Companion'
 import { Sprite } from './Traveler'
 import { useIdlePose } from './walker'
@@ -87,7 +88,7 @@ export function WardrobePage({ look, setLook, synced }) {
               </button>
             ))}
           </div>
-          <div className="drawer-inside mt-3 space-y-6" role="tabpanel">
+          <motion.div key={drawer} className="drawer-inside mt-3 space-y-6" role="tabpanel" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 22 }}>
             {drawer === 'body' && <>{tiles('body', 'SHAPE')}{color('skin', 'SKIN')}</>}
             {drawer === 'hair' && <>{tiles('hair', 'STYLE', 'head')}{color('hairColor', 'COLOUR')}</>}
             {drawer === 'face' && (
@@ -113,7 +114,7 @@ export function WardrobePage({ look, setLook, synced }) {
                 <Picks k="trail" title="WALKING TRAIL" draft={draft} set={set} render={(id) => <TrailIcon kind={id} color={draft.light} />} />
               </>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
 

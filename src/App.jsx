@@ -11,6 +11,8 @@ import { PetWalker, Resident, Walker } from './Traveler'
 import { WardrobePage } from './Wardrobe'
 import { Workbench } from './Workshop'
 import { MonarchsPage } from './Monarchs'
+import { AnimatePresence, motion } from 'motion/react'
+import { Reveal } from './Reveal'
 import { JukeboxProp, MusicBoundary, MusicPlayer } from './Jukebox'
 import { RECORDS } from './music'
 import { useTraveler } from './travelerLook'
@@ -45,7 +47,13 @@ export default function App() {
         {place?.id === 'journal' && <JournalPage api={api} look={look} />}
         <Footer session={session} api={api} />
       </main>
-      {music.open && <MusicBoundary><MusicPlayer music={music} setMusic={setMusic} /></MusicBoundary>}
+      <AnimatePresence>
+        {music.open && (
+          <motion.div key="jukebox" className="relative z-[55]" initial={{ opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.96 }} transition={{ type: 'spring', stiffness: 180, damping: 20 }}>
+            <MusicBoundary><MusicPlayer music={music} setMusic={setMusic} /></MusicBoundary>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }
@@ -167,8 +175,16 @@ function Clearing({ api, look, music, playMusic }) {
     }
   }, [trail]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // The portal you go through (or came back out of) is the one whose picture morphs to and from the place's banner
+  const markPortal = (id) => {
+    for (const art of document.querySelectorAll('.portal-art')) art.style.viewTransitionName = ''
+    const art = document.querySelector(`a.portal[data-place="${id}"] .portal-art`)
+    if (art) art.style.viewTransitionName = 'place-art'
+  }
+  useLayoutEffect(() => { if (lastStop) markPortal(lastStop) }, [])
   const goThrough = (id) => {
     lastStop = id
+    markPortal(id)
     const place = PLACES.find((p) => p.id === id)
     enter(() => go(id, place?.kind === 'well' ? 'fall' : null))
   }
@@ -293,7 +309,7 @@ function Portal({ place, api, delay, onVisit }) {
   const notes = api.mode === 'locked' ? null : api.notes.filter((n) => place.id === 'journal' || n.section === place.id).length
   const bits = [place.id !== 'journal' && `${stones} ${stones === 1 ? 'stone' : 'stones'}`, notes !== null && `${notes} ${notes === 1 ? 'note' : 'notes'}`].filter(Boolean)
   return (
-    <a href={`#/${place.id}`} data-place={place.id} onClick={(e) => onVisit(e, place)} className="portal rise group" style={{ '--glow': place.glow, animationDelay: `${delay}s` }}>
+    <a href={`#/${place.id}`} data-place={place.id} onClick={(e) => onVisit(e, place)} data-tilt className="portal rise group" style={{ '--glow': place.glow, animationDelay: `${delay}s` }}>
       <div className="portal-art"><Scene /></div>
       <div className="relative px-6 pb-6 pt-4">
         <div className="flex items-center gap-3">
@@ -320,7 +336,7 @@ function Recent({ api }) {
         <a href="#/journal" className="font-display text-xs tracking-[0.3em] text-moss/80 hover:text-moss">ALL NOTES →</a>
       </div>
       <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
-        {recent.map((n) => <NoteCard key={n.id} note={n} showPlace onOpen={() => setEditing(n)} />)}
+        {recent.map((n, i) => <Reveal key={n.id} delay={i * 0.08}><NoteCard note={n} showPlace onOpen={() => setEditing(n)} /></Reveal>)}
       </div>
       {editing && <NoteEditor note={editing} api={api} onClose={() => setEditing(null)} />}
     </section>
@@ -335,7 +351,7 @@ function PlaceHeader({ place, look }) {
   return (
     <>
       <a href="#/" className="mt-8 inline-block font-display text-sm tracking-[0.25em] text-moss/80 hover:text-moss">← BACK TO THE CLEARING</a>
-      <header className="place-banner rise mt-4" style={{ '--glow': place.glow }}>
+      <header className="place-banner rise mt-4" style={{ '--glow': place.glow, viewTransitionName: 'place-art' }}>
         <div className="absolute inset-0"><Scene /></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#03070d] via-[#03070d]/30 to-transparent" />
         <div className="relative flex h-full flex-col justify-end p-6 sm:p-10">
@@ -358,7 +374,7 @@ function PlacePage({ place, api, look }) {
       <section className="mt-10">
         <h2 className="font-display text-2xl font-bold tracking-wide text-white">Stones</h2>
         <div className="mt-6 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((p) => <Stone key={p.name} project={p} glow={place.glow} />)}
+          {items.map((p, i) => <Reveal key={p.name} delay={i * 0.08}><Stone project={p} glow={place.glow} /></Reveal>)}
           {Array.from({ length: items.length ? 1 : 3 }, (_, i) => <Seed key={i} glow={place.glow} first={items.length === 0 && i === 0} />)}
         </div>
       </section>

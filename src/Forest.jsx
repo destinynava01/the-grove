@@ -99,6 +99,7 @@ export default function Forest() {
       {FIREFLIES.map((f, i) => (
         <span key={i} className="firefly" style={{ left: `${f.left}%`, top: `${f.top}%`, width: f.size, height: f.size, animationDelay: `${f.delay}s, ${f.delay / 2}s`, animationDuration: `${f.dur}s, ${f.dur / 3}s` }} />
       ))}
+      <div className="cursor-light" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,transparent_40%,rgb(2_6_10/0.75))]" />
     </div>
   )

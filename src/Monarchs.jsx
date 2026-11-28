@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { unroll } from './unroll'
 import { rng } from './random'
 import { GAME, MONARCHS } from './monarchLore'
 
@@ -34,19 +36,19 @@ export function MonarchsPage() {
           </div>
         ))}
         <div className="relative z-[2] grid grid-cols-2 gap-x-4 gap-y-8 px-4 pb-8 pt-6 sm:grid-cols-4 sm:gap-6 sm:px-8">
-          {MONARCHS.map((m) => (
-            <button key={m.id} type="button" className={`banner ${shown?.id === m.id ? 'active' : ''} ${open === m.id ? 'open' : ''}`}
+          {MONARCHS.map((m, i) => (
+            <motion.button key={m.id} type="button" initial={{ opacity: 0, y: -40 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 120, damping: 14, delay: 0.1 + i * 0.12 }} className={`banner ${shown?.id === m.id ? 'active' : ''} ${open === m.id ? 'open' : ''}`}
               onMouseEnter={() => setHover(m.id)} onFocus={() => setHover(m.id)} onBlur={() => setHover(null)}
               onClick={() => setOpen((o) => (o === m.id ? null : m.id))} aria-pressed={open === m.id} aria-label={`${m.name}, ${m.title}: show notes`}>
               <Banner m={m} />
               <span className="mt-2 block font-display text-lg font-bold text-white">{m.name}</span>
               <span className="block font-display text-[0.7rem] tracking-[0.25em] text-lichen/60">{m.title.toUpperCase()}</span>
-            </button>
+            </motion.button>
           ))}
         </div>
       </section>
 
-      {opened && <Scroll m={opened} onClose={() => setOpen(null)} />}
+      <AnimatePresence mode="wait">{opened && <Scroll key={opened.id} m={opened} onClose={() => setOpen(null)} />}</AnimatePresence>
       {!opened && <p className="mt-4 text-center italic text-lichen/50">Hover a banner to step into their world. Click it to read the notes inside.</p>}
     </>
   )
@@ -55,7 +57,7 @@ export function MonarchsPage() {
 // The unrolled banner: a parchment of notes, with spoilers folded away
 function Scroll({ m, onClose }) {
   return (
-    <article className="monarch-scroll rise mt-6" style={{ '--trim': m.colors.trim, '--cloth': m.colors.cloth }}>
+    <motion.article className="monarch-scroll mt-6" {...unroll} style={{ ...unroll.style, '--trim': m.colors.trim, '--cloth': m.colors.cloth }}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-display text-3xl font-bold text-[#2b1d12]">{m.name}</h2>
@@ -82,7 +84,7 @@ function Scroll({ m, onClose }) {
           ))}
         </div>
       )}
-    </article>
+    </motion.article>
   )
 }
 
