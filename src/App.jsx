@@ -40,7 +40,7 @@ export default function App() {
       <Forest />
       <main className="relative mx-auto max-w-6xl px-4 pb-24 sm:px-8">
         {!place && route === 'wardrobe' && <WardrobePage look={look} setLook={setLook} synced={lookSynced} />}
-        {!place && route === 'monarchs' && <MonarchsPage />}
+        {!place && route === 'monarchs' && <MonarchsPage session={session} />}
         {!place && route !== 'wardrobe' && route !== 'monarchs' && <Clearing api={api} look={look} music={music} playMusic={playMusic} />}
         {place?.kind === 'well' && <WellPage place={place} api={api} look={look} />}
         {place && place.id !== 'journal' && place.kind !== 'well' && <PlacePage place={place} api={api} look={look} />}

@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useLore } from './lore'
 import { AnimatePresence, motion } from 'motion/react'
 import { unroll } from './unroll'
 import { rng } from './random'
@@ -12,7 +13,8 @@ const PARTICLES = (() => {
   return Array.from({ length: 36 }, () => ({ x: r() * 100, d: r() * 6, s: 0.6 + r() * 0.9, t: 4 + r() * 5 }))
 })()
 
-export function MonarchsPage() {
+export function MonarchsPage({ session }) {
+  const lore = useLore(session)
   const [hover, setHover] = useState(null)
   const [open, setOpen] = useState(null)
   const shown = MONARCHS.find((m) => m.id === (hover ?? open))
@@ -68,14 +70,25 @@ export function MonarchsPage() {
         </div>
       </section>
 
-      <AnimatePresence mode="wait">{opened && <Scroll key={opened.id} m={opened} onClose={() => setOpen(null)} />}</AnimatePresence>
+      <AnimatePresence mode="wait">{opened && <Scroll key={opened.id} m={opened} lore={lore} signedIn={Boolean(session)} onClose={() => setOpen(null)} />}</AnimatePresence>
       {!opened && <p className="mt-4 text-center italic text-lichen/50">Hover a banner to step into their world. Click it to read the notes inside.</p>}
     </>
   )
 }
 
-// The unrolled banner: a parchment of notes, with spoilers folded away
-function Scroll({ m, onClose }) {
+// The unrolled banner: a parchment of notes, with spoilers folded away. Signed in, the owner can edit them here.
+function Scroll({ m, lore, signedIn, onClose }) {
+  const [editing, setEditing] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const notes = lore.notesFor(m.id, 'note')
+  const spoilers = lore.notesFor(m.id, 'spoiler')
+  const startEditing = async () => {
+    setBusy(true)
+    const ok = await lore.start()
+    setBusy(false)
+    if (ok) setEditing(true)
+  }
+  const btn = 'rounded-full border border-[#6b4a2b]/40 px-4 py-1 font-display text-sm text-[#5a4330] hover:bg-[#6b4a2b]/10 disabled:opacity-50'
   return (
     <motion.article className="monarch-scroll mt-6" {...unroll} style={{ ...unroll.style, '--trim': m.colors.trim, '--cloth': m.colors.cloth }}>
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -84,27 +97,107 @@ function Scroll({ m, onClose }) {
           <p className="font-display text-sm tracking-[0.2em] text-[#6b4a2b]">{m.title.toUpperCase()}</p>
           <p className="mt-1 text-lg italic text-[#5a4330]">{m.realm} · the crown: <b>{m.crown}</b></p>
         </div>
-        <button type="button" onClick={onClose} className="rounded-full border border-[#6b4a2b]/40 px-4 py-1 font-display text-sm text-[#5a4330] hover:bg-[#6b4a2b]/10">Roll it up</button>
-      </div>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        {m.notes.map(([head, text]) => (
-          <section key={head}>
-            <h3 className="font-display text-sm font-bold tracking-[0.15em] text-[#7a2e1e]">{head.toUpperCase()}</h3>
-            <p className="mt-1 text-lg leading-relaxed text-[#3a2a1c]">{text}</p>
-          </section>
-        ))}
-      </div>
-      {m.spoilers.length > 0 && (
-        <div className="mt-5 space-y-2">
-          {m.spoilers.map(([head, text]) => (
-            <details key={head} className="spoiler">
-              <summary className="cursor-pointer font-display text-sm font-bold tracking-[0.15em] text-[#7a2e1e]">⚠ SPOILER · {head.toUpperCase()}</summary>
-              <p className="mt-2 text-lg leading-relaxed text-[#3a2a1c]">{text}</p>
-            </details>
-          ))}
+        <div className="flex flex-wrap gap-2">
+          {lore.canEdit && (editing
+            ? <button type="button" onClick={() => setEditing(false)} className={btn}>✓ Done</button>
+            : <button type="button" onClick={startEditing} disabled={busy} className={btn}>{busy ? 'Opening the ink…' : '✎ Edit notes'}</button>)}
+          <button type="button" onClick={onClose} className={btn}>Roll it up</button>
         </div>
+      </div>
+      {lore.problem && <p className="mt-3 rounded-lg bg-[#7a2e1e]/10 px-3 py-2 text-[#7a2e1e]">Couldn’t save: {lore.problem} <button type="button" className="underline" onClick={lore.clearProblem}>OK</button></p>}
+      {!signedIn && lore.ready && <p className="mt-2 text-sm italic text-[#6b4a2b]/70">These notes are yours to edit when you’re signed in (sign in from the <a href="#/journal" className="underline">Journal</a>).</p>}
+
+      {editing ? (
+        <div className="mt-5 space-y-6">
+          <EditList title="NOTES" kind="note" monarch={m.id} items={notes} lore={lore} />
+          <EditList title="SPOILERS (folded away until opened)" kind="spoiler" monarch={m.id} items={spoilers} lore={lore} />
+        </div>
+      ) : (
+        <>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {notes.map((n) => (
+              <section key={n.id}>
+                <h3 className="font-display text-sm font-bold tracking-[0.15em] text-[#7a2e1e]">{n.heading.toUpperCase()}</h3>
+                <p className="mt-1 whitespace-pre-line text-lg leading-relaxed text-[#3a2a1c]">{n.body}</p>
+              </section>
+            ))}
+          </div>
+          {spoilers.length > 0 && (
+            <div className="mt-5 space-y-2">
+              {spoilers.map((n) => (
+                <details key={n.id} className="spoiler">
+                  <summary className="cursor-pointer font-display text-sm font-bold tracking-[0.15em] text-[#7a2e1e]">⚠ SPOILER · {n.heading.toUpperCase()}</summary>
+                  <p className="mt-2 whitespace-pre-line text-lg leading-relaxed text-[#3a2a1c]">{n.body}</p>
+                </details>
+              ))}
+            </div>
+          )}
+        </>
       )}
     </motion.article>
+  )
+}
+
+// Editing one list (notes or spoilers): each note can be changed, moved, or let go; new ones can be added
+function EditList({ title, kind, monarch, items, lore }) {
+  const [fresh, setFresh] = useState(null)
+  const addOne = async () => {
+    const id = await lore.add(monarch, kind)
+    if (id) setFresh(id)
+  }
+  return (
+    <section>
+      <p className="font-display text-xs font-bold tracking-[0.3em] text-[#6b4a2b]">{title}</p>
+      <div className="mt-2 space-y-3">
+        {items.map((n, i) => (
+          <EditNote key={n.id} note={n} lore={lore} first={i === 0} last={i === items.length - 1} focus={n.id === fresh} spoiler={kind === 'spoiler'} />
+        ))}
+      </div>
+      <button type="button" onClick={addOne} className="mt-3 rounded-full border border-dashed border-[#6b4a2b]/50 px-4 py-1.5 font-display text-sm text-[#5a4330] hover:bg-[#6b4a2b]/10">
+        + Add {kind === 'spoiler' ? 'a spoiler' : 'a note'}
+      </button>
+    </section>
+  )
+}
+
+// One note, editable in place; saved when you click away (or with Ctrl+Enter)
+function EditNote({ note, lore, first, last, focus, spoiler }) {
+  const [heading, setHeading] = useState(note.heading)
+  const [body, setBody] = useState(note.body)
+  const [state, setState] = useState('') // '' | saving | saved
+  const headRef = useRef(null)
+  const bodyRef = useRef(null)
+  useEffect(() => { if (focus) headRef.current?.select() }, [focus])
+  // Grow the text box to fit what's written
+  useEffect(() => {
+    const t = bodyRef.current
+    if (t) { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px` }
+  }, [body])
+  const changed = heading !== note.heading || body !== note.body
+  const save = async () => {
+    if (!changed) return
+    setState('saving')
+    const ok = await lore.save(note.id, heading.trim(), body)
+    setState(ok ? 'saved' : '')
+    if (ok) setTimeout(() => setState(''), 1500)
+  }
+  const leave = (e) => { if (!e.currentTarget.contains(e.relatedTarget)) save() }
+  const remove = () => { if (window.confirm(`Let “${note.heading || 'this note'}” go? It can’t be brought back.`)) lore.remove(note.id) }
+  const field = 'w-full rounded-md border border-[#6b4a2b]/25 bg-[#fffaf0]/70 px-3 py-1.5 text-[#3a2a1c] focus:border-[#7a2e1e]/60 focus:outline-none'
+  return (
+    <div onBlur={leave} onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) save() }}
+      className={`rounded-lg border p-3 ${spoiler ? 'border-dashed border-[#7a2e1e]/40 bg-[#7a2e1e]/5' : 'border-[#6b4a2b]/20 bg-[#fffaf0]/40'}`}>
+      <div className="flex items-center gap-2">
+        <input ref={headRef} value={heading} onChange={(e) => setHeading(e.target.value)} maxLength={120} placeholder="Heading" aria-label="Heading"
+          className={`${field} font-display text-sm font-bold tracking-[0.1em]`} />
+        <span className="w-14 shrink-0 text-right text-xs italic text-[#6b4a2b]/70">{state === 'saving' ? 'Saving…' : state === 'saved' ? 'Saved ✓' : changed ? 'Unsaved' : ''}</span>
+        <button type="button" onClick={() => lore.move(note.id, -1)} disabled={first} className="rounded px-1.5 text-[#5a4330] hover:bg-[#6b4a2b]/10 disabled:opacity-25" aria-label="Move up">↑</button>
+        <button type="button" onClick={() => lore.move(note.id, 1)} disabled={last} className="rounded px-1.5 text-[#5a4330] hover:bg-[#6b4a2b]/10 disabled:opacity-25" aria-label="Move down">↓</button>
+        <button type="button" onClick={remove} className="rounded px-1.5 text-[#9f1239] hover:bg-[#9f1239]/10" aria-label="Delete this note">🗑</button>
+      </div>
+      <textarea ref={bodyRef} value={body} onChange={(e) => setBody(e.target.value)} maxLength={8000} rows={2} placeholder="Write anything…" aria-label="Note"
+        className={`${field} mt-2 resize-none text-lg leading-relaxed`} />
+    </div>
   )
 }
 
