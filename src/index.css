@@ -486,7 +486,8 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
 @keyframes yawn-arm-r { 0%, 100% { transform: none; } 35%, 65% { transform: rotate(-150deg); } }
 .sprite.pose-hop { animation: hop 0.65s ease-out 2; }
 @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-7%); } }
-.sprite.pose-sit .leg { transform: scaleY(0.42); }
+.sprite.pose-sit .leg-l { transform: translateY(5.4px) rotate(40deg) scaleY(0.62); }
+.sprite.pose-sit .leg-r { transform: translateY(5.4px) rotate(-40deg) scaleY(0.62); }
 .sprite.pose-sit .sprite-body { transform: translateY(5.6px); }
 @media (prefers-reduced-motion: reduce) {
   .pet-svg, .firefly-orbit, .fx, .sprite[class*="pose-"], .sprite[class*="pose-"] * { animation: none !important; }
