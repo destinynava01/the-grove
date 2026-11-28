@@ -10,21 +10,19 @@ const BODY_SCALE = { small: 'translate(24 62) scale(0.86) translate(-24 -62)', t
 export function Sprite({ look: given, walking = false, size = 48 }) {
   const look = { ...DEFAULT_LOOK, ...given }
   const ghost = look.body === 'ghost'
-  const round = look.body === 'round'
+  const w = look.body === 'round' ? 8.6 : 6.6 // half the width across the shoulders
   return (
     <svg viewBox="0 0 48 64" width={size} height={(size * 64) / 48} className={`sprite block overflow-visible ${walking ? 'walking' : ''} ${ghost ? 'ghost' : ''}`} aria-hidden="true">
-      <ellipse cx="24" cy="62" rx={ghost ? 8 : round ? 13 : 11} ry="2.4" fill="#000" opacity={ghost ? 0.2 : 0.35} />
+      <ellipse cx="24" cy="62" rx={ghost ? 8 : w + 5} ry="2.2" fill="#000" opacity={ghost ? 0.2 : 0.35} />
       <g transform={BODY_SCALE[look.body]}>
-        {!ghost && look.outfit !== 'robe' && (
-          <>
-            <rect className="leg leg-l" x={round ? 17.5 : 19} y="50" width="4.6" height="11" rx="2.2" fill="#3a3340" stroke={INK} strokeWidth="0.6" />
-            <rect className="leg leg-r" x={round ? 25.9 : 24.4} y="50" width="4.6" height="11" rx="2.2" fill="#3a3340" stroke={INK} strokeWidth="0.6" />
-          </>
-        )}
+        {!ghost && <Legs look={look} w={w} />}
         <g className="sprite-body">
           <BackHair look={look} />
-          <Outfit look={look} ghost={ghost} round={round} />
-          <rect x="21.5" y="29" width="5" height="5" fill={look.skin} />
+          {look.top === 'hoodie' && <path d="M17.6 34 Q16.4 29.6 20.4 29.8 L27.6 29.8 Q31.6 29.6 30.4 34 Z" fill={look.topColor} stroke={INK} strokeWidth="0.6" />}
+          <rect x="21.7" y="28.5" width="4.6" height="4.6" fill={look.skin} stroke={INK} strokeWidth="0.5" />
+          <Top look={look} w={w} ghost={ghost} />
+          {!ghost && <Bottom look={look} w={w} />}
+          <Arms look={look} w={w} />
           <circle cx="24" cy="21" r="10.5" fill={look.skin} stroke={INK} strokeWidth="0.8" />
           <Horns look={look} />
           {look.ears !== 'cat' && <Ears look={look} />}
@@ -32,80 +30,189 @@ export function Sprite({ look: given, walking = false, size = 48 }) {
           <FrontHair look={look} />
           {look.ears === 'cat' && <Ears look={look} />}
           <Hat look={look} />
-          {look.item === 'lantern' && <Lantern light={look.light} x={round ? 36 : 33.8} />}
+          {look.item === 'lantern' && <Lantern light={look.light} x={24 + w + 2.2} />}
         </g>
       </g>
     </svg>
   )
 }
 
-function Outfit({ look, ghost, round }) {
-  const c = look.outfitColor
-  const hands = (round ? [12, 36] : [14.2, 33.8]).map((x) => <circle key={x} cx={x} cy="47.5" r="2" fill={look.skin} stroke={INK} strokeWidth="0.6" />)
-  if (ghost) return (
+// ---- Clothes and body ----
+const shade = (o = 0.12) => ({ fill: '#000', opacity: o })
+const LONG_SLEEVES = ['longsleeve', 'hoodie', 'sweater', 'jacket']
+
+function Legs({ look, w }) {
+  const xs = w > 7 ? [18.2, 24.8] : [19.1, 24.3]
+  const b = look.bottom
+  const covered = b === 'pants' || b === 'overalls'
+  return xs.map((x, i) => (
+    <g key={x} className={`leg ${i ? 'leg-r' : 'leg-l'}`}>
+      <rect x={x + 0.4} y="47" width="4.6" height="13" rx="2" fill={look.skin} stroke={INK} strokeWidth="0.55" />
+      {covered && <rect x={x} y="46.5" width="5.4" height="13" rx="1.6" fill={look.bottomColor} stroke={INK} strokeWidth="0.6" />}
+      {b === 'shorts' && <rect x={x} y="46.5" width="5.4" height="5.6" rx="1.4" fill={look.bottomColor} stroke={INK} strokeWidth="0.6" />}
+      <path d={`M${x - 0.3} 61.2 Q${x - 0.2} 58.4 ${x + 2.7} 58.4 Q${x + 5.8} 58.4 ${x + 6} 61.2 Z`} fill={look.shoeColor} stroke={INK} strokeWidth="0.6" strokeLinejoin="round" />
+    </g>
+  ))
+}
+
+function Top({ look, w, ghost }) {
+  const c = look.topColor
+  const L = 24 - w
+  const R = 24 + w
+  const end = ghost ? 52 : 46.6
+  const torso = `M${L} 33.4 Q${L} 31.2 ${L + 3} 31 L${R - 3} 31 Q${R} 31.2 ${R} 33.4 L${R + 0.5} ${end} L${L - 0.5} ${end} Z`
+  if (look.top === 'cloak') return (
     <>
-      <path d="M14 52 Q13 38 17 34.5 Q20 32.5 24 32.5 Q28 32.5 31 34.5 Q35 38 34 52 L31.5 56 L29 52.5 L26.5 57 L24 52.5 L21.5 57 L19 52.5 L16.5 56 Z" fill={c} opacity="0.88" stroke={INK} strokeWidth="0.7" />
-      <path d="M14 52 Q13 38 17 34.5 Q20 33 22 33 Q17 40 18 53 L16.5 56 Z" fill="#000" opacity="0.1" />
-      {hands}
+      <path d={`M${L - 1.6} 55 Q${L - 2.4} 36 ${L + 1} 32.2 Q24 29.6 ${R - 1} 32.2 Q${R + 2.4} 36 ${R + 1.6} 55 Q24 56.8 ${L - 1.6} 55 Z`} fill={c} stroke={INK} strokeWidth="0.8" />
+      <path d={`M${L - 1.6} 55 Q${L - 2.4} 36 ${L + 1} 32.2 Q20 31 21.5 33 Q19 42 20 56 Q15 56 ${L - 1.6} 55 Z`} {...shade(0.12)} />
+      <path d="M21.2 31.4 L24 34.4 L26.8 31.4" fill="none" stroke={INK} strokeWidth="0.6" />
+      <circle cx="24" cy="34.4" r="1.3" fill={look.light} stroke={INK} strokeWidth="0.4" />
     </>
   )
-  if (look.outfit === 'cloak') return (
-    <>
-      <path d={round ? 'M11.5 54 Q10 37 24 31.5 Q38 37 36.5 54 Q24 57 11.5 54 Z' : 'M14 54 Q13 37 24 31.5 Q35 37 34 54 Q24 56.5 14 54 Z'} fill={c} stroke={INK} strokeWidth="0.8" />
-      <path d="M14 54 Q13 37 24 31.5 L24 56 Q18 56 14 54 Z" fill="#000" opacity="0.14" />
-      <circle cx="24" cy="34" r="1.5" fill={look.light} stroke={INK} strokeWidth="0.4" />
-      {hands}
-    </>
-  )
-  if (look.outfit === 'robe') return (
-    <>
-      <path d={round ? 'M12 60 Q10 38 17 34.5 Q20.5 32.5 24 32.5 Q27.5 32.5 31 34.5 Q38 38 36 60 Q24 62 12 60 Z' : 'M15 60 Q14 38 18 34.5 Q21 32.5 24 32.5 Q27 32.5 30 34.5 Q34 38 33 60 Q24 61.6 15 60 Z'} fill={c} stroke={INK} strokeWidth="0.8" />
-      <rect x={round ? 12 : 14.6} y="43.5" width={round ? 24 : 18.8} height="2.6" rx="1" fill={look.light} opacity="0.9" />
-      <path d="M21 33 L24 37 L27 33" fill="none" stroke={INK} strokeWidth="0.6" />
-      {hands}
-    </>
-  )
-  // hoodie
   return (
     <>
-      <path d={round ? 'M12 54 Q10 40 16 35 Q19.5 32.5 24 32.5 Q28.5 32.5 32 35 Q38 40 36 54 Q24 57 12 54 Z' : 'M14.5 54 Q13.5 40 17 35 Q19.5 32.5 24 32.5 Q28.5 32.5 31 35 Q34.5 40 33.5 54 Q24 56 14.5 54 Z'} fill={c} stroke={INK} strokeWidth="0.8" />
-      <path d="M17 35 Q15.8 31 20 31 L28 31 Q32.2 31 31 35 Q28 33.4 24 33.4 Q20 33.4 17 35 Z" fill={c} stroke={INK} strokeWidth="0.6" />
-      <path d="M21 33 L24 37.6 L27 33 Z" fill={look.skin} stroke={INK} strokeWidth="0.6" />
-      <path d="M22.7 36.4 L22.3 42 M25.3 36.4 L25.7 42" stroke="#000" strokeOpacity="0.35" strokeWidth="0.6" strokeLinecap="round" />
-      <path d="M19 47.2 Q24 49.6 29 47.2" fill="none" stroke="#000" strokeOpacity="0.22" strokeWidth="0.6" />
-      <path d="M14.5 54 Q13.5 40 17 35 Q18.5 34 20 33.6 Q16.6 41 17.6 54.6 Z" fill="#000" opacity="0.08" />
-      {hands}
+      <path d={torso} fill={c} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />
+      {ghost && <path d={`M${L - 0.5} 52 L${L + 2} 56 L${L + 4.5} 52.6 L24 57 L${R - 4.5} 52.6 L${R - 2} 56 L${R + 0.5} 52 Z`} fill={c} stroke={INK} strokeWidth="0.7" strokeLinejoin="round" />}
+      <path d={`M${L} 33.4 Q${L} 31.2 ${L + 3} 31 L${L + 4.2} 31 Q${L + 2} 38 ${L + 2.4} ${end} L${L - 0.5} ${end} Z`} {...shade(0.08)} />
+      {/* neckline */}
+      {look.top === 'tee' || look.top === 'longsleeve' || look.top === 'dress'
+        ? <path d="M21.3 31 Q24 34 26.7 31 Z" fill={look.skin} stroke={INK} strokeWidth="0.55" />
+        : null}
+      {look.top === 'hoodie' && (
+        <>
+          <path d="M21 31 L24 35 L27 31 Z" fill={look.skin} stroke={INK} strokeWidth="0.55" />
+          <path d="M22.7 34.4 L22.4 39.6 M25.3 34.4 L25.6 39.6" stroke="#000" strokeOpacity="0.4" strokeWidth="0.55" strokeLinecap="round" />
+          <path d={`M19.6 41.2 L28.4 41.2 L29.4 ${end - 1} L18.6 ${end - 1} Z`} fill="none" stroke="#000" strokeOpacity="0.25" strokeWidth="0.55" />
+        </>
+      )}
+      {look.top === 'sweater' && (
+        <>
+          <path d="M20.6 31 Q24 34.4 27.4 31" fill="none" stroke="#000" strokeOpacity="0.3" strokeWidth="1.4" />
+          <path d={`M${L - 0.4} ${end - 2} L${R + 0.4} ${end - 2}`} stroke="#000" strokeOpacity="0.2" strokeWidth="0.5" />
+          <path d={`M20 ${end - 2} v2 M22 ${end - 2} v2 M24 ${end - 2} v2 M26 ${end - 2} v2 M28 ${end - 2} v2`} stroke="#000" strokeOpacity="0.18" strokeWidth="0.4" />
+        </>
+      )}
+      {look.top === 'jacket' && (
+        <>
+          <path d={`M22 31 L26 31 L25.6 ${end} L22.4 ${end} Z`} fill="#f4f1ea" stroke={INK} strokeWidth="0.5" />
+          <path d={`M22 31 L20.4 36 L22.4 37.4 M26 31 L27.6 36 L25.6 37.4`} fill="none" stroke={INK} strokeWidth="0.55" strokeLinejoin="round" />
+          <path d={`M20.2 42 L21.6 42 M26.4 42 L27.8 42`} stroke={INK} strokeOpacity="0.5" strokeWidth="0.5" />
+        </>
+      )}
+      {look.top === 'dress' && (
+        <path d={`M${L - 0.5} 44 L${R + 0.5} 44 L${R + 3.6} 54.5 Q24 56.4 ${L - 3.6} 54.5 Z`} fill={c} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />
+      )}
+      {look.top === 'dress' && <path d={`M${L - 0.4} 44 L${R + 0.4} 44`} stroke="#000" strokeOpacity="0.25" strokeWidth="0.9" />}
     </>
   )
 }
+
+function Bottom({ look, w }) {
+  if (look.top === 'dress' || look.top === 'cloak') return null
+  const c = look.bottomColor
+  const L = 24 - w
+  const R = 24 + w
+  const b = look.bottom
+  if (b === 'skirt' || b === 'longskirt') {
+    const y = b === 'skirt' ? 53.6 : 59.6
+    return <path d={`M${L - 0.5} 45 L${R + 0.5} 45 L${R + 3} ${y} Q24 ${y + 1.8} ${L - 3} ${y} Z`} fill={c} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />
+  }
+  return (
+    <>
+      <path d={`M${L - 0.5} 45 L${R + 0.5} 45 L${R + 0.4} 49 L${L - 0.4} 49 Z`} fill={c} stroke={INK} strokeWidth="0.7" />
+      {b === 'overalls' && (
+        <>
+          <path d={`M20 37.6 L28 37.6 L28.2 45.4 L19.8 45.4 Z`} fill={c} stroke={INK} strokeWidth="0.7" />
+          <path d={`M20.2 37.8 L${L + 1.4} 31.4 M27.8 37.8 L${R - 1.4} 31.4`} stroke={c} strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="21" cy="38.8" r="0.55" fill={look.light} /><circle cx="27" cy="38.8" r="0.55" fill={look.light} />
+        </>
+      )}
+    </>
+  )
+}
+
+function Arms({ look, w }) {
+  const top = look.top
+  const sleeveTo = top === 'cloak' ? 0 : LONG_SLEEVES.includes(top) ? 1 : 0.42
+  return [-1, 1].map((side) => {
+    const sx = 24 + side * (w - 0.6)
+    const hx = 24 + side * (w + 2)
+    const arm = `M${sx} 33.2 L${hx} 43.6`
+    const mid = `M${sx} 33.2 L${sx + (hx - sx) * sleeveTo} ${33.2 + 10.4 * sleeveTo}`
+    return (
+      <g key={side} className={`arm ${side < 0 ? 'arm-l' : 'arm-r'}`}>
+        {top !== 'cloak' && (
+          <>
+            <path d={arm} stroke={INK} strokeWidth="4.4" strokeLinecap="round" />
+            <path d={arm} stroke={look.skin} strokeWidth="3.1" strokeLinecap="round" />
+            <path d={mid} stroke={look.topColor} strokeWidth="3.3" strokeLinecap="round" />
+          </>
+        )}
+        <circle cx={hx} cy="44.4" r="1.9" fill={look.skin} stroke={INK} strokeWidth="0.6" />
+      </g>
+    )
+  })
+}
+
+// ---- Hair: every style is drawn to hug the head (centre 24, 21; radius 10.5) ----
+const cap = (depth, hairline) => `M12.4 ${depth} L12.4 21 A11.6 11.6 0 0 1 35.6 21 L35.6 ${depth} ${hairline} Z`
+const FRONTS = {
+  shaggy: cap(27, 'L34 27 L33.4 21 L31.4 23 Q31 18 29.4 17.4 L27.6 19.4 Q26.6 15.6 24.2 16.2 L22.6 18.8 Q21 15.8 18.8 17.4 L17.8 20.8 Q16.2 19.2 15 21.6 L14.2 27 L12.4 27'),
+  bob: cap(25.5, 'L33.8 25.5 L33.4 17.8 Q24 16.4 14.6 17.8 L14.2 25.5 L12.4 25.5'),
+  side: cap(25, 'L33.9 25 L33.6 18 Q27.5 14.6 20.5 18.4 Q16.5 20.6 14.3 24.5 L12.4 25'),
+  pixie: cap(22.5, 'L34.4 22.5 Q33.4 17 28.6 16.6 Q25.6 18.2 22.4 16.4 Q17.4 16.6 13.6 22.5 L12.4 22.5'),
+  part: cap(28, 'L33.6 28 Q33.6 16.8 24 14.8 Q14.4 16.8 14.4 28 L12.4 28'),
+  curly: cap(24, 'L34 24 Q33.6 19 31.5 18.2 Q30.6 16 28.4 16.8 Q27 14.8 24.6 15.8 Q22.4 14.6 20.8 16.6 Q18.4 16 17.4 18.2 Q14.8 18.8 14 24 L12.4 24'),
+}
+const STYLE_FRONT = { shaggy: 'shaggy', bob: 'bob', side: 'side', pixie: 'pixie', long: 'part', wavy: 'part', ponytail: 'side', buns: 'bob', twintails: 'part', curly: 'curly', spiky: 'pixie' }
 
 function BackHair({ look }) {
   const c = look.hairColor
-  if (look.hair === 'shaggy') return <path d="M12.5 24 Q10.5 9 24 8 Q37.5 9 35.5 24 Q37 29 35.5 33 Q34 30.5 32.5 32.5 Q31.5 30 30 31 L18 31 Q16.5 30 15.5 32.5 Q14 30.5 12.5 33 Q11 29 12.5 24 Z" fill={c} stroke={INK} strokeWidth="0.8" />
-  if (look.hair === 'long') return <path d="M12.5 24 Q10.5 9 24 8 Q37.5 9 35.5 24 L37.5 45 Q34 43.5 32.5 46 Q29 44 24 45 Q19 44 15.5 46 Q14 43.5 10.5 45 Z" fill={c} stroke={INK} strokeWidth="0.8" />
-  if (look.hair === 'ponytail') return <path d="M32 13 Q41.5 14 40.5 27 Q40 34 36 39 Q36.6 31 33.4 24 Z" fill={c} stroke={INK} strokeWidth="0.8" />
-  return null
+  const p = { fill: c, stroke: INK, strokeWidth: 0.8, strokeLinejoin: 'round' }
+  switch (look.hair) {
+    case 'shaggy': return <path d="M11.8 22 A12.2 12.2 0 0 1 36.2 22 Q37 27 36 32 L34.2 30.4 L33 33 L31.4 30.6 L16.6 30.6 L15 33 L13.8 30.4 L12 32 Q11 27 11.8 22 Z" {...p} />
+    case 'bob': return <path d="M11.8 22 A12.2 12.2 0 0 1 36.2 22 L36.4 30.5 Q35 31.6 33.2 30.6 L14.8 30.6 Q13 31.6 11.6 30.5 Z" {...p} />
+    case 'side': return <path d="M11.9 22 A12.1 12.1 0 0 1 36.1 22 L36 27.5 Q34 29 32.5 27.5 L15.5 27.5 Q14 29 12 27.5 Z" {...p} />
+    case 'long': return <path d="M11.8 22 A12.2 12.2 0 0 1 36.2 22 L37.6 46 Q30.5 47.6 24 46.6 Q17.5 47.6 10.4 46 Z" {...p} />
+    case 'wavy': return <path d="M11.8 22 A12.2 12.2 0 0 1 36.2 22 Q38.6 27 36.8 32 Q39 37 37.2 42 Q38.4 45 36 46.5 Q30 47.5 24 46.5 Q18 47.5 12 46.5 Q9.6 45 10.8 42 Q9 37 11.2 32 Q9.4 27 11.8 22 Z" {...p} />
+    case 'ponytail': return (
+      <>
+        <path d="M33 12.5 Q42 13 41.2 25 Q40.8 33 36.6 38.6 Q37.4 30 34.4 24 Z" {...p} />
+        <circle cx="34.4" cy="13.8" r="1.5" fill={look.light} stroke={INK} strokeWidth="0.5" />
+      </>
+    )
+    case 'buns': return [14.2, 33.8].map((x) => <circle key={x} cx={x} cy="11.6" r="4.4" {...p} />)
+    case 'twintails': return [1, -1].map((s) => (
+      <g key={s} transform={s < 0 ? mirror : undefined}>
+        <path d="M13.6 16.5 Q6 18.5 7 30 Q7.6 37.5 11.8 41.5 Q11 33 13.8 25.5 Z" {...p} />
+        <circle cx="12.8" cy="17.6" r="1.4" fill={look.light} stroke={INK} strokeWidth="0.5" />
+      </g>
+    ))
+    case 'curly': {
+      const puffs = [[13, 15], [17.2, 9.6], [24, 7.6], [30.8, 9.6], [35, 15], [36.2, 21.5], [11.8, 21.5], [35.2, 27.6], [12.8, 27.6]]
+      return (
+        <>
+          {puffs.map(([x, y]) => <circle key={`o${x}${y}`} cx={x} cy={y} r="5.4" fill={c} stroke={INK} strokeWidth="1.6" />)}
+          {puffs.map(([x, y]) => <circle key={`i${x}${y}`} cx={x} cy={y} r="5.4" fill={c} />)}
+        </>
+      )
+    }
+    default: return null
+  }
 }
 
 function FrontHair({ look }) {
+  const front = FRONTS[STYLE_FRONT[look.hair]]
+  if (!front) return null
   const c = look.hairColor
-  const shine = <path d="M18.4 12.6 L20.8 11.9 M22.8 11.5 L25.6 11.4 M27.6 11.8 L29.4 12.4" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.1" strokeLinecap="round" />
-  if (look.hair === 'shaggy' || look.hair === 'long') return (
+  return (
     <>
-      <path d="M13.4 22 Q12.4 10.5 24 9.6 Q35.6 10.5 34.6 22 Q33.2 17 30.8 17.8 Q30 14.2 26.8 15.6 Q25.4 12.8 22.2 15.2 Q19.6 13.4 18 17.4 Q15.2 16.6 13.4 22 Z" fill={c} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />
-      <path d="M14 19 Q12.6 25 15.2 29.5 Q15.4 25 16.4 21.5 Z" fill={c} stroke={INK} strokeWidth="0.6" />
-      <path d="M34 19 Q35.4 25 32.8 29.5 Q32.6 25 31.6 21.5 Z" fill={c} stroke={INK} strokeWidth="0.6" />
+      {look.hair === 'spiky' && <path d="M14.6 15 L13.6 8.4 L18.2 11.2 L19.4 5.4 L23 9.6 L25.6 4.6 L27.4 9.6 L31.6 6.4 L31.4 11.6 L35.2 10.2 L33.6 15.4 Z" fill={c} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />}
+      <path d={front} fill={c} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />
       {look.hair === 'shaggy' && <path d="M27 10 Q29.5 5.6 33 6 Q29.8 7.4 29.4 10.4 Z" fill={c} stroke={INK} strokeWidth="0.6" />}
-      {shine}
+      {look.hair !== 'curly' && <path d="M17.6 13.4 Q24 10.6 30.4 13.4" fill="none" stroke="#fff" strokeOpacity="0.38" strokeWidth="1.3" strokeLinecap="round" />}
     </>
   )
-  if (look.hair === 'short' || look.hair === 'ponytail') return (
-    <>
-      <path d="M13.4 19.5 Q12.8 9.8 24 9.2 Q35.2 9.8 34.6 19.5 Q31 14.6 24 14.8 Q17 14.6 13.4 19.5 Z" fill={c} stroke={INK} strokeWidth="0.8" />
-      {shine}
-    </>
-  )
-  return null
 }
 
 function Horns({ look }) {
@@ -221,7 +328,7 @@ function Face({ look }) {
 }
 
 function Hat({ look }) {
-  const c = look.outfitColor
+  const c = look.topColor
   if (look.hat === 'hood') return (
     <g transform="translate(24 21) scale(1.22) translate(-24 -21)">
       <path d="M13.5 30 Q11 9 24 9 Q37 9 34.5 30 Q33 17 24 16 Q15 17 13.5 30 Z" fill={c} stroke={INK} strokeWidth="0.6" />
@@ -255,10 +362,10 @@ function Hat({ look }) {
 function Lantern({ light, x }) {
   return (
     <g className="lantern">
-      <path d={`M${x} 46.5 Q${x + 2.6} 46.5 ${x + 3} 48.6`} stroke="#3d3022" strokeWidth="1.2" fill="none" />
-      <circle cx={x + 3.2} cy={x === 36 ? 52.5 : 52.5} r="7.5" fill={light} opacity="0.22" />
-      <rect x={x + 0.8} y="49" width="5" height="6.6" rx="1.2" fill={light} stroke={INK} strokeWidth="0.5" />
-      <rect x={x + 0.3} y="48.2" width="6" height="1.5" rx="0.7" fill="#3d3022" />
+      <path d={`M${x} 43.6 Q${x + 2.4} 43.4 ${x + 2.8} 45.6`} stroke="#3d3022" strokeWidth="1.2" fill="none" />
+      <circle cx={x + 3} cy="49.4" r="7.5" fill={light} opacity="0.22" />
+      <rect x={x + 0.6} y="46" width="5" height="6.6" rx="1.2" fill={light} stroke={INK} strokeWidth="0.5" />
+      <rect x={x + 0.1} y="45.2" width="6" height="1.5" rx="0.7" fill="#3d3022" />
     </g>
   )
 }
@@ -269,7 +376,8 @@ const TABS = [
   ['hair', 'Hair'],
   ['head', 'Horns & ears'],
   ['face', 'Face'],
-  ['outfit', 'Outfit'],
+  ['outfit', 'Clothes'],
+  ['extras', 'Hat & things'],
 ]
 
 export function TravelerMaker({ look, onSave, onClose }) {
@@ -325,7 +433,8 @@ export function TravelerMaker({ look, onSave, onClose }) {
                   <div><p className={LABEL}>EXTRAS</p><div className="mt-2 flex flex-wrap gap-2">{toggle('blush', 'Blush')}{toggle('mole', 'Beauty mark')}</div></div>
                 </>
               )}
-              {tab === 'outfit' && <>{choice('outfit', 'CLOTHES')}{color('outfitColor', 'COLOUR')}{choice('hat', 'HAT')}{choice('item', 'CARRYING')}{color('light', 'GLOW', true)}</>}
+              {tab === 'outfit' && <>{choice('top', 'TOP')}{color('topColor', 'TOP COLOUR')}{choice('bottom', 'BOTTOM')}{color('bottomColor', 'BOTTOM COLOUR')}{color('shoeColor', 'SHOES')}</>}
+              {tab === 'extras' && <>{choice('hat', 'HAT')}{choice('item', 'CARRYING')}{color('light', 'GLOW', true)}</>}
             </div>
           </div>
         </div>

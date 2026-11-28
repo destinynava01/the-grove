@@ -369,3 +369,8 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
 @keyframes ghost-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 .sprite.ghost .sprite-body { animation: ghost-float 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .sprite.ghost .sprite-body { animation: none; } }
+.sprite .arm { transform-box: fill-box; transform-origin: 50% 6%; }
+.sprite.walking .arm-l { animation: arm-swing 0.34s ease-in-out infinite alternate-reverse; }
+.sprite.walking .arm-r { animation: arm-swing 0.34s ease-in-out infinite alternate; }
+@keyframes arm-swing { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@media (prefers-reduced-motion: reduce) { .sprite.walking .arm-l, .sprite.walking .arm-r { animation: none; } }

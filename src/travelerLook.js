@@ -5,12 +5,13 @@ import { useState } from 'react'
 // Pick-one parts: [id, label]
 export const PARTS = {
   body: [['person', 'Regular'], ['small', 'Small'], ['tall', 'Tall'], ['round', 'Round'], ['ghost', 'Ghost']],
-  hair: [['shaggy', 'Shaggy'], ['short', 'Short'], ['long', 'Long'], ['ponytail', 'Ponytail'], ['none', 'None']],
+  hair: [['shaggy', 'Shaggy'], ['bob', 'Bob'], ['side', 'Side-swept'], ['pixie', 'Pixie'], ['long', 'Long'], ['wavy', 'Wavy'], ['ponytail', 'Ponytail'], ['buns', 'Buns'], ['twintails', 'Twin tails'], ['curly', 'Curly'], ['spiky', 'Spiky'], ['none', 'Bald']],
   horns: [['ram', 'Ram curls'], ['goat', 'Goat'], ['antlers', 'Antlers'], ['none', 'None']],
   ears: [['sheep', 'Sheep'], ['elf', 'Pointed'], ['cat', 'Cat'], ['round', 'Round'], ['none', 'Hidden']],
   eyes: [['sleepy', 'Sleepy'], ['round', 'Round'], ['sparkly', 'Sparkly'], ['closed', 'Happy']],
   mouth: [['grin', 'Toothy grin'], ['smile', 'Smile'], ['open', 'Open'], ['flat', 'Flat']],
-  outfit: [['hoodie', 'Hoodie'], ['cloak', 'Cloak'], ['robe', 'Robe']],
+  top: [['tee', 'T-shirt'], ['longsleeve', 'Long sleeves'], ['hoodie', 'Hoodie'], ['sweater', 'Sweater'], ['jacket', 'Jacket'], ['dress', 'Dress'], ['cloak', 'Cloak']],
+  bottom: [['pants', 'Pants'], ['shorts', 'Shorts'], ['skirt', 'Skirt'], ['longskirt', 'Long skirt'], ['overalls', 'Overalls']],
   hat: [['none', 'None'], ['hood', 'Hood'], ['wizard', 'Wizard hat'], ['crown', 'Leaf crown'], ['mushroom', 'Mushroom cap']],
   item: [['none', 'Nothing'], ['lantern', 'Lantern']],
 }
@@ -21,27 +22,32 @@ export const COLORS = {
   hairColor: ['#95c95a', '#2b2118', '#6b4426', '#e9c46a', '#f1f1f1', '#f472b6', '#60a5fa'],
   hornColor: ['#d2a482', '#efe4d2', '#6b4a35', '#2a2a2a', '#c4b5fd'],
   eyeColor: ['#3f3f46', '#6b4426', '#2f6b4f', '#2563eb', '#b91c1c', '#a855f7'],
-  outfitColor: ['#f6d9cf', '#2f6b4f', '#3b5ba5', '#6d28d9', '#b45309', '#9f1239', '#334155'],
+  topColor: ['#f6d9cf', '#f4f1ea', '#2f6b4f', '#3b5ba5', '#6d28d9', '#b45309', '#9f1239', '#334155'],
+  bottomColor: ['#3f3a4a', '#3b5ba5', '#5b4636', '#d6c7a1', '#2f6b4f', '#1f2937', '#f9a8d4'],
+  shoeColor: ['#2b2420', '#f4f1ea', '#9f1239', '#3b5ba5', '#b45309'],
   light: ['#fde68a', '#86efac', '#7dd3fc', '#f0abfc', '#fca5a5'],
 }
 
-// Your character: green shaggy hair, ram horns, sheep ears, sleepy eyes, a toothy grin and a pink hoodie
+// Your character: green shaggy hair, sleepy eyes, a toothy grin, blush, a beauty mark and a pink hoodie
 export const DEFAULT_LOOK = {
   name: '',
   body: 'person',
   skin: '#c98a72',
   hair: 'shaggy',
   hairColor: '#95c95a',
-  horns: 'ram',
+  horns: 'none',
   hornColor: '#d2a482',
-  ears: 'sheep',
+  ears: 'none',
   eyes: 'sleepy',
   eyeColor: '#3f3f46',
   mouth: 'grin',
   blush: true,
   mole: true,
-  outfit: 'hoodie',
-  outfitColor: '#f6d9cf',
+  top: 'hoodie',
+  topColor: '#f6d9cf',
+  bottom: 'pants',
+  bottomColor: '#3f3a4a',
+  shoeColor: '#2b2420',
   hat: 'none',
   item: 'none',
   light: '#fde68a',
@@ -52,7 +58,12 @@ const KEY = 'grove-traveler-2'
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null')
-    return saved ? { ...DEFAULT_LOOK, ...saved } : DEFAULT_LOOK
+    if (!saved) return DEFAULT_LOOK
+    // Looks saved before clothes were split into a top and a bottom
+    if (saved.outfitColor && !saved.topColor) saved.topColor = saved.outfitColor
+    if (saved.outfit && !saved.top) saved.top = { hoodie: 'hoodie', cloak: 'cloak', robe: 'dress' }[saved.outfit] ?? 'hoodie'
+    if (saved.hair === 'short') saved.hair = 'pixie'
+    return { ...DEFAULT_LOOK, ...saved }
   } catch {
     return DEFAULT_LOOK
   }
