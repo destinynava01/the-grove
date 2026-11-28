@@ -491,3 +491,23 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .pet-svg, .firefly-orbit, .fx, .sprite[class*="pose-"], .sprite[class*="pose-"] * { animation: none !important; }
 }
+
+/* ---- The traveler in each place ---- */
+.resident {
+  position: absolute;
+  bottom: 5%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  transform: translateX(-50%);
+  cursor: pointer;
+  border-radius: 12px;
+}
+.resident:focus-visible { outline: 2px solid var(--glow); outline-offset: 4px; }
+.resident .walker-name { left: 50%; transform: translateX(-50%); }
+.resident-pet { margin-bottom: 2px; }
+.arrive { animation: arrive 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(-18px) scale(0.4); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) { .resident { bottom: auto; top: 6%; left: 84% !important; } .resident .sprite { width: 54px; height: 72px; } .resident-pet svg { width: 26px; height: 26px; } }
+@media (prefers-reduced-motion: reduce) { .arrive { animation: none; } }

@@ -13,10 +13,11 @@ export const PARTS = {
   eyes: [['sleepy', 'Sleepy'], ['round', 'Round'], ['sparkly', 'Sparkly'], ['closed', 'Happy'], ['wink', 'Wink'], ['cat', 'Cat'], ['sharp', 'Determined']],
   mouth: [['grin', 'Toothy grin'], ['smile', 'Smile'], ['open', 'Open'], ['flat', 'Flat'], ['cat', 'Cat'], ['fang', 'Fang'], ['tongue', 'Tongue out']],
   glasses: [['none', 'None'], ['round', 'Round'], ['square', 'Square'], ['sun', 'Sunglasses']],
-  top: [['tee', 'T-shirt'], ['longsleeve', 'Long sleeves'], ['hoodie', 'Hoodie'], ['sweater', 'Sweater'], ['jacket', 'Jacket'], ['dress', 'Dress'], ['cloak', 'Cloak']],
+  space: [['starcloak', 'Starry cloak'], ['astronaut', 'Astronaut'], ['none', 'My own clothes']],
+  top: [['tee', 'T-shirt'], ['longsleeve', 'Long sleeves'], ['hoodie', 'Hoodie'], ['sweater', 'Sweater'], ['jacket', 'Jacket'], ['dress', 'Dress'], ['cloak', 'Cloak'], ['spacesuit', 'Spacesuit']],
   pattern: [['none', 'Plain'], ['stripes', 'Stripes'], ['dots', 'Dots'], ['stars', 'Stars'], ['hearts', 'Hearts'], ['checks', 'Checks']],
   bottom: [['pants', 'Pants'], ['shorts', 'Shorts'], ['skirt', 'Skirt'], ['longskirt', 'Long skirt'], ['overalls', 'Overalls']],
-  hat: [['none', 'None'], ['beanie', 'Beanie'], ['beret', 'Beret'], ['bow', 'Bow'], ['flowers', 'Flower crown'], ['crown', 'Leaf crown'], ['tiara', 'Little crown'], ['catears', 'Cat ears'], ['frog', 'Frog hat'], ['witch', 'Witch hat'], ['wizard', 'Wizard hat'], ['mushroom', 'Mushroom cap'], ['headphones', 'Headphones'], ['halo', 'Halo'], ['hood', 'Hood']],
+  hat: [['none', 'None'], ['beanie', 'Beanie'], ['beret', 'Beret'], ['bow', 'Bow'], ['flowers', 'Flower crown'], ['crown', 'Leaf crown'], ['tiara', 'Little crown'], ['catears', 'Cat ears'], ['frog', 'Frog hat'], ['witch', 'Witch hat'], ['wizard', 'Wizard hat'], ['mushroom', 'Mushroom cap'], ['headphones', 'Headphones'], ['halo', 'Halo'], ['hood', 'Hood'], ['bubble', 'Space helmet']],
   companion: [['none', 'Nobody'], ['cat', 'Cat'], ['fox', 'Fox'], ['slime', 'Slime'], ['ghost', 'Ghost'], ['frog', 'Frog'], ['dragon', 'Little dragon'], ['fireflies', 'Fireflies']],
   trail: [['none', 'None'], ['sparkles', 'Sparkles'], ['stars', 'Stars'], ['petals', 'Petals'], ['bubbles', 'Bubbles'], ['footprints', 'Footprints']],
   item: [['none', 'Nothing'], ['lantern', 'Lantern'], ['jar', 'Firefly jar'], ['flower', 'Flower'], ['book', 'Spellbook'], ['wand', 'Wand'], ['staff', 'Staff'], ['sword', 'Sword'], ['rod', 'Fishing rod'], ['balloon', 'Balloon']],
@@ -65,6 +66,7 @@ export const DEFAULT_LOOK = {
   companion: 'none',
   companionColor: '#f59e0b',
   trail: 'none',
+  space: 'starcloak',
   hat: 'none',
   item: 'none',
   light: '#fde68a',
@@ -119,6 +121,13 @@ export function useTraveler(session) {
     }
   }
   return [look, save, Boolean(cloud && userId)]
+}
+
+// What the traveler wears down the Starfall Well
+export function starfallLook(look) {
+  if (look.space === 'astronaut') return { ...look, top: 'spacesuit', topColor: '#eceff4', pattern: 'none', bottom: 'pants', bottomColor: '#d4d8e0', shoeColor: '#6b7280', hat: 'bubble' }
+  if (look.space === 'starcloak') return { ...look, top: 'cloak', topColor: '#1e1b4b', pattern: 'stars', patternColor: '#fde68a', hat: 'bubble' }
+  return look
 }
 
 // A random traveler, for "Surprise me"

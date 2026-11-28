@@ -7,7 +7,7 @@ import { AREAS, PROJECTS } from './projects'
 import { go, useRoute } from './router'
 import { GladeScene, JournalScene, WellScene, WorkshopScene } from './Scenes'
 import { Seed, Stone } from './Stones'
-import { PetWalker, Walker } from './Traveler'
+import { PetWalker, Resident, Walker } from './Traveler'
 import { WardrobePage } from './Wardrobe'
 import { useTraveler } from './travelerLook'
 import { smoothPath, useArrowKeys, useIdlePose, usePathWalker } from './walker'
@@ -33,8 +33,8 @@ export default function App() {
         {!place && route === 'wardrobe' && <WardrobePage look={look} setLook={setLook} synced={lookSynced} />}
         {!place && route !== 'wardrobe' && <Clearing api={api} look={look} />}
         {place?.kind === 'well' && <WellPage place={place} api={api} look={look} />}
-        {place && place.id !== 'journal' && place.kind !== 'well' && <PlacePage place={place} api={api} />}
-        {place?.id === 'journal' && <JournalPage api={api} />}
+        {place && place.id !== 'journal' && place.kind !== 'well' && <PlacePage place={place} api={api} look={look} />}
+        {place?.id === 'journal' && <JournalPage api={api} look={look} />}
         <Footer session={session} api={api} />
       </main>
     </>
@@ -305,7 +305,10 @@ function Recent({ api }) {
   )
 }
 
-function PlaceHeader({ place }) {
+// Where the traveler stands in each place's scene
+const RESIDENT_AT = { workshop: '76%', memories: '78%', journal: '76%' }
+
+function PlaceHeader({ place, look }) {
   const Scene = SCENES[place.id]
   return (
     <>
@@ -318,16 +321,17 @@ function PlaceHeader({ place }) {
           <h1 className="glow-title mt-2 text-4xl sm:text-6xl">{place.title}</h1>
           <p className="mt-2 text-xl italic text-lichen/85">{place.subtitle}</p>
         </div>
+        {look && <Resident look={look} at={RESIDENT_AT[place.id] ?? '76%'} />}
       </header>
     </>
   )
 }
 
-function PlacePage({ place, api }) {
+function PlacePage({ place, api, look }) {
   const items = PROJECTS.filter((p) => p.area === place.id)
   return (
     <>
-      <PlaceHeader place={place} />
+      <PlaceHeader place={place} look={look} />
       <section className="mt-10">
         <h2 className="font-display text-2xl font-bold tracking-wide text-white">Stones</h2>
         <div className="mt-6 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -340,7 +344,7 @@ function PlacePage({ place, api }) {
   )
 }
 
-function JournalPage({ api }) {
+function JournalPage({ api, look }) {
   const [filter, setFilter] = useState('all')
   const [query, setQuery] = useState('')
   const shown = useMemo(() => {
@@ -350,7 +354,7 @@ function JournalPage({ api }) {
   const chip = (on) => `rounded-full border px-4 py-1.5 font-display text-sm tracking-wide transition ${on ? 'border-moss bg-moss/15 text-white' : 'border-white/15 text-lichen/70 hover:border-white/40'}`
   return (
     <>
-      <PlaceHeader place={JOURNAL} />
+      <PlaceHeader place={JOURNAL} look={look} />
       {api.mode !== 'locked' && api.mode !== 'loading' && (
         <div className="mt-8 flex flex-wrap items-center gap-2">
           <button type="button" className={chip(filter === 'all')} onClick={() => setFilter('all')}>Everything</button>

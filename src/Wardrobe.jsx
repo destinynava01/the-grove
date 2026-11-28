@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Companion, TrailIcon } from './Companion'
 import { Sprite } from './Traveler'
 import { useIdlePose } from './walker'
-import { COLORS, DEFAULT_LOOK, PARTS, randomLook } from './travelerLook'
+import { COLORS, DEFAULT_LOOK, PARTS, randomLook, starfallLook } from './travelerLook'
 
 // The Dress-up Room: a big mirror on one side, drawers of clothes and looks on the other. Every option shows a little
 // preview of your traveler wearing it. Nothing changes until you choose "Wear it".
@@ -101,6 +101,7 @@ export function WardrobePage({ look, setLook, synced }) {
               <>
                 {tiles('top', 'TOP', 'body')}{color('topColor', 'TOP COLOUR')}{tiles('pattern', 'PRINT', 'body')}{draft.pattern !== 'none' && color('patternColor', 'PRINT COLOUR')}
                 {tiles('bottom', 'BOTTOM', 'body')}{color('bottomColor', 'BOTTOM COLOUR')}{color('shoeColor', 'SHOES')}
+                <Picks k="space" title="DOWN THE STARFALL WELL" draft={draft} set={set} render={(id) => <Sprite look={starfallLook({ ...draft, space: id })} size={54} />} />
               </>
             )}
             {drawer === 'hats' && <>{tiles('hat', 'HAT', 'head')}{color('hatColor', 'HAT COLOUR')}</>}

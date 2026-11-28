@@ -1,4 +1,5 @@
-import { useId } from 'react'
+import { useEffect, useId, useState } from 'react'
+import { useIdlePose } from './walker'
 import { Companion } from './Companion'
 import { DEFAULT_LOOK } from './travelerLook'
 
@@ -68,7 +69,7 @@ function Pattern({ id, kind, color }) {
 
 // ---- Clothes and body ----
 const shade = (o = 0.12) => ({ fill: '#000', opacity: o })
-const LONG_SLEEVES = ['longsleeve', 'hoodie', 'sweater', 'jacket']
+const LONG_SLEEVES = ['longsleeve', 'hoodie', 'sweater', 'jacket', 'spacesuit']
 
 function Legs({ look, w }) {
   const xs = w > 7 ? [18.2, 24.8] : [19.1, 24.3]
@@ -124,6 +125,15 @@ function Top({ look, w, ghost, pat }) {
           <path d="M20.6 31 Q24 34.4 27.4 31" fill="none" stroke="#000" strokeOpacity="0.3" strokeWidth="1.4" />
           <path d={`M${L - 0.4} ${end - 2} L${R + 0.4} ${end - 2}`} stroke="#000" strokeOpacity="0.2" strokeWidth="0.5" />
           <path d={`M20 ${end - 2} v2 M22 ${end - 2} v2 M24 ${end - 2} v2 M26 ${end - 2} v2 M28 ${end - 2} v2`} stroke="#000" strokeOpacity="0.18" strokeWidth="0.4" />
+        </>
+      )}
+      {look.top === 'spacesuit' && (
+        <>
+          <rect x="20.6" y="35.4" width="6.8" height="5" rx="1" fill="#cbd5e1" stroke={INK} strokeWidth="0.5" />
+          <circle cx="22.4" cy="37.4" r="0.7" fill="#ef4444" /><circle cx="24.4" cy="37.4" r="0.7" fill={look.light} /><circle cx="26.2" cy="37.4" r="0.7" fill="#60a5fa" />
+          <rect x="21.6" y="39" width="4.8" height="0.7" rx="0.3" fill="#64748b" />
+          <path d={`M${L - 0.4} ${end - 2.2} L${R + 0.4} ${end - 2.2}`} stroke="#94a3b8" strokeWidth="1.4" />
+          <path d="M20.6 31 Q24 33 27.4 31" fill="none" stroke="#94a3b8" strokeWidth="1.6" />
         </>
       )}
       {look.top === 'jacket' && (
@@ -516,6 +526,14 @@ function Hat({ look }) {
         <rect x="33.6" y="18" width="4" height="7" rx="1.8" fill={c} {...line} />
       </>
     )
+    case 'bubble': return (
+      <>
+        <circle cx="24" cy="20" r="13.4" fill="#bae6fd" fillOpacity="0.14" stroke="#e0f2fe" strokeOpacity="0.85" strokeWidth="0.8" />
+        <path d="M15 13 Q18 8.6 23 7.8" fill="none" stroke="#fff" strokeOpacity="0.75" strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M14.4 15.8 L14.8 15" stroke="#fff" strokeOpacity="0.6" strokeWidth="1" strokeLinecap="round" />
+        <path d="M14.6 31.4 Q24 35.4 33.4 31.4" fill="none" stroke="#94a3b8" strokeWidth="2.2" strokeLinecap="round" />
+      </>
+    )
     case 'crown': return (
       <g transform="translate(0 -3)">
         {[[14.5, 15, -40], [19, 12.3, -20], [24, 11.4, 0], [29, 12.3, 20], [33.5, 15, 40]].map(([x, y, r], i) => (
@@ -640,5 +658,24 @@ export function PetWalker({ look, ready, petRef }) {
     <div ref={petRef} className="pet" style={{ opacity: ready ? 1 : 0 }} aria-hidden="true">
       <div className="pet-inner"><div className="pet-face"><Companion kind={look.companion} color={look.companionColor} size={30} /></div></div>
     </div>
+  )
+}
+
+// The traveler living in a place: stands in its scene, idles, and waves when clicked
+export function Resident({ look, at }) {
+  const idle = useIdlePose(false)
+  const [waving, setWaving] = useState(false)
+  useEffect(() => {
+    if (!waving) return
+    const t = setTimeout(() => setWaving(false), 2200)
+    return () => clearTimeout(t)
+  }, [waving])
+  const pet = look.companion && look.companion !== 'none'
+  return (
+    <button type="button" className="resident" style={{ left: at }} onClick={() => setWaving(true)} aria-label={`${look.name || 'Your traveler'}: click to wave`}>
+      {pet && <span className="resident-pet arrive" style={{ animationDelay: '0.25s' }}><Companion kind={look.companion} color={look.companionColor} size={34} /></span>}
+      <span className="arrive block"><Sprite look={look} size={78} pose={waving ? 'wave' : idle} /></span>
+      {look.name && <span className="walker-name" style={{ color: look.light }}>{look.name}</span>}
+    </button>
   )
 }

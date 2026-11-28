@@ -6,7 +6,7 @@ import { clearEntrance, peekEntrance } from './router'
 import { WellScene } from './Scenes'
 import { Companion } from './Companion'
 import { Sprite } from './Traveler'
-import { reducedMotion } from './travelerLook'
+import { reducedMotion, starfallLook } from './travelerLook'
 
 // A well (the Starfall Well, for fan games): you fall down it and float in the middle of space, with each project
 // orbiting you as its own world.
@@ -24,7 +24,8 @@ const STREAKS = (() => {
   return Array.from({ length: 28 }, () => ({ left: r() * 100, delay: -r() * 0.6, h: 50 + r() * 120, o: 0.3 + r() * 0.7 }))
 })()
 
-export function WellPage({ place, api, look }) {
+export function WellPage({ place, api, look: worn }) {
+  const look = starfallLook(worn)
   const [falling, setFalling] = useState(() => peekEntrance() === 'fall' && !reducedMotion())
   useEffect(() => { clearEntrance() }, [])
   const wishes = useMemo(() => PROJECTS.filter((p) => p.area === place.id), [place.id])
