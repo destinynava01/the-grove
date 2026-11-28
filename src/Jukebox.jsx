@@ -1,8 +1,108 @@
-import { useEffect, useRef, useState } from 'react'
+import { Component, useEffect, useRef, useState } from 'react'
 import { RECORDS, spotifyUri } from './music'
 
 // The jukebox: a stop on the path (JukeboxProp) and the music player it opens (MusicPlayer), which lives at the top of
 // the app so the music keeps going while you walk around. Music comes from Spotify's embed player.
+
+// ---- Lyrics ----
+// Spotify says which song is playing and where it's up to; its public oEmbed gives the song's name, and LRCLIB
+// (a free, community-made lyrics library) gives the words, usually with a time for each line.
+const lyricsCache = new Map()
+
+async function songTitle(trackUri) {
+  const id = trackUri.split(':')[2]
+  const r = await fetch(`https://open.spotify.com/oembed?url=https://open.spotify.com/track/${id}`)
+  if (!r.ok) throw new Error('no title')
+  return (await r.json()).title
+}
+
+// "[01:02.34] words" → { t: 62340, text: 'words' }
+function parseSynced(text) {
+  return text.split('\n').map((line) => {
+    const m = line.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s?(.*)$/)
+    return m && { t: (Number(m[1]) * 60 + Number(m[2])) * 1000, text: m[3] }
+  }).filter(Boolean)
+}
+
+async function findLyrics(trackUri, durationMs) {
+  if (lyricsCache.has(trackUri)) return lyricsCache.get(trackUri)
+  const title = await songTitle(trackUri)
+  const search = async (name) => {
+    const r = await fetch(`https://lrclib.net/api/search?track_name=${encodeURIComponent(name)}`)
+    return r.ok ? r.json() : []
+  }
+  let hits = await search(title)
+  const plain = title.replace(/\s*[([].*?[)\]]\s*/g, ' ').replace(/\s+-\s+.*$/, '').trim()
+  if (!hits.length && plain && plain !== title) hits = await search(plain)
+  // Prefer a version the same length as the song (when Spotify is playing the whole thing), then one with timings
+  const full = durationMs > 35000
+  hits.sort((a, b) => {
+    const close = (h) => (full && Math.abs(h.duration * 1000 - durationMs) < 4000 ? 0 : 1)
+    return close(a) - close(b) || Number(!a.syncedLyrics) - Number(!b.syncedLyrics)
+  })
+  const best = hits.find((h) => h.syncedLyrics || h.plainLyrics || h.instrumental)
+  const result = !best ? { title, none: true }
+    : best.instrumental ? { title, instrumental: true }
+    : { title, lines: best.syncedLyrics ? parseSynced(best.syncedLyrics) : null, plain: best.plainLyrics || '' }
+  lyricsCache.set(trackUri, result)
+  return result
+}
+
+function Lyrics({ track }) {
+  const [found, setFound] = useState(null)
+  const [now, setNow] = useState(0)
+  const box = useRef(null)
+  const uri = track?.uri
+  const preview = track && track.duration > 0 && track.duration < 31000
+
+  useEffect(() => {
+    if (!uri) return
+    let gone = false
+    findLyrics(uri, track.duration).then((r) => { if (!gone) setFound({ uri, ...r }) }).catch(() => { if (!gone) setFound({ uri, error: true }) })
+    return () => { gone = true }
+  }, [uri]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Where the song is up to, ticking along between Spotify's updates
+  useEffect(() => {
+    if (!track) return
+    const tick = () => setNow(track.paused ? track.position : track.position + (performance.now() - track.at))
+    tick()
+    const t = setInterval(tick, 200)
+    return () => clearInterval(t)
+  }, [track])
+
+  const lines = uri && found && found.uri === uri && !preview ? found.lines : null
+  let current = -1
+  if (lines) for (let i = 0; i < lines.length && lines[i].t <= now + 250; i++) current = i
+  useEffect(() => {
+    const el = box.current?.querySelector('[data-current="true"]')
+    if (el && box.current) box.current.scrollTo({ top: el.offsetTop - box.current.clientHeight / 2 + el.offsetHeight / 2, behavior: 'smooth' })
+  }, [current])
+
+  const note = (text) => <p className="py-6 text-center text-base italic text-lichen/55">{text}</p>
+  let body
+  if (!uri) body = note('Press play, and the words will appear here.')
+  else if (!found || found.uri !== uri) body = note('Looking for the words…')
+  else if (found.error) body = note('The lyrics library couldn’t be reached.')
+  else if (found.none) body = note(`No lyrics found for “${found.title}”.`)
+  else if (found.instrumental) body = note('♪ This one has no words ♪')
+  else if (lines?.length) body = lines.map((l, i) => (
+    <p key={i} data-current={i === current} className={`lyric-line ${i === current ? 'current' : i < current ? 'past' : ''}`}>{l.text || '♪'}</p>
+  ))
+  else body = (
+    <>
+      {preview && <p className="pb-2 text-center text-xs italic text-ember/70">Sign in to Spotify in this browser for whole songs; then the words follow along.</p>}
+      <p className="whitespace-pre-line text-center text-base leading-relaxed text-lichen/85">{found.plain || found.lines?.map((l) => l.text).join('\n')}</p>
+    </>
+  )
+  return (
+    <div className="mt-3">
+      {uri && found && found.uri === uri && found.title && <p className="truncate text-center font-display text-xs tracking-[0.2em] text-ember/70">{found.title.toUpperCase()}</p>}
+      <div ref={box} className="lyrics-box">{body}</div>
+      <p className="mt-1 text-right text-[0.65rem] italic text-lichen/35">Words from LRCLIB</p>
+    </div>
+  )
+}
 
 // Spotify's iFrame API: loaded once, the first time the jukebox is opened
 let spotifyApi = null
@@ -24,6 +124,8 @@ export function MusicPlayer({ music, setMusic }) {
   const holder = useRef(null)
   const controller = useRef(null)
   const [failed, setFailed] = useState(false)
+  const [track, setTrack] = useState(null) // { uri, position, duration, paused, at }
+  const [showLyrics, setShowLyrics] = useState(false)
   const record = RECORDS[music.record] ?? RECORDS[0]
   const uri = record && spotifyUri(record.url)
 
@@ -39,7 +141,11 @@ export function MusicPlayer({ music, setMusic }) {
       api.createController(slot, { uri, width: '100%', height: 152 }, (c) => {
         if (gone) { c.destroy(); return }
         controller.current = c
-        c.addListener('playback_update', (e) => setMusic((m) => (m.playing === !e.data.isPaused ? m : { ...m, playing: !e.data.isPaused })))
+        c.addListener('playback_update', (e) => {
+          const d = e.data
+          setMusic((m) => (m.playing === !d.isPaused ? m : { ...m, playing: !d.isPaused }))
+          if (d.playingURI?.startsWith('spotify:track:')) setTrack({ uri: d.playingURI, position: d.position, duration: d.duration, paused: d.isPaused, at: performance.now() })
+        })
       })
     }).catch(() => setFailed(true))
     return () => { gone = true }
@@ -47,13 +153,15 @@ export function MusicPlayer({ music, setMusic }) {
   useEffect(() => () => { controller.current?.destroy(); controller.current = null }, [])
 
   return (
-    <div className={`music-player ${music.small ? 'small' : ''}`} role="region" aria-label="The jukebox">
+    <div className={`music-player ${music.small ? 'small' : ''} ${showLyrics ? 'with-lyrics' : ''}`} role="region" aria-label="The jukebox">
       <div className="flex items-center gap-3">
         <span className={`music-record ${music.playing ? 'spinning' : ''}`} aria-hidden="true" />
         <div className="min-w-0 flex-1">
           <p className="font-display text-xs tracking-[0.3em] text-ember/80">THE JUKEBOX</p>
           <p className="truncate text-lg italic text-lichen/90">{record?.title ?? 'No records yet'}</p>
         </div>
+        <button type="button" onClick={() => { setShowLyrics((v) => !v); setMusic((m) => ({ ...m, small: false })) }} aria-pressed={showLyrics}
+          className={`rounded-full border px-2.5 py-0.5 font-display text-xs tracking-wide transition ${showLyrics ? 'border-ember bg-ember/15 text-white' : 'border-white/20 text-lichen/70 hover:border-white/45'}`}>Lyrics</button>
         <button type="button" onClick={() => setMusic((m) => ({ ...m, small: !m.small }))} className="music-btn" aria-label={music.small ? 'Show the player' : 'Tuck the player away'}>{music.small ? '▴' : '–'}</button>
         <button type="button" onClick={() => setMusic((m) => ({ ...m, open: false, playing: false }))} className="music-btn" aria-label="Close the jukebox (stops the music)">×</button>
       </div>
@@ -71,9 +179,17 @@ export function MusicPlayer({ music, setMusic }) {
         {failed && <p className="mt-3 text-sm italic text-red-300">Spotify couldn’t be reached. Check your connection and try again.</p>}
         {!uri && !failed && <p className="mt-3 text-sm italic text-lichen/60">That record’s link doesn’t look like a Spotify link.</p>}
         <div ref={holder} className="mt-3 overflow-hidden rounded-xl" />
+        {showLyrics && <Lyrics track={track} />}
       </div>
     </div>
   )
+}
+
+// If anything in the player ever breaks, hide just the player rather than the whole Grove
+export class MusicBoundary extends Component {
+  state = { broken: false }
+  static getDerivedStateFromError() { return { broken: true } }
+  render() { return this.state.broken ? null : this.props.children }
 }
 
 // The jukebox standing beside the path; the record spins and notes rise while music plays

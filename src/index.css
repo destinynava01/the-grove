@@ -554,3 +554,21 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
 .music-btn { width: 28px; height: 28px; border-radius: 9999px; color: rgb(216 243 220 / 0.7); font-size: 1.2rem; line-height: 1; }
 .music-btn:hover { background: rgb(255 255 255 / 0.08); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .jukebox-disc, .music-record, .jukebox-notes i { animation: none !important; } }
+
+/* Jukebox lyrics */
+.music-player.with-lyrics { width: min(400px, calc(100vw - 32px)); }
+.lyrics-box {
+  height: 170px;
+  overflow-y: auto;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.3);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(244 114 182 / 0.3) transparent;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+.lyric-line { padding: 3px 0; text-align: center; font-size: 1.05rem; line-height: 1.35; color: rgb(216 243 220 / 0.45); transition: color 0.3s ease, transform 0.3s ease; }
+.lyric-line.past { color: rgb(216 243 220 / 0.28); }
+.lyric-line.current { color: #fff; transform: scale(1.06); text-shadow: 0 0 12px rgb(244 114 182 / 0.7); }
+@media (max-height: 640px) { .lyrics-box { height: 110px; } }

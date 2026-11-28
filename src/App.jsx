@@ -9,7 +9,7 @@ import { GladeScene, JournalScene, WellScene, WorkshopScene } from './Scenes'
 import { Seed, Stone } from './Stones'
 import { PetWalker, Resident, Walker } from './Traveler'
 import { WardrobePage } from './Wardrobe'
-import { JukeboxProp, MusicPlayer } from './Jukebox'
+import { JukeboxProp, MusicBoundary, MusicPlayer } from './Jukebox'
 import { RECORDS } from './music'
 import { useTraveler } from './travelerLook'
 import { smoothPath, useArrowKeys, useIdlePose, usePathWalker } from './walker'
@@ -42,7 +42,7 @@ export default function App() {
         {place?.id === 'journal' && <JournalPage api={api} look={look} />}
         <Footer session={session} api={api} />
       </main>
-      {music.open && <MusicPlayer music={music} setMusic={setMusic} />}
+      {music.open && <MusicBoundary><MusicPlayer music={music} setMusic={setMusic} /></MusicBoundary>}
     </>
   )
 }
