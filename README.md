@@ -1,16 +1,26 @@
-# React + Vite
+# The Grove
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My own home page: a night forest that holds everything I make for myself. Three areas:
 
-Currently, two official plugins are available:
+- **The Workshop**: feature tests and experiments
+- **The Memory Glade**: diary games, made from my own life
+- **The Wishing Well**: games I always wanted to make
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This is a personal project. It has nothing to do with the PLTL games and doesn't use their database, keys or links.
 
-## React Compiler
+## Adding a project
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open `src/projects.js` and add an entry to `PROJECTS`:
 
-## Expanding the Oxlint configuration
+```js
+{ name: 'Lantern Keeper', area: 'wishes', blurb: 'A cozy night-time puzzle game', status: 'sprout', url: 'https://…', rune: 'ᛞ' },
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `area`: `workshop`, `memories` or `wishes`
+- `status`: `seed` (an idea), `sprout` (being built) or `bloom` (done)
+- `url`: where it lives (leave it out until there's a link; the stone just won't be clickable)
+- `rune`: any one character to carve on its stone
+
+## Running it
+
+`npm install`, then `npm run dev`. No database and no environment variables needed.
