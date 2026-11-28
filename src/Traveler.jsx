@@ -6,6 +6,12 @@ import { COLORS, DEFAULT_LOOK, PARTS, randomLook } from './travelerLook'
 const INK = '#241a17'
 const mirror = 'translate(48 0) scale(-1 1)'
 const HEAD = 'M13.6 19.6 Q13.6 9.8 24 9.8 Q34.4 9.8 34.4 19.6 Q34.4 26.6 29.8 30.1 Q26.9 32.2 24 32.2 Q21.1 32.2 18.2 30.1 Q13.6 26.6 13.6 19.6 Z'
+// Mix a #rrggbb colour toward black by t (0 to 1)
+const darker = (hex, t) => {
+  const n = parseInt(hex.slice(1), 16)
+  const ch = (v) => Math.round(v * (1 - t)).toString(16).padStart(2, '0')
+  return `#${ch(n >> 16)}${ch((n >> 8) & 255)}${ch(n & 255)}`
+}
 const BODY_SCALE = { small: 'translate(24 62) scale(0.86) translate(-24 -62)', tall: 'translate(24 62) scale(1.1) translate(-24 -62)' }
 
 export function Sprite({ look: given, walking = false, size = 48 }) {
@@ -162,7 +168,7 @@ function Arms({ look, w }) {
 // ---- Hair: every style is drawn to hug the head (centre 24, 21; radius 10.5) ----
 const cap = (depth, hairline) => `M12.4 ${depth} L12.4 21 A11.6 11.6 0 0 1 35.6 21 L35.6 ${depth} ${hairline} Z`
 const FRONTS = {
-  shaggy: 'M11.4 27.4 Q10.4 16 14 12 Q18 7.8 24.6 8 Q31.8 8.2 34.8 12.4 Q37.8 16.6 36.6 27.4 L35.6 31.2 Q34.4 27.6 33.2 25.6 Q33.6 21.2 31.6 18.6 L30.4 21 Q29.8 17 27.6 15.8 L26.8 19.4 Q25.6 15.6 22.6 15 Q22.4 18.2 20.8 20.8 Q19.8 17 17.4 17.4 L16.8 20.4 Q15.6 18.8 14.8 19.6 Q14.4 22.8 14.8 25.6 Q13.6 27.6 12.6 31.2 Z',
+  shaggy: 'M10.4 30.6 Q11.6 29.4 12.4 29.6 Q11 26 11.8 23.4 Q10 22.4 9.8 20.6 Q11.4 21 12 20.4 Q11.4 15 14.4 11.8 Q18.4 7.6 24.4 7.8 Q30.6 7.8 34 11.6 Q35.6 13.4 36.4 12.6 Q36.2 14.6 35.4 15.6 Q37.2 18.6 36.4 22.2 Q38.2 22.8 38.6 24.6 Q37 24.4 36.2 24.8 Q36.8 27.6 37.6 30.6 Q36.2 30.2 35.2 29.2 Q34.4 27.4 33.4 26.6 Q33.6 23 32.6 20.4 Q31.6 19.2 30.8 20.8 Q30.4 17.4 28.6 16.2 Q28.2 18.8 27 20.2 Q26.8 16.8 25 15.6 Q24.8 18.6 23.6 21.2 Q22.8 17 21 16.2 Q20.6 18.6 19.2 19.8 Q18.8 17.6 17.2 17.6 Q16.4 19.6 15.4 20.6 Q15.4 23.6 14.8 26.6 Q12.8 28.8 10.4 30.6 Z',
   bob: cap(25.5, 'L33.8 25.5 L33.4 17.8 Q24 16.4 14.6 17.8 L14.2 25.5 L12.4 25.5'),
   side: cap(25, 'L33.9 25 L33.6 18 Q27.5 14.6 20.5 18.4 Q16.5 20.6 14.3 24.5 L12.4 25'),
   pixie: cap(22.5, 'L34.4 22.5 Q33.4 17 28.6 16.6 Q25.6 18.2 22.4 16.4 Q17.4 16.6 13.6 22.5 L12.4 22.5'),
@@ -173,9 +179,9 @@ const STYLE_FRONT = { shaggy: 'shaggy', bob: 'bob', side: 'side', pixie: 'pixie'
 
 function BackHair({ look }) {
   const c = look.hairColor
-  const p = { fill: c, stroke: INK, strokeWidth: 0.8, strokeLinejoin: 'round' }
+  const p = { fill: darker(c, 0.12), stroke: darker(c, 0.62), strokeWidth: 0.55, strokeLinejoin: 'round' }
   switch (look.hair) {
-    case 'shaggy': return <path d="M10.8 22 Q10 9.8 24 8.4 Q38 9.8 37.2 22 Q38.2 28 37.8 33.6 L35.6 31.6 L34.6 34.6 L32.6 32 L30.8 33.8 L29.4 31.2 L18.6 31.2 L17.2 33.8 L15.4 32 L13.4 34.6 L12.4 31.6 L10.2 33.6 Q9.8 28 10.8 22 Z" {...p} />
+    case 'shaggy': return <path d="M10.8 20 Q10.2 9.4 24 8.2 Q37.8 9.4 37.2 20 Q38.6 24 37.6 28 Q39.4 30.6 40 33.2 Q37.6 32.2 36.4 31.4 Q35.6 33.2 33.6 34 Q34 32.6 33.4 31.8 L14.6 31.8 Q14 32.6 14.4 34 Q12.4 33.2 11.6 31.4 Q10.4 32.2 8 33.2 Q8.6 30.6 10.4 28 Q9.4 24 10.8 20 Z" {...p} />
     case 'bob': return <path d="M11.8 22 A12.2 12.2 0 0 1 36.2 22 L36.4 30.5 Q35 31.6 33.2 30.6 L14.8 30.6 Q13 31.6 11.6 30.5 Z" {...p} />
     case 'side': return <path d="M11.9 22 A12.1 12.1 0 0 1 36.1 22 L36 27.5 Q34 29 32.5 27.5 L15.5 27.5 Q14 29 12 27.5 Z" {...p} />
     case 'long': return <path d="M11.8 22 A12.2 12.2 0 0 1 36.2 22 L37.6 46 Q30.5 47.6 24 46.6 Q17.5 47.6 10.4 46 Z" {...p} />
@@ -197,7 +203,7 @@ function BackHair({ look }) {
       const puffs = [[13, 15], [17.2, 9.6], [24, 7.6], [30.8, 9.6], [35, 15], [36.2, 21.5], [11.8, 21.5], [35.2, 27.6], [12.8, 27.6]]
       return (
         <>
-          {puffs.map(([x, y]) => <circle key={`o${x}${y}`} cx={x} cy={y} r="5.4" fill={c} stroke={INK} strokeWidth="1.6" />)}
+          {puffs.map(([x, y]) => <circle key={`o${x}${y}`} cx={x} cy={y} r="5.4" fill={c} stroke={darker(c, 0.62)} strokeWidth="1.1" />)}
           {puffs.map(([x, y]) => <circle key={`i${x}${y}`} cx={x} cy={y} r="5.4" fill={c} />)}
         </>
       )
@@ -210,15 +216,21 @@ function FrontHair({ look }) {
   const front = FRONTS[STYLE_FRONT[look.hair]]
   if (!front) return null
   const c = look.hairColor
+  const line = { stroke: darker(c, 0.62), strokeWidth: 0.55, strokeLinejoin: 'round' }
+  const strand = { fill: 'none', stroke: darker(c, 0.4), strokeWidth: 0.4, strokeLinecap: 'round', strokeOpacity: 0.8 }
   return (
     <>
-      {look.hair === 'spiky' && <path d="M14.6 15 L13.6 8.4 L18.2 11.2 L19.4 5.4 L23 9.6 L25.6 4.6 L27.4 9.6 L31.6 6.4 L31.4 11.6 L35.2 10.2 L33.6 15.4 Z" fill={c} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />}
-      <path d={front} fill={c} stroke={INK} strokeWidth="0.8" strokeLinejoin="round" />
-      {look.hair === 'shaggy' && <path d="M27 8.6 Q29.6 4.2 33.2 4.8 Q29.8 6 29.6 9 Z" fill={c} stroke={INK} strokeWidth="0.6" />}
-      {look.hair === 'shaggy' && <path d="M17.4 18.6 L16.9 20.2 M27.4 17.4 L26.9 19.2 M31.2 19.6 L30.5 20.9" stroke={INK} strokeOpacity="0.35" strokeWidth="0.4" />}
-      {look.hair === 'shaggy'
-        ? <path d="M16.8 13.2 L18.8 12.2 M20.8 11.6 L23.2 11.2 M25.2 11.2 L27.6 11.6 M29.6 12.3 L31.2 13.2" stroke="#fff" strokeOpacity="0.5" strokeWidth="1.5" strokeLinecap="round" />
-        : look.hair !== 'curly' && <path d="M17.6 13.4 Q24 10.6 30.4 13.4" fill="none" stroke="#fff" strokeOpacity="0.38" strokeWidth="1.3" strokeLinecap="round" />}
+      {/* the soft shadow the bangs cast on the forehead */}
+      {look.hair !== 'none' && <path d="M14.6 18.4 Q24 13.6 33.4 18.4 L33.4 21.6 Q24 18 14.6 21.6 Z" fill={darker(c, 0.5)} opacity="0.16" />}
+      {look.hair === 'spiky' && <path d="M14.6 15 L13.6 8.4 L18.2 11.2 L19.4 5.4 L23 9.6 L25.6 4.6 L27.4 9.6 L31.6 6.4 L31.4 11.6 L35.2 10.2 L33.6 15.4 Z" fill={c} {...line} />}
+      <path d={front} fill={c} {...line} />
+      {look.hair === 'shaggy' && (
+        <>
+          <path d="M27.4 8.2 Q29.4 4.6 32.6 4.8 Q30 6 29.6 8.4" fill={c} {...line} />
+          <path d="M16.6 13.4 Q15 16.4 15.4 19.6 M31.4 12.8 Q33.4 16 33 19.4 M22 10 Q20.6 12.6 21 15.4 M27.4 10.2 Q28.8 12.4 28.4 15 M13.2 22.4 Q12.6 25.4 13.4 28" {...strand} />
+        </>
+      )}
+      {look.hair !== 'shaggy' && look.hair !== 'curly' && <path d="M18.4 12.6 Q16.6 15.4 16.8 18 M29.6 12.6 Q31.4 15.4 31.2 18" {...strand} />}
     </>
   )
 }
@@ -279,19 +291,22 @@ function Face({ look }) {
   const eye = (x, side) => {
     const o = side
     if (look.eyes === 'closed') return <path key={x} d={`M${x - 2} ${ey + 0.4} Q${x} ${ey - 1.6} ${x + 2} ${ey + 0.4}`} fill="none" stroke={INK} strokeWidth="0.95" strokeLinecap="round" />
-    if (look.eyes === 'sleepy') return (
-      <g key={x}>
-        <path d={`M${x - 2.5} ${ey} Q${x} ${ey - 1.8} ${x + 2.5} ${ey} Q${x} ${ey + 1.9} ${x - 2.5} ${ey} Z`} fill="#fff" />
-        <circle cx={x - 0.2 * o} cy={ey + 0.2} r="1.55" fill={look.eyeColor} />
-        <circle cx={x - 0.2 * o} cy={ey + 0.2} r="0.75" fill="#1a1416" />
-        <circle cx={x + 0.35} cy={ey - 0.35} r="0.45" fill="#fff" />
-        {/* the heavy lid, drooping toward the outer corner, with a lash flick */}
-        <path d={`M${x - 2.7 * o} ${ey - 0.6} Q${x} ${ey - 1.5} ${x + 2.7 * o} ${ey + 0.1} L${x + 2.7 * o} ${ey - 3} L${x - 2.7 * o} ${ey - 3} Z`} fill={look.skin} />
-        <path d={`M${x - 2.6 * o} ${ey - 0.6} Q${x} ${ey - 1.5} ${x + 2.7 * o} ${ey + 0.1} L${x + 3.3 * o} ${ey + 0.7}`} fill="none" stroke={INK} strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={`M${x - 1.9} ${ey + 1.25} Q${x} ${ey + 1.8} ${x + 1.9} ${ey + 1.25}`} fill="none" stroke={INK} strokeOpacity="0.45" strokeWidth="0.4" />
-        <path d={`M${x - 1.5} ${ey + 2.3} Q${x} ${ey + 2.7} ${x + 1.3} ${ey + 2.3}`} fill="none" stroke={INK} strokeOpacity="0.25" strokeWidth="0.35" />
-      </g>
-    )
+    if (look.eyes === 'sleepy') {
+      const ix = x - 0.25 * o // the iris sits a little toward the nose
+      return (
+        <g key={x}>
+          <path d={`M${x - 2.7} ${ey} Q${x} ${ey - 1.9} ${x + 2.7} ${ey} Q${x} ${ey + 1.9} ${x - 2.7} ${ey} Z`} fill="#fff" />
+          <circle cx={ix} cy={ey + 0.1} r="1.75" fill={look.eyeColor} />
+          <circle cx={ix} cy={ey + 0.1} r="0.8" fill="#1a1416" />
+          <circle cx={ix + 0.55} cy={ey - 0.45} r="0.5" fill="#fff" />
+          {/* the heavy lid: thick and nearly flat, with the lashes sweeping straight out */}
+          <path d={`M${x - 2.8 * o} ${ey - 1.05} Q${x} ${ey - 1.35} ${x + 2.8 * o} ${ey - 0.4} L${x + 2.8 * o} ${ey - 3.2} L${x - 2.8 * o} ${ey - 3.2} Z`} fill={look.skin} />
+          <path d={`M${x - 2.7 * o} ${ey - 1.05} Q${x} ${ey - 1.35} ${x + 2.8 * o} ${ey - 0.4} L${x + 3.5 * o} ${ey - 0.5}`} fill="none" stroke={INK} strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={`M${x - 2} ${ey + 1.3} Q${x} ${ey + 1.85} ${x + 2} ${ey + 1.3}`} fill="none" stroke={INK} strokeOpacity="0.5" strokeWidth="0.42" />
+          <path d={`M${x - 1.6} ${ey + 2.35} Q${x} ${ey + 2.75} ${x + 1.5} ${ey + 2.35}`} fill="none" stroke={INK} strokeOpacity="0.22" strokeWidth="0.35" />
+        </g>
+      )
+    }
     const big = look.eyes === 'sparkly'
     return (
       <g key={x}>
@@ -305,8 +320,8 @@ function Face({ look }) {
   const mouth = {
     grin: (
       <>
-        <path d="M21.2 27.4 Q24.3 28 27.3 26.8 Q27 29.4 24.4 29.5 Q21.8 29.3 21.2 27.4 Z" fill="#fff" stroke={INK} strokeWidth="0.6" strokeLinejoin="round" />
-        <path d="M21.6 28.15 Q24.3 28.6 26.9 27.75" fill="none" stroke={INK} strokeOpacity="0.35" strokeWidth="0.3" />
+        <path d="M21.9 27.3 Q24.7 27.7 27.6 26.6 Q27.4 29.1 25 29.35 Q22.5 29.3 21.9 27.3 Z" fill="#fff" stroke={INK} strokeWidth="0.6" strokeLinejoin="round" />
+        <path d="M22.3 28.05 Q24.8 28.4 27.2 27.6" fill="none" stroke={INK} strokeOpacity="0.35" strokeWidth="0.3" />
       </>
     ),
     smile: <path d="M22 27.4 Q24 29.4 26.2 27.2" fill="none" stroke={INK} strokeWidth="0.75" strokeLinecap="round" />,
@@ -332,11 +347,11 @@ function Face({ look }) {
       {eye(28, 1)}
       {look.eyes !== 'closed' && (
         // worried brows, raised toward the middle
-        <path d="M17.6 19.9 Q19.4 19.6 21.6 18.6 M30.4 19.9 Q28.6 19.6 26.4 18.6" fill="none" stroke={INK} strokeWidth="0.6" strokeLinecap="round" />
+        <path d="M17.8 19.7 Q19.8 19.1 21.4 18.2 M30.2 19.7 Q28.2 19.1 26.6 18.2" fill="none" stroke={INK} strokeWidth="0.6" strokeLinecap="round" />
       )}
       <path d="M24.3 24.4 Q24.6 25.4 24 25.7" fill="none" stroke={INK} strokeOpacity="0.55" strokeWidth="0.45" strokeLinecap="round" />
       {mouth}
-      {look.mole && <circle cx="23.3" cy="30.6" r="0.4" fill={INK} />}
+      {look.mole && <circle cx="27.5" cy="30.2" r="0.42" fill={INK} />}
     </>
   )
 }
