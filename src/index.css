@@ -314,3 +314,26 @@ a.stone:hover .carved { animation: flare 1.4s ease-in-out infinite; }
   .sprite *, .float-slow, .drift-space, .walker-body.entering { animation: none !important; }
   .walker { transition: none !important; }
 }
+
+/* The portal the traveler is standing on (arrow keys) */
+.portal.near {
+  transform: translateY(-8px);
+  border-color: color-mix(in srgb, var(--glow) 70%, transparent);
+  box-shadow: 0 0 60px -10px var(--glow), 0 28px 60px rgb(0 0 0 / 0.55);
+}
+.portal.near::after {
+  content: "ENTER ⏎";
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgb(3 7 13 / 0.75);
+  border: 1px solid color-mix(in srgb, var(--glow) 60%, transparent);
+  color: var(--glow);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  animation: flare 1.4s ease-in-out infinite;
+}

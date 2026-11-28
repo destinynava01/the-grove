@@ -133,11 +133,11 @@ function Swatches({ title, options, value, onPick, className, glow }) {
   )
 }
 
-export function Walker({ look, s }) {
+export function Walker({ look, pose, ready, walkerRef }) {
   return (
-    <div className="walker" style={{ transform: `translate(${s.x}px, ${s.y}px)`, transitionDuration: `${s.dur}ms`, opacity: s.placed ? 1 : 0 }} aria-hidden="true">
-      <div className={`walker-body ${s.entering ? 'entering' : ''}`}>
-        <div style={{ transform: `scaleX(${s.facing})` }}><Sprite look={look} walking={s.walking} size={44} /></div>
+    <div ref={walkerRef} className="walker" style={{ opacity: ready ? 1 : 0 }} aria-hidden="true">
+      <div className={`walker-body ${pose.entering ? 'entering' : ''}`}>
+        <div style={{ transform: `scaleX(${pose.facing})` }}><Sprite look={look} walking={pose.walking} size={44} /></div>
         {look.name && <span className="walker-name" style={{ color: look.light }}>{look.name}</span>}
       </div>
     </div>
