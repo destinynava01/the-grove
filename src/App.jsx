@@ -13,6 +13,7 @@ import { Workbench } from './Workshop'
 import { Cabinet } from './Cabinet'
 import { AmbienceControl } from './Ambience'
 import { MonarchsPage } from './Monarchs'
+import { StoryPage } from './Story'
 import { AnimatePresence, motion } from 'motion/react'
 import { Reveal } from './Reveal'
 import { JukeboxProp, MusicBoundary, MusicPlayer } from './Jukebox'
@@ -43,7 +44,8 @@ export default function App() {
       <main className="relative mx-auto max-w-6xl px-4 pb-24 sm:px-8">
         {!place && route === 'wardrobe' && <WardrobePage look={look} setLook={setLook} synced={lookSynced} />}
         {!place && route === 'monarchs' && <MonarchsPage session={session} />}
-        {!place && route !== 'wardrobe' && route !== 'monarchs' && <Clearing api={api} look={look} music={music} playMusic={playMusic} />}
+        {!place && route === 'story' && <StoryPage session={session} />}
+        {!place && !['wardrobe', 'monarchs', 'story'].includes(route) && <Clearing api={api} look={look} music={music} playMusic={playMusic} />}
         {place?.kind === 'well' && <WellPage place={place} api={api} look={look} />}
         {place && place.id !== 'journal' && place.kind !== 'well' && <PlacePage place={place} api={api} look={look} />}
         {place?.id === 'journal' && <JournalPage api={api} look={look} />}

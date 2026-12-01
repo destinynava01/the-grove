@@ -1,0 +1,28 @@
+-- The Grove's stories: the chapters of fan fiction written in the Starfall Well (first: Ale's Awakening).
+-- Run this once in the Grove's own Supabase project (SQL Editor → New query → Run).
+-- Like the notes, each chapter belongs to the signed-in user who wrote it, and row-level security means only that
+-- user can read, change or delete it.
+
+create table if not exists public.grove_story (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  story text not null default 'awakening' check (length(story) between 1 and 40),
+  kind text not null default 'canon' check (kind in ('canon', 'extra')),
+  title text not null default '' check (length(title) <= 160),
+  body text not null default '' check (length(body) <= 300000),
+  position integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists grove_story_order_idx on public.grove_story (user_id, story, position);
+
+alter table public.grove_story enable row level security;
+
+drop policy if exists "read my story" on public.grove_story;
+drop policy if exists "write my story" on public.grove_story;
+drop policy if exists "change my story" on public.grove_story;
+drop policy if exists "delete my story" on public.grove_story;
+create policy "read my story" on public.grove_story for select to authenticated using (user_id = auth.uid());
+create policy "write my story" on public.grove_story for insert to authenticated with check (user_id = auth.uid());
+create policy "change my story" on public.grove_story for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy "delete my story" on public.grove_story for delete to authenticated using (user_id = auth.uid());

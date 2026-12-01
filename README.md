@@ -21,6 +21,8 @@ Open `src/projects.js` and add an entry to `PROJECTS`:
 - `url`: where it lives (leave it out until there's a link; the stone just won't be clickable)
 - `rune`: any one character to carve on its stone
 
+A seed's plan (what it is, what to build, what's still to decide) can go in `ideas/`, as a Markdown file. That folder is git-ignored, so the plans stay on this computer.
+
 ## Places and notes
 
 The clearing (`#/`) is a side-scrolling path past four portals: the Workshop, the Memory Glade, the Starfall Well and the Journal. Walk it with the arrow keys (Enter goes in) or by clicking. Each place has

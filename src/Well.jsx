@@ -191,7 +191,7 @@ function Orbits({ place, look, wishes, onFall }) {
               <p className="mt-1 text-lg text-lichen/85">{chosen.project.blurb}</p>
               <p className="mt-3 flex items-center justify-between font-display text-xs tracking-[0.3em]" style={{ color: chosen.color }}>
                 <span>{status.label.toUpperCase()} · <span className="text-lichen/60">{status.note}</span></span>
-                {chosen.project.url && <a href={chosen.project.url} target="_blank" rel="noreferrer" className="rounded-full px-4 py-1.5 font-bold text-[#06140f]" style={{ background: chosen.color }}>LAND HERE →</a>}
+                {chosen.project.url && <a href={chosen.project.url} {...(chosen.project.url.startsWith('#') ? {} : { target: '_blank', rel: 'noreferrer' })} className="rounded-full px-4 py-1.5 font-bold text-[#06140f]" style={{ background: chosen.color }}>LAND HERE →</a>}
               </p>
             </>
           ) : (
