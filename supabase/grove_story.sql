@@ -26,3 +26,26 @@ create policy "read my story" on public.grove_story for select to authenticated 
 create policy "write my story" on public.grove_story for insert to authenticated with check (user_id = auth.uid());
 create policy "change my story" on public.grove_story for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "delete my story" on public.grove_story for delete to authenticated using (user_id = auth.uid());
+
+-- Added later (safe to run the whole file again): which game chapter a chapter follows, and which parts of that
+-- chapter's script I've already covered.
+alter table public.grove_story add column if not exists script_page text check (length(script_page) <= 200);
+alter table public.grove_story add column if not exists beats jsonb not null default '[]'::jsonb;
+
+-- Each story's bonds: who is paired with whom (and so, who the children's parents are). One row per story.
+create table if not exists public.grove_story_bonds (
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  story text not null check (length(story) between 1 and 40),
+  pairs jsonb not null default '[]'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, story)
+);
+
+alter table public.grove_story_bonds enable row level security;
+
+drop policy if exists "read my bonds" on public.grove_story_bonds;
+drop policy if exists "write my bonds" on public.grove_story_bonds;
+drop policy if exists "change my bonds" on public.grove_story_bonds;
+create policy "read my bonds" on public.grove_story_bonds for select to authenticated using (user_id = auth.uid());
+create policy "write my bonds" on public.grove_story_bonds for insert to authenticated with check (user_id = auth.uid());
+create policy "change my bonds" on public.grove_story_bonds for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());

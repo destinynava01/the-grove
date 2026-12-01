@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Bonds } from './Bonds'
 import { Sealed } from './Notes'
+import { ScriptPanel } from './ScriptPanel'
 import { useStory } from './storyStore'
 
 // A writing desk in the Starfall Well: a retelling of Fire Emblem Awakening as Ale lived it. Chapters either follow
@@ -11,6 +13,8 @@ const STORY = {
   title: 'Ale\'s Awakening',
   kicker: 'A FIRE EMBLEM AWAKENING RETELLING',
   tagline: 'The story as Ale lived it: the same road, my own words, and the scenes the game never showed.',
+  avatar: 'Ale', // stands in for Robin, in the script and the bonds
+  bonds: [['robin', 'chrom']], // where the bonds start, before any are saved
 }
 
 const KINDS = {
@@ -18,18 +22,22 @@ const KINDS = {
   extra: { label: 'My own scene', mark: '❦', color: '#f9a8d4', hint: 'a moment the game never showed' },
 }
 const words = (text) => (text.trim() ? text.trim().split(/\s+/).length : 0)
-const REMEMBER = 'grove-story-chapter'
-const recall = () => { try { return localStorage.getItem(REMEMBER) } catch { return null } }
-const remember = (id) => { try { localStorage.setItem(REMEMBER, id) } catch { /* storage blocked */ } }
+const recall = (key) => { try { return localStorage.getItem(`grove-story-${key}`) } catch { return null } }
+const remember = (key, value) => { try { localStorage.setItem(`grove-story-${key}`, value) } catch { /* storage blocked */ } }
 
 export function StoryPage({ session }) {
   const api = useStory(session, STORY.id)
-  const [picked, setPicked] = useState(recall)
+  const [picked, setPicked] = useState(() => recall('chapter'))
   const [reading, setReading] = useState(false)
+  const [tab, setTab] = useState(() => (recall('tab') === 'bonds' ? 'bonds' : 'pages'))
+  const [scriptOpen, setScriptOpen] = useState(() => recall('script') === 'open')
   const { chapters } = api
   const index = Math.max(0, chapters.findIndex((c) => c.id === picked))
   const current = chapters[index]
-  const pick = (id) => { setPicked(id); remember(id) }
+  const pick = (id) => { setPicked(id); remember('chapter', id) }
+  const showTab = (t) => { setTab(t); remember('tab', t) }
+  const showScript = (open) => { setScriptOpen(open); remember('script', open ? 'open' : 'closed') }
+  const side = scriptOpen && !reading && current
   async function add(kind) {
     const id = await api.add(kind)
     if (id) { pick(id); setReading(false) }
@@ -53,10 +61,22 @@ export function StoryPage({ session }) {
         : api.mode === 'locked' ? <Sealed />
         : (
           <>
+            <div className="mt-8 flex w-fit rounded-full border border-white/15 p-1" role="tablist" aria-label="Story views">
+              {[['pages', '✦ The pages'], ['bonds', '♥ Bonds & families']].map(([t, label]) => (
+                <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => showTab(t)}
+                  className={`rounded-full px-4 py-1.5 font-display text-sm tracking-wide transition ${tab === t ? 'bg-ember text-[#1a1404]' : 'text-lichen/70 hover:text-white'}`}>{label}</button>
+              ))}
+            </div>
+            {tab === 'bonds' ? <Bonds session={session} story={STORY.id} avatar={STORY.avatar} start={STORY.bonds} /> : (<>
             {api.error && <p className="mt-6 rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{api.error}</p>}
             {chapters.length === 0 ? <Beginning onAdd={add} /> : (
-              <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[17rem_1fr]">
-                <aside className="story-shelf h-fit rounded-2xl border border-ember/15 bg-night/60 p-4 backdrop-blur-sm lg:sticky lg:top-6">
+              <div className={`mt-6 grid grid-cols-1 gap-6 ${side ? 'lg:grid-cols-2' : 'lg:grid-cols-[17rem_1fr]'}`}>
+                {side ? (
+                  <select value={current.id} onChange={(e) => pick(e.target.value)} aria-label="Chapter"
+                    className="rounded-lg border border-white/15 bg-black/40 px-3 py-2 text-lg text-lichen focus:outline-none lg:col-span-2">
+                    {chapters.map((c, i) => <option key={c.id} value={c.id}>{KINDS[c.kind]?.mark} {c.title || `Untitled ${i + 1}`}</option>)}
+                  </select>
+                ) : <aside className="story-shelf h-fit rounded-2xl border border-ember/15 bg-night/60 p-4 backdrop-blur-sm lg:sticky lg:top-6">
                   <p className="font-display text-[0.7rem] tracking-[0.3em] text-lichen/50">{chapters.length} {chapters.length === 1 ? 'CHAPTER' : 'CHAPTERS'} · {total.toLocaleString()} {total === 1 ? 'WORD' : 'WORDS'}</p>
                   <ol className="mt-3 max-h-72 space-y-1 overflow-y-auto pr-1 lg:max-h-[60vh]">
                     {chapters.map((c, i) => (
@@ -80,14 +100,16 @@ export function StoryPage({ session }) {
                   <p className="mt-4 text-sm italic text-lichen/45">
                     {api.mode === 'cloud' ? 'Kept in your sealed shelf: open it on any device you sign in on.' : 'Kept in this browser only.'}
                   </p>
-                </aside>
+                </aside>}
 
                 {current && (reading
                   ? <Reading chapter={current} number={index + 1} prev={chapters[index - 1]} next={chapters[index + 1]} onPick={pick} onWrite={() => setReading(false)} />
                   : <Desk key={current.id} chapter={current} number={index + 1} api={api} first={index === 0} last={index === chapters.length - 1}
-                      onRead={() => setReading(true)} onRemove={() => remove(current)} />)}
+                      scriptOpen={scriptOpen} onScript={() => showScript(!scriptOpen)} onRead={() => setReading(true)} onRemove={() => remove(current)} />)}
+                {side && <ScriptPanel chapter={current} api={api} avatar={STORY.avatar} onClose={() => showScript(false)} />}
               </div>
             )}
+            </>)}
           </>
         )}
     </>
@@ -109,7 +131,7 @@ function Beginning({ onAdd }) {
 }
 
 // Writing one chapter. It saves itself a moment after I stop typing, when I switch chapters, and on Ctrl + S.
-function Desk({ chapter, number, api, first, last, onRead, onRemove }) {
+function Desk({ chapter, number, api, first, last, scriptOpen, onScript, onRead, onRemove }) {
   const [draft, setDraft] = useState({ title: chapter.title, kind: chapter.kind, body: chapter.body })
   const [state, setState] = useState('saved') // saved · waiting · saving · failed
   const latest = useRef(draft)
@@ -163,6 +185,7 @@ function Desk({ chapter, number, api, first, last, onRead, onRemove }) {
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <button type="button" className={tool} disabled={first} onClick={() => { flush(); api.move(chapter.id, -1) }} aria-label="Move this chapter earlier">↑</button>
           <button type="button" className={tool} disabled={last} onClick={() => { flush(); api.move(chapter.id, 1) }} aria-label="Move this chapter later">↓</button>
+          <button type="button" className={tool} onClick={onScript} aria-pressed={scriptOpen}>{scriptOpen ? 'Hide script' : 'Script'}</button>
           <button type="button" className={tool} onClick={() => { flush(); onRead() }}>Read</button>
         </div>
       </div>

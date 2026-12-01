@@ -93,3 +93,41 @@ export function useStory(session, story) {
 
   return { mode, loaded, error, chapters, add, update, remove, move, reload: load }
 }
+
+// A story's bonds: pairs of cast ids, like [['robin', 'chrom']]. One row per story in grove_story_bonds (or this
+// browser, without a database). Until anything's saved, it starts from the story's own pairs (fallback).
+const LOCAL_BONDS = 'grove-story-bonds'
+const readBonds = () => { try { return JSON.parse(localStorage.getItem(LOCAL_BONDS) || '{}') } catch { return {} } }
+
+export function useBonds(session, story, fallback) {
+  const mode = !cloud ? 'local' : session === undefined ? 'loading' : session ? 'cloud' : 'locked'
+  const [pairs, setPairs] = useState(() => (mode === 'local' ? readBonds()[story] ?? fallback : fallback))
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (mode !== 'cloud') return
+    let live = true
+    cloud.from('grove_story_bonds').select('pairs').eq('story', story).maybeSingle().then(({ data, error: e }) => {
+      if (!live) return
+      if (e) setError(e.message.includes('grove_story_bonds') ? 'The bonds aren\'t set up yet: run supabase/grove_story.sql again in the Grove\'s database.' : e.message)
+      else if (data) setPairs(data.pairs)
+    })
+    return () => { live = false }
+  }, [mode, story])
+
+  // Pair two people (or with b null, leave a unpaired); each person has at most one partner
+  const pair = useCallback(async (a, b) => {
+    const next = [...pairs.filter((p) => !p.includes(a) && (!b || !p.includes(b))), ...(b ? [[a, b]] : [])]
+    setPairs(next)
+    if (mode === 'local') {
+      const all = readBonds()
+      try { localStorage.setItem(LOCAL_BONDS, JSON.stringify({ ...all, [story]: next })) } catch { /* storage blocked */ }
+      return
+    }
+    const { error: e } = await cloud.from('grove_story_bonds')
+      .upsert({ user_id: session.user.id, story, pairs: next, updated_at: new Date().toISOString() }, { onConflict: 'user_id,story' })
+    setError(e ? e.message : '')
+  }, [mode, pairs, session, story])
+
+  return { pairs, pair, error, mode }
+}
