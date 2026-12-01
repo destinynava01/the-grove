@@ -19,9 +19,11 @@ export const HAIR = {
 
 // Children who can take a parent's hair: their silhouette, and the middle brightness of their own hair (0..1)
 export const CHILD_HAIR = {
-  // colors: a parent whose child's hair should be a set color instead of the parent's own (tuned so the tinted hair
-  // averages out to the canon art: Stahl's Kjelle is an olive gray-brown, #5f584b)
+  // colors: a father whose child's canon hair isn't simply his own color. Each is tuned so the tinted hair averages
+  // out to the canon art for that pairing: Stahl's Kjelle is an olive gray-brown (#5f584b), Libra's Owain a sandy
+  // blond (#877660)
   kjelle: { mask: '/hair/kjelle.png', mid: 0.2, colors: { stahl: '#625a4c' } },
+  owain: { mask: '/hair/owain.png', mid: 0.571, colors: { libra: '#88755c' } }, // from whoever Lissa marries
   // Morgan's hair comes from Robin's partner; each of Morgan's portraits has its own silhouette ('morgan:m', 'morgan:f')
   'morgan:m': { mask: '/hair/morgan_m.png', mid: 0.226 },
 }
