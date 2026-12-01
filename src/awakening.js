@@ -46,6 +46,43 @@ export const CAST = [
   ...CHILDREN.map(([name, parent]) => ({ id: id(name), name, wiki: name, gen: 2, parent: id(parent) })),
 ]
 
+// Each character's small portrait from Awakening, as the Fire Emblem Wiki serves it (the address only: the picture loads
+// from the wiki, nothing is copied into the Grove). Robin and Morgan have a male and a female portrait ('robin:m', 'robin:f').
+const PORTRAIT_FILES = {
+  "anna": "8/8f/Small_portrait_anna_fe13.png", "aversa": "7/7b/Small_portrait_aversa_fe13.png",
+  "basilio": "9/9a/Small_portrait_basilio_fe13.png", "brady": "9/9c/Small_portrait_brady_fe13.png",
+  "cherche": "8/8b/Small_portrait_cherche_fe13.png", "chrom": "3/3a/Small_portrait_chrom_l_fe13.png",
+  "cordelia": "b/be/Small_portrait_cordelia_fe13.png", "cynthia": "1/1e/Small_portrait_cynthia_fe13.png",
+  "donnel": "9/9d/Small_portrait_donnel_fe13.png", "emmeryn": "2/2f/Small_portrait_emmeryn_fe13.png",
+  "flavia": "c/c8/Small_portrait_flavia_fe13.png", "frederick": "2/22/Small_portrait_frederick_fe13.png",
+  "gaius": "5/53/Small_portrait_gaius_fe13.png", "gangrel": "4/43/Small_portrait_gangrel_fe13.png",
+  "gerome": "2/24/Small_portrait_gerome_fe13.png", "gregor": "1/17/Small_portrait_gregor_fe13.png",
+  "henry": "b/bd/Small_portrait_henry_fe13.png", "inigo": "b/b8/Small_portrait_inigo_fe13.png",
+  "kellam": "7/75/Small_portrait_kellam_fe13.png", "kjelle": "a/a1/Small_portrait_kjelle_fe13.png",
+  "laurent": "a/a0/Small_portrait_laurent_fe13.png", "libra": "2/29/Small_portrait_libra_fe13.png",
+  "lissa": "4/4f/Small_portrait_lissa_fe13.png", "lonqu": "2/2f/Small_portrait_lon%27qu_fe13.png",
+  "lucina": "f/fe/Small_portrait_lucina_fe13.png", "maribelle": "4/49/Small_portrait_maribelle_fe13.png",
+  "miriel": "c/c3/Small_portrait_miriel_fe13.png", "morgan:f": "5/51/Small_portrait_morgan_f_fe13.png",
+  "morgan:m": "f/f8/Small_portrait_morgan_m_fe13.png", "nah": "c/cd/Small_portrait_nah_fe13.png",
+  "noire": "1/1c/Small_portrait_noire_fe13.png", "nowi": "7/7b/Small_portrait_nowi_fe13.png",
+  "olivia": "7/73/Small_portrait_olivia_fe13.png", "owain": "c/c4/Small_portrait_owain_fe13.png",
+  "panne": "e/ea/Small_portrait_panne_fe13.png", "priam": "4/4b/Small_portrait_priam_fe13.png",
+  "ricken": "0/0a/Small_portrait_ricken_fe13.png", "robin:f": "f/f3/Small_portrait_robin_f_fe13.png",
+  "robin:m": "5/53/Small_portrait_robin_m_fe13.png", "sayri": "8/8e/Small_portrait_say%27ri_fe13.png",
+  "severa": "5/5c/Small_portrait_severa_fe13.png", "stahl": "6/6d/Small_portrait_stahl_fe13.png",
+  "sully": "0/09/Small_portrait_sully_fe13.png", "sumia": "7/7c/Small_portrait_sumia_fe13.png",
+  "tharja": "2/27/Small_portrait_tharja_fe13.png", "tiki": "6/66/Small_portrait_tiki_fe13.png",
+  "vaike": "c/cf/Small_portrait_vaike_fe13.png", "virion": "2/2e/Small_portrait_virion_fe13.png",
+  "walhart": "9/9c/Small_portrait_walhart_fe13.png", "yarne": "1/14/Small_portrait_yarne_fe13.png",
+  "yenfay": "8/83/Small_portrait_yen%27fay_fe13.png",
+}
+export const portraitUrl = (id, variant) => {
+  const file = PORTRAIT_FILES[variant ? id + ':' + variant : id]
+  return file ? 'https://cdn.fireemblemwiki.org/' + file : null
+}
+// Characters whose portrait is a choice (male or female), with nothing shown until it's made
+export const PORTRAIT_CHOICE = ['robin', 'morgan']
+
 // ---- Scripts ----
 
 const cache = new Map()

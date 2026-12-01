@@ -1,6 +1,10 @@
 import { useState } from 'react'
-import { CAST, wikiUrl } from './awakening'
+import { CAST, PORTRAIT_CHOICE, portraitUrl, wikiUrl } from './awakening'
 import { useBonds } from './storyStore'
+
+// Robin's and Morgan's portraits are a choice (male or female); nothing is shown for them until it's made
+const VARIANTS = 'grove-portrait-variants'
+const readVariants = () => { try { return JSON.parse(localStorage.getItem(VARIANTS) || '{}') } catch { return {} } }
 
 // Bonds and families: who is paired with whom in my telling, and so who each child from the future belongs to.
 // Every child has one parent the game fixes (Lucina is always Chrom's); the other is whoever that parent marries.
@@ -14,8 +18,18 @@ const initials = (name) => name.replace(/[^A-Za-z ]/g, '').split(' ').map((w) =>
 export function Bonds({ session, story, avatar, start }) {
   const bonds = useBonds(session, story, start)
   const [chosen, setChosen] = useState(null)
+  const [pairing, setPairing] = useState(false)
+  const [variants, setVariants] = useState(readVariants)
+  const setVariant = (id, v) => setVariants((prev) => {
+    const next = { ...prev, [id]: v }
+    try { localStorage.setItem(VARIANTS, JSON.stringify(next)) } catch { /* storage blocked */ }
+    return next
+  })
+  const portrait = (id) => (PORTRAIT_CHOICE.includes(id) ? (variants[id] ? portraitUrl(id, variants[id]) : null) : portraitUrl(id))
   const name = (id) => (id === 'robin' ? avatar : BY_ID[id]?.name ?? id)
   const partner = (id) => bonds.pairs.find((p) => p.includes(id))?.find((x) => x !== id) ?? null
+  // Two children from the future paired with each other get a card of their own
+  const futureCouples = bonds.pairs.filter(([a, b]) => BY_ID[a]?.gen === 2 && BY_ID[b]?.gen === 2)
 
   // Families: a Shepherd with their partner and any children either of them is fixed as a parent of
   const families = []
@@ -35,12 +49,24 @@ export function Bonds({ session, story, avatar, start }) {
 
   return (
     <section className="mt-8">
-      <p className="max-w-2xl text-lg italic text-lichen/75">Who {avatar} and the Shepherds end up with, and so whose children come back from the future. Tap anyone to pair them.</p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <p className="max-w-2xl text-lg italic text-lichen/75">Who {avatar} and the Shepherds end up with, and so whose children come back from the future. Tap anyone to pair them, or pair any two people, children from the future too.</p>
+        <button type="button" onClick={() => setPairing(true)} className="rounded-full border border-[#f9a8d4]/50 bg-[#f9a8d4]/10 px-4 py-2 font-display text-sm tracking-wide text-[#f9a8d4] transition hover:bg-[#f9a8d4]/20">♥ Pair two people</button>
+      </div>
       {bonds.error && <p className="mt-4 rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{bonds.error}</p>}
 
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {families.map((f) => <Family key={f.parents.join('+')} family={f} name={name} partner={partner} onPick={setChosen} avatar={avatar} />)}
+        {families.map((f) => <Family key={f.parents.join('+')} family={f} name={name} partner={partner} onPick={setChosen} avatar={avatar} portrait={portrait} />)}
       </div>
+
+      {futureCouples.length > 0 && (
+        <>
+          <h3 className="mt-10 font-display text-lg font-bold tracking-wide text-white">Couples from the future</h3>
+          <div className="mt-3 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {futureCouples.map(([a, b]) => <FutureCouple key={`${a}+${b}`} a={a} b={b} name={name} partner={partner} onPick={setChosen} portrait={portrait} />)}
+          </div>
+        </>
+      )}
 
       <h3 className="mt-10 font-display text-lg font-bold tracking-wide text-white">Everyone else</h3>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -55,18 +81,19 @@ export function Bonds({ session, story, avatar, start }) {
         })}
       </div>
 
-      {chosen && <Person id={chosen} name={name} partner={partner} bonds={bonds} onPick={setChosen} onClose={() => setChosen(null)} />}
+      {chosen && <Person id={chosen} name={name} partner={partner} bonds={bonds} onPick={setChosen} onClose={() => setChosen(null)} portrait={portrait} variant={variants[chosen] ?? null} setVariant={setVariant} />}
+      {pairing && <PairTwo name={name} partner={partner} bonds={bonds} onClose={() => setPairing(false)} />}
     </section>
   )
 }
 
 // One family, drawn: parents joined across the top, a line down to their children
-function Family({ family, name, partner, onPick, avatar }) {
+function Family({ family, name, partner, onPick, avatar, portrait }) {
   const [a, b] = family.parents
   const kids = family.kids
   const W = 260
   const kidX = kids.map((_, i) => (W / (kids.length + 1)) * (i + 1))
-  const H = kids.length ? 200 : 104
+  const H = kids.length ? 214 : 104
   const ours = a === 'robin' || b === 'robin'
   return (
     <figure className="rounded-2xl border bg-night/60 p-3 backdrop-blur-sm" style={{ borderColor: ours ? '#fde68a55' : 'rgba(255,255,255,0.1)' }}>
@@ -80,12 +107,12 @@ function Family({ family, name, partner, onPick, avatar }) {
             {kidX.map((x) => <path key={x} d={`M${x} 110 V126`} />)}
           </g>
         )}
-        <Node id={a} x={70} y={38} name={name} onPick={onPick} star={a === 'robin'} />
-        {b ? <Node id={b} x={190} y={38} name={name} onPick={onPick} star={b === 'robin'} note={BY_ID[b]?.gen === 2 ? 'from the future' : null} />
+        <Node id={a} x={70} y={38} name={name} onPick={onPick} star={a === 'robin'} portrait={portrait} />
+        {b ? <Node id={b} x={190} y={38} name={name} onPick={onPick} star={b === 'robin'} portrait={portrait} note={BY_ID[b]?.gen === 2 ? 'from the future' : null} />
           : <Empty x={190} y={38} onPick={() => onPick(a)} />}
         {kids.map((k, i) => {
           const p = partner(k.id)
-          return <Node key={k.id} id={k.id} x={kidX[i]} y={148} name={name} onPick={onPick} small note={p ? `♥ ${name(p)}` : null} />
+          return <Node key={k.id} id={k.id} x={kidX[i]} y={148} name={name} onPick={onPick} small portrait={portrait} note={p ? `♥ ${name(p)}` : null} />
         })}
       </svg>
       {ours && <figcaption className="text-center font-display text-[0.65rem] tracking-[0.3em] text-ember/70">{avatar.toUpperCase()}'S FAMILY</figcaption>}
@@ -93,16 +120,44 @@ function Family({ family, name, partner, onPick, avatar }) {
   )
 }
 
-function Node({ id, x, y, name, onPick, small, star, note }) {
+// Two children from the future paired with each other: a heart between them, and whose children they are beneath
+function FutureCouple({ a, b, name, partner, onPick, portrait }) {
+  const parentsOf = (id) => {
+    const fixed = BY_ID[id].parent
+    const other = partner(fixed)
+    return other ? `${name(fixed)} & ${name(other)}'s` : `${name(fixed)}'s`
+  }
+  return (
+    <figure className="rounded-2xl border border-white/10 bg-night/60 p-3 backdrop-blur-sm">
+      <svg viewBox="0 0 260 104" className="w-full" role="group" aria-label={`${name(a)} and ${name(b)}`}>
+        <line x1="70" y1="38" x2="190" y2="38" stroke="#f9a8d4" strokeOpacity="0.6" strokeWidth="2" />
+        <text x="130" y="44" textAnchor="middle" fontSize="16" fill="#f9a8d4">♥</text>
+        <Node id={a} x={70} y={38} name={name} onPick={onPick} portrait={portrait} note={`${parentsOf(a)} child`} />
+        <Node id={b} x={190} y={38} name={name} onPick={onPick} portrait={portrait} note={`${parentsOf(b)} child`} />
+      </svg>
+    </figure>
+  )
+}
+
+function Node({ id, x, y, name, onPick, small, star, note, portrait }) {
   const r = small ? 19 : 22
   const h = hue(id)
   const label = name(id)
+  const src = portrait?.(id)
+  const [broken, setBroken] = useState(false)
+  const clip = `clip-${id}-${x}-${y}`
   return (
     <g role="button" tabIndex={0} className="bond-node cursor-pointer" onClick={() => onPick(id)}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(id) } }} aria-label={label}>
       {star && <circle cx={x} cy={y} r={r + 6} fill="#fde68a" opacity="0.18" />}
-      <circle cx={x} cy={y} r={r} fill={`hsl(${h} 45% 22%)`} stroke={star ? '#fde68a' : `hsl(${h} 70% 70%)`} strokeWidth="2" />
-      <text x={x} y={y + 5} textAnchor="middle" fontSize={small ? 13 : 15} fontWeight="700" fill="#fff" className="font-display">{initials(label)}</text>
+      <circle cx={x} cy={y} r={r} fill={`hsl(${h} 45% 22%)`} />
+      {src && !broken ? (
+        <>
+          <clipPath id={clip}><circle cx={x} cy={y} r={r - 1} /></clipPath>
+          <image href={src} x={x - r} y={y - r} width={r * 2} height={r * 2} clipPath={`url(#${clip})`} preserveAspectRatio="xMidYMin slice" onError={() => setBroken(true)} />
+        </>
+      ) : <text x={x} y={y + 5} textAnchor="middle" fontSize={small ? 13 : 15} fontWeight="700" fill="#fff" className="font-display">{initials(label)}</text>}
+      <circle cx={x} cy={y} r={r} fill="none" stroke={star ? '#fde68a' : `hsl(${h} 70% 70%)`} strokeWidth="2" />
       <text x={x} y={y + r + 17} textAnchor="middle" fontSize="15" fill="#d8f3dc">{label}</text>
       {note && <text x={x} y={y + r + 33} textAnchor="middle" fontSize="12" fill="#f9a8d4" opacity="0.85">{note}</text>}
     </g>
@@ -120,7 +175,7 @@ function Empty({ x, y, onPick }) {
 }
 
 // Someone up close: who they're with, who their parents or children are, and a way to their wiki profile
-function Person({ id, name, partner, bonds, onPick, onClose }) {
+function Person({ id, name, partner, bonds, onPick, onClose, portrait, variant, setVariant }) {
   const c = BY_ID[id]
   const p = partner(id)
   const parents = c.parent ? [c.parent, partner(c.parent)] : null
@@ -135,12 +190,22 @@ function Person({ id, name, partner, bonds, onPick, onClose }) {
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }} onKeyDown={(e) => { if (e.key === 'Escape') onClose() }}>
       <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#070c1c] p-6">
         <div className="flex items-start justify-between gap-3">
-          <div>
+          {portrait(id) && <img src={portrait(id)} alt="" className="h-20 w-20 shrink-0 rounded-xl border border-white/15 bg-black/30 object-cover object-top" />}
+          <div className="min-w-0 flex-1">
             <h3 className="font-display text-2xl font-bold text-white">{name(id)}</h3>
             <p className="italic text-lichen/60">{c.gen === 2 ? 'A child from the future' : id === 'robin' ? 'The tactician (Robin, in the game)' : 'Of this time'}</p>
           </div>
           <button type="button" onClick={onClose} className="text-2xl leading-none text-lichen/50 hover:text-lichen" aria-label="Close">×</button>
         </div>
+        {PORTRAIT_CHOICE.includes(id) && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-lichen/75">
+            <span className="font-display tracking-wide">Portrait</span>
+            {[['m', 'Male'], ['f', 'Female'], [null, 'None']].map(([v, label]) => (
+              <button key={label} type="button" onClick={() => setVariant(id, v)}
+                className={`rounded-full border px-3 py-1 ${variant === v ? 'border-[#f9a8d4]/60 bg-[#f9a8d4]/15 text-white' : 'border-white/15 hover:border-white/40'}`}>{label}</button>
+            ))}
+          </div>
+        )}
         <label className="mt-5 block font-display text-sm tracking-wide text-lichen/75">
           Paired with
           <select value={p ?? ''} onChange={(e) => choose(e.target.value)} autoFocus
@@ -162,6 +227,46 @@ function Person({ id, name, partner, bonds, onPick, onClose }) {
         <a href={wikiUrl(c.wiki)} target="_blank" rel="noreferrer" className="mt-5 inline-block font-display text-sm tracking-wide text-sky-200/80 underline hover:text-sky-100">
           {c.wiki === 'Robin' ? 'Robin' : c.name}'s profile on the Fire Emblem Wiki ↗
         </a>
+      </div>
+    </div>
+  )
+}
+
+// Pair any two people at once (anyone, of this time or from the future)
+function PairTwo({ name, partner, bonds, onClose }) {
+  const [a, setA] = useState('')
+  const [b, setB] = useState('')
+  const options = (other) => ['Of this time', 'From the future'].map((g, gi) => (
+    <optgroup key={g} label={g}>
+      {CAST.filter((o) => o.gen === gi + 1 && o.id !== other).map((o) => (
+        <option key={o.id} value={o.id}>{name(o.id)}{partner(o.id) ? ` (with ${name(partner(o.id))})` : ''}</option>
+      ))}
+    </optgroup>
+  ))
+  function pair() {
+    const taken = [a, b].filter((x) => partner(x) && partner(x) !== (x === a ? b : a))
+    if (taken.length && !window.confirm(`${taken.map((x) => `${name(x)} is with ${name(partner(x))}`).join(', and ')}. Pair ${name(a)} with ${name(b)} instead?`)) return
+    bonds.pair(a, b)
+    onClose()
+  }
+  const select = 'mt-1 block w-full rounded-lg border border-white/15 bg-black/40 px-3 py-2 text-lg text-lichen focus:border-[#f9a8d4]/60 focus:outline-none'
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="Pair two people"
+      onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }} onKeyDown={(e) => { if (e.key === 'Escape') onClose() }}>
+      <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#070c1c] p-6">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-display text-2xl font-bold text-white">♥ Pair two people</h3>
+          <button type="button" onClick={onClose} className="text-2xl leading-none text-lichen/50 hover:text-lichen" aria-label="Close">×</button>
+        </div>
+        <p className="mt-1 italic text-lichen/60">Anyone with anyone: a couple with no children of their own, or two children from the future.</p>
+        <label className="mt-4 block font-display text-sm tracking-wide text-lichen/75">One
+          <select value={a} onChange={(e) => setA(e.target.value)} className={select} autoFocus><option value="">Choose…</option>{options(b)}</select>
+        </label>
+        <label className="mt-3 block font-display text-sm tracking-wide text-lichen/75">And
+          <select value={b} onChange={(e) => setB(e.target.value)} className={select}><option value="">Choose…</option>{options(a)}</select>
+        </label>
+        <button type="button" disabled={!a || !b} onClick={pair}
+          className="mt-5 w-full rounded-full border border-[#f9a8d4]/50 bg-[#f9a8d4]/15 px-4 py-2 font-display tracking-wide text-[#f9a8d4] transition hover:bg-[#f9a8d4]/25 disabled:opacity-40">Pair them</button>
       </div>
     </div>
   )
