@@ -77,6 +77,7 @@ const PORTRAIT_FILES = {
   "yenfay": "8/83/Small_portrait_yen%27fay_fe13.png",
 }
 export const portraitUrl = (id, variant) => {
+  if (id === 'robin' && variant === 'ale') return '/portraits/ale.png' // Ale's own portrait (in the Grove)
   const file = PORTRAIT_FILES[variant ? id + ':' + variant : id]
   return file ? 'https://cdn.fireemblemwiki.org/' + file : null
 }

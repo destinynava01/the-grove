@@ -6,6 +6,7 @@
 
 // Each first-generation character's hair color, sampled from their portrait (a few hats and helmets set by hand)
 export const HAIR = {
+  "robin:ale": "#616a49", // Ale's own green
   "chrom": "#4a4a63", "lissa": "#a4907e", "frederick": "#573f33", "sully": "#7d3c34", "virion": "#6a747c",
   "stahl": "#57493b", "vaike": "#d5c6a0", "miriel": "#b0463a", "sumia": "#967b75", "kellam": "#50433a",
   "lonqu": "#4e4138", "ricken": "#a85c3e", "maribelle": "#e3d4b3", "panne": "#524030", "gaius": "#aa6244",

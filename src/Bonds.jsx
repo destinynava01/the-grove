@@ -26,12 +26,14 @@ export function Bonds({ session, story, avatar, start }) {
     try { localStorage.setItem(VARIANTS, JSON.stringify(next)) } catch { /* storage blocked */ }
     return next
   })
-  const basePortrait = (id) => (PORTRAIT_CHOICE.includes(id) ? (variants[id] ? portraitUrl(id, variants[id]) : null) : portraitUrl(id))
+  // Ale's own portrait is Robin's unless another is picked ('None' is an explicit null)
+  const variantOf = (id) => (id === 'robin' && variants.robin === undefined ? 'ale' : variants[id])
+  const basePortrait = (id) => (PORTRAIT_CHOICE.includes(id) ? (variantOf(id) ? portraitUrl(id, variantOf(id)) : null) : portraitUrl(id))
   // A child's hair takes the color of their chosen parent (the one the game doesn't fix)
   const hairOf = (id) => {
     const child = CHILD_HAIR[PORTRAIT_CHOICE.includes(id) ? `${id}:${variants[id]}` : id]
     const other = child && partner(BY_ID[id].parent)
-    const hex = other && (other === 'robin' ? (variants.robin ? HAIR[`robin:${variants.robin}`] : null) : HAIR[other])
+    const hex = other && (other === 'robin' ? (variantOf('robin') ? HAIR[`robin:${variantOf('robin')}`] : null) : HAIR[other])
     return hex ? { mask: child.mask, tables: tintTables(hex, child.mid), key: `${id}-${other}` } : null
   }
   const portrait = Object.assign((id) => basePortrait(id), { hair: hairOf })
@@ -90,7 +92,7 @@ export function Bonds({ session, story, avatar, start }) {
         })}
       </div>
 
-      {chosen && <Person id={chosen} name={name} partner={partner} bonds={bonds} onPick={setChosen} onClose={() => setChosen(null)} portrait={portrait} variant={variants[chosen] ?? null} setVariant={setVariant} />}
+      {chosen && <Person id={chosen} name={name} partner={partner} bonds={bonds} onPick={setChosen} onClose={() => setChosen(null)} portrait={portrait} variant={variantOf(chosen) ?? null} setVariant={setVariant} avatar={avatar} />}
       {pairing && <PairTwo name={name} partner={partner} bonds={bonds} onClose={() => setPairing(false)} />}
     </section>
   )
@@ -214,7 +216,7 @@ function Empty({ x, y, onPick }) {
 }
 
 // Someone up close: who they're with, who their parents or children are, and a way to their wiki profile
-function Person({ id, name, partner, bonds, onPick, onClose, portrait, variant, setVariant }) {
+function Person({ id, name, partner, bonds, onPick, onClose, portrait, variant, setVariant, avatar }) {
   const c = BY_ID[id]
   const p = partner(id)
   const parents = c.parent ? [c.parent, partner(c.parent)] : null
@@ -243,7 +245,7 @@ function Person({ id, name, partner, bonds, onPick, onClose, portrait, variant, 
         {PORTRAIT_CHOICE.includes(id) && (
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-lichen/75">
             <span className="font-display tracking-wide">Portrait</span>
-            {[['m', 'Male'], ['f', 'Female'], [null, 'None']].map(([v, label]) => (
+            {[...(id === 'robin' ? [['ale', avatar]] : []), ['m', 'Male'], ['f', 'Female'], [null, 'None']].map(([v, label]) => (
               <button key={label} type="button" onClick={() => setVariant(id, v)}
                 className={`rounded-full border px-3 py-1 ${variant === v ? 'border-[#f9a8d4]/60 bg-[#f9a8d4]/15 text-white' : 'border-white/15 hover:border-white/40'}`}>{label}</button>
             ))}
