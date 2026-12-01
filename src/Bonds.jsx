@@ -29,7 +29,7 @@ export function Bonds({ session, story, avatar, start }) {
   const basePortrait = (id) => (PORTRAIT_CHOICE.includes(id) ? (variants[id] ? portraitUrl(id, variants[id]) : null) : portraitUrl(id))
   // A child's hair takes the color of their chosen parent (the one the game doesn't fix)
   const hairOf = (id) => {
-    const child = CHILD_HAIR[id]
+    const child = CHILD_HAIR[PORTRAIT_CHOICE.includes(id) ? `${id}:${variants[id]}` : id]
     const other = child && partner(BY_ID[id].parent)
     const hex = other && (other === 'robin' ? (variants.robin ? HAIR[`robin:${variants.robin}`] : null) : HAIR[other])
     return hex ? { mask: child.mask, tables: tintTables(hex, child.mid), key: `${id}-${other}` } : null

@@ -19,6 +19,8 @@ export const HAIR = {
 // Children who can take a parent's hair: their silhouette, and the middle brightness of their own hair (0..1)
 export const CHILD_HAIR = {
   kjelle: { mask: '/hair/kjelle.png', mid: 0.2 },
+  // Morgan's hair comes from Robin's partner; each of Morgan's portraits has its own silhouette ('morgan:m', 'morgan:f')
+  'morgan:m': { mask: '/hair/morgan_m.png', mid: 0.226 },
 }
 
 // The tint for one child and one parent's hair color: for each channel, a table from the hair's brightness to the
