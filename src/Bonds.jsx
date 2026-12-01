@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CAST, PORTRAIT_CHOICE, portraitUrl, wikiUrl } from './awakening'
 import { useBonds } from './storyStore'
+import { CHILD_HAIR, HAIR, tintTables } from './hair'
 
 // Robin's and Morgan's portraits are a choice (male or female); nothing is shown for them until it's made
 const VARIANTS = 'grove-portrait-variants'
@@ -25,7 +26,15 @@ export function Bonds({ session, story, avatar, start }) {
     try { localStorage.setItem(VARIANTS, JSON.stringify(next)) } catch { /* storage blocked */ }
     return next
   })
-  const portrait = (id) => (PORTRAIT_CHOICE.includes(id) ? (variants[id] ? portraitUrl(id, variants[id]) : null) : portraitUrl(id))
+  const basePortrait = (id) => (PORTRAIT_CHOICE.includes(id) ? (variants[id] ? portraitUrl(id, variants[id]) : null) : portraitUrl(id))
+  // A child's hair takes the color of their chosen parent (the one the game doesn't fix)
+  const hairOf = (id) => {
+    const child = CHILD_HAIR[id]
+    const other = child && partner(BY_ID[id].parent)
+    const hex = other && (other === 'robin' ? (variants.robin ? HAIR[`robin:${variants.robin}`] : null) : HAIR[other])
+    return hex ? { mask: child.mask, tables: tintTables(hex, child.mid), key: `${id}-${other}` } : null
+  }
+  const portrait = Object.assign((id) => basePortrait(id), { hair: hairOf })
   const name = (id) => (id === 'robin' ? avatar : BY_ID[id]?.name ?? id)
   const partner = (id) => bonds.pairs.find((p) => p.includes(id))?.find((x) => x !== id) ?? null
   // Two children from the future paired with each other get a card of their own
@@ -154,13 +163,43 @@ function Node({ id, x, y, name, onPick, small, star, note, portrait }) {
       {src && !broken ? (
         <>
           <clipPath id={clip}><circle cx={x} cy={y} r={r - 1} /></clipPath>
-          <image href={src} x={x - r} y={y - r} width={r * 2} height={r * 2} clipPath={`url(#${clip})`} preserveAspectRatio="xMidYMin slice" onError={() => setBroken(true)} />
+          <g clipPath={`url(#${clip})`}>
+            <PortraitLayers src={src} hair={portrait.hair?.(id)} x={x - r} y={y - r} size={r * 2} onError={() => setBroken(true)} />
+          </g>
         </>
       ) : <text x={x} y={y + 5} textAnchor="middle" fontSize={small ? 13 : 15} fontWeight="700" fill="#fff" className="font-display">{initials(label)}</text>}
       <circle cx={x} cy={y} r={r} fill="none" stroke={star ? '#fde68a' : `hsl(${h} 70% 70%)`} strokeWidth="2" />
       <text x={x} y={y + r + 17} textAnchor="middle" fontSize="15" fill="#d8f3dc">{label}</text>
       {note && <text x={x} y={y + r + 33} textAnchor="middle" fontSize="12" fill="#f9a8d4" opacity="0.85">{note}</text>}
     </g>
+  )
+}
+
+// A portrait, and when a child takes a parent's hair, a re-tinted copy laid over it, cut to the hair's silhouette
+function PortraitLayers({ src, hair, x, y, size, onError }) {
+  const tag = hair ? `${hair.key}-${Math.round(x)}-${Math.round(y)}-${size}` : ''
+  return (
+    <>
+      <image href={src} x={x} y={y} width={size} height={size} preserveAspectRatio="xMidYMin slice" onError={onError} />
+      {hair && (
+        <>
+          <mask id={`hm-${tag}`} maskUnits="userSpaceOnUse" x={x} y={y} width={size} height={size}>
+            <image href={hair.mask} x={x} y={y} width={size} height={size} preserveAspectRatio="xMidYMin slice" />
+          </mask>
+          <filter id={`hf-${tag}`} colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues={hair.tables[0]} />
+              <feFuncG type="table" tableValues={hair.tables[1]} />
+              <feFuncB type="table" tableValues={hair.tables[2]} />
+            </feComponentTransfer>
+          </filter>
+          <g mask={`url(#hm-${tag})`}>
+            <image href={src} x={x} y={y} width={size} height={size} preserveAspectRatio="xMidYMin slice" filter={`url(#hf-${tag})`} />
+          </g>
+        </>
+      )}
+    </>
   )
 }
 
@@ -190,7 +229,11 @@ function Person({ id, name, partner, bonds, onPick, onClose, portrait, variant, 
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }} onKeyDown={(e) => { if (e.key === 'Escape') onClose() }}>
       <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#070c1c] p-6">
         <div className="flex items-start justify-between gap-3">
-          {portrait(id) && <img src={portrait(id)} alt="" className="h-20 w-20 shrink-0 rounded-xl border border-white/15 bg-black/30 object-cover object-top" />}
+          {portrait(id) && (
+            <svg viewBox="0 0 128 128" className="h-20 w-20 shrink-0 rounded-xl border border-white/15 bg-black/30" aria-hidden="true">
+              <PortraitLayers src={portrait(id)} hair={portrait.hair?.(id)} x={0} y={0} size={128} />
+            </svg>
+          )}
           <div className="min-w-0 flex-1">
             <h3 className="font-display text-2xl font-bold text-white">{name(id)}</h3>
             <p className="italic text-lichen/60">{c.gen === 2 ? 'A child from the future' : id === 'robin' ? 'The tactician (Robin, in the game)' : 'Of this time'}</p>
