@@ -104,6 +104,7 @@ export function loadScript(page) {
 // Wiki markup to plain text: links to their words, templates and tags dropped
 const plain = (s) => s
   .replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1')
+  .replace(/\{\{\s*(?:h|hover|hl)\s*\|([^|{}]*)\|([^|{}]*)[^{}]*\}\}/gi, (_, shown, real) => (shown.trim() === real.trim() ? shown : `${shown.trim()} (${real.trim()})`)) // a hidden name: ??? (Owain)
   .replace(/\{\{[^{}]*\}\}/g, '')
   .replace(/<br\s*\/?>/gi, '')
   .replace(/<\/?[a-z][a-z0-9]*(\s[^<>]*)?\/?>/gi, '') // HTML tags, not the script's <him/her>
@@ -116,8 +117,18 @@ export function parseScript(text) {
   const sections = []
   let current = { level: 2, title: 'Start', key: 'start', lines: [] }
   const path = []
+  const choices = {} // a {{Tab}} box splits the script on a choice: tab1=Yes, content1=what follows
   for (const raw of text.split('\n')) {
-    const line = raw.trim()
+    let line = raw.trim()
+    // Boxes spread over several lines ({{Tab, {{Image, {{ChapterNav ... }}): skip their frame, keep any dialogue
+    if ((line.startsWith('{{') && !line.includes('}}')) || line === '}}') continue
+    const tab = line.match(/^\|\s*tab(\d+)\s*=\s*(.*)$/)
+    if (tab) { choices[tab[1]] = plain(tab[2]); continue }
+    const branch = line.match(/^\|\s*content(\d+)\s*=\s*(.*)$/)
+    if (branch) {
+      current.lines.push({ note: `If you choose "${choices[branch[1]] ?? branch[1]}":`, choice: true })
+      line = branch[2].trim()
+    }
     const head = line.match(/^(={2,5})\s*(.*?)\s*\1$/)
     if (head) {
       if (current.lines.length || current.key !== 'start') sections.push(current)
@@ -141,6 +152,7 @@ export function parseScript(text) {
 
 // The script speaks of "Robin" and "<him/her>"; this lets it speak of Ale instead (or just reads "him/her")
 export function asAvatar(text, name) {
+  if (typeof text !== 'string') return ''
   if (!name) return text.replace(/<([^<>\s]+\/[^<>\s]+)>/g, '$1')
   return text
     .replace(/\bRobin\b/g, name)

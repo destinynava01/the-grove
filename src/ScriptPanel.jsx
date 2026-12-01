@@ -101,9 +101,9 @@ function Lines({ lines, text }) {
   if (!lines.length) return null
   return (
     <div className="mt-1 space-y-1.5 text-base leading-snug">
-      {lines.map((l, i) => (l.who
-        ? <p key={i}><span className="font-bold text-ember/90">{text(l.who)}:</span> <span className="text-lichen/85">{text(l.says)}</span></p>
-        : <p key={i} className="italic text-lichen/50">{text(l.note)}</p>))}
+      {lines.map((l, i) => ('who' in l
+        ? <p key={i}><span className="font-bold text-ember/90">{text(l.who) || '???'}:</span> <span className="text-lichen/85">{text(l.says)}</span></p>
+        : <p key={i} className={l.choice ? 'pt-2 font-display text-sm font-bold tracking-wide text-sky-200/85' : 'italic text-lichen/50'}>{text(l.note)}</p>))}
     </div>
   )
 }
