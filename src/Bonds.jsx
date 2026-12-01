@@ -33,7 +33,8 @@ export function Bonds({ session, story, avatar, start }) {
   const hairOf = (id) => {
     const child = CHILD_HAIR[PORTRAIT_CHOICE.includes(id) ? `${id}:${variants[id]}` : id]
     const other = child && partner(BY_ID[id].parent)
-    const hex = other && (other === 'robin' ? (variantOf('robin') ? HAIR[`robin:${variantOf('robin')}`] : null) : HAIR[other])
+    const own = other === 'robin' ? (variantOf('robin') ? HAIR[`robin:${variantOf('robin')}`] : null) : HAIR[other]
+    const hex = other && (child.colors?.[other] ?? own)
     return hex ? { mask: child.mask, tables: tintTables(hex, child.mid), key: `${id}-${other}` } : null
   }
   const portrait = Object.assign((id) => basePortrait(id), { hair: hairOf })
