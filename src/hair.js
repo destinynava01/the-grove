@@ -24,7 +24,8 @@ export const CHILD_HAIR = {
   // blond (#877660), Frederick's Laurent a very dark brown (#2f211e),
   // Virion's Inigo a slate gray (#666f74), Vaike's Severa an ash blond (#918064, from a dimmed screenshot, brightened
   // by how much darker Vaike's own hair was in the same shot), Gaius's Cynthia a ginger (#9d5e43),
-  // Kellam's Gerome a dark charcoal (#3a3831), Lon'qu's Yarne a near-black brown (#2c231e, measured against his own portrait)
+  // Kellam's Gerome a dark charcoal (#3a3831), Lon'qu's Yarne a near-black brown (#2c231e, measured against his own portrait),
+  // Ricken's Brady a reddish brown (#774a42), Henry's Noire a light ash brown (#9b8f86), Gregor's Nah an auburn (#88584c)
   kjelle: { mask: '/hair/kjelle.png', mid: 0.2, colors: { stahl: '#625a4c' } },
   owain: { mask: '/hair/owain.png', mid: 0.571, colors: { libra: '#88755c' } }, // from whoever Lissa marries
   // Laurent's hat hides most of his hair: his silhouette is only the strands beside his face
@@ -36,6 +37,10 @@ export const CHILD_HAIR = {
   // Yarne's silhouette leaves his pink streak, his arm and the fur collar below his jaw (only his two long strands go
   // down past it)
   yarne: { mask: '/hair/yarne.png', mid: 0.18, colors: { lonqu: '#271f1a' } }, // from whoever Panne marries
+  brady: { mask: '/hair/brady.png', mid: 0.347, colors: { ricken: '#633a32' } }, // from whoever Maribelle marries
+  // Noire's silhouette leaves her feather, headband, bow and glove; Nah's leaves the gem brooch between her braids
+  noire: { mask: '/hair/noire.png', mid: 0.204, colors: { henry: '#a5978e' } }, // from whoever Tharja marries
+  nah: { mask: '/hair/nah.png', mid: 0.604, colors: { gregor: '#935d4e' } }, // from whoever Nowi marries
   // Morgan's hair comes from Robin's partner; each of Morgan's portraits has its own silhouette ('morgan:m', 'morgan:f')
   'morgan:m': { mask: '/hair/morgan_m.png', mid: 0.226 },
 }
