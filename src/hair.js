@@ -34,9 +34,8 @@ export const CHILD_HAIR = {
   severa: { mask: '/hair/severa.png', mid: 0.273, colors: { vaike: '#917c5a' } }, // from whoever Cordelia marries
   cynthia: { mask: '/hair/cynthia.png', mid: 0.35, colors: { gaius: '#a05637' } }, // from whoever Sumia marries
   gerome: { mask: '/hair/gerome.png', mid: 0.283, colors: { kellam: '#26241f' } }, // from whoever Cherche marries
-  // Yarne's silhouette leaves his pink streak, his arm and the fur collar below his jaw (only his two long strands go
-  // down past it)
-  yarne: { mask: '/hair/yarne.png', mid: 0.18, colors: { lonqu: '#271f1a' } }, // from whoever Panne marries
+  // Yarne's fur is the same color as his hair, so his silhouette covers both; it leaves his face, pink streak and arm
+  yarne: { mask: '/hair/yarne.png', mid: 0.181, colors: { lonqu: '#261e1a' } }, // from whoever Panne marries
   brady: { mask: '/hair/brady.png', mid: 0.347, colors: { ricken: '#633a32' } }, // from whoever Maribelle marries
   // Noire's silhouette leaves her feather, headband, bow and glove; Nah's leaves the gem brooch between her braids
   noire: { mask: '/hair/noire.png', mid: 0.204, colors: { henry: '#a5978e' } }, // from whoever Tharja marries
