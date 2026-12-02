@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { CAST, PORTRAIT_CHOICE, portraitUrl, wikiUrl } from './awakening'
-import { useBonds } from './storyStore'
 import { CHILD_HAIR, HAIR, tintTables } from './hair'
 
 // Robin's and Morgan's portraits are a choice (male or female); nothing is shown for them until it's made
@@ -16,8 +15,8 @@ const kidsOf = (id) => CAST.filter((c) => c.parent === id)
 const hue = (id) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 360; return h }
 const initials = (name) => name.replace(/[^A-Za-z ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()
 
-export function Bonds({ session, story, avatar, start }) {
-  const bonds = useBonds(session, story, start)
+// bonds: the story's pairings (useBonds), shared with the script panel so it knows which versions are mine
+export function Bonds({ bonds, avatar }) {
   const [chosen, setChosen] = useState(null)
   const [pairing, setPairing] = useState(false)
   const [variants, setVariants] = useState(readVariants)

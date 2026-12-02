@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Bonds } from './Bonds'
 import { Sealed } from './Notes'
 import { ScriptPanel } from './ScriptPanel'
-import { useStory } from './storyStore'
+import { useBonds, useStory } from './storyStore'
 
 // A writing desk in the Starfall Well: a retelling of Fire Emblem Awakening as Ale lived it. Chapters either follow
 // the game ('canon', with my own take on the dialogue) or are scenes of my own in the gaps between ('extra').
@@ -25,7 +25,17 @@ const words = (text) => (text.trim() ? text.trim().split(/\s+/).length : 0)
 const recall = (key) => { try { return localStorage.getItem(`grove-story-${key}`) } catch { return null } }
 const remember = (key, value) => { try { localStorage.setItem(`grove-story-${key}`, value) } catch { /* storage blocked */ } }
 
+// What the script needs to know about my story: who is paired with whom, and which Robin (from the portrait picked in
+// the bonds: Ale's own and the female one are female Robin, 'm' the male one)
+function storyWorld(pairs) {
+  let robin
+  try { robin = JSON.parse(localStorage.getItem('grove-portrait-variants') || '{}').robin } catch { robin = undefined }
+  return { partner: (x) => pairs.find((p) => p.includes(x))?.find((y) => y !== x) ?? null, female: robin !== 'm' }
+}
+
 export function StoryPage({ session }) {
+  const bonds = useBonds(session, STORY.id, STORY.bonds)
+  const world = storyWorld(bonds.pairs)
   const api = useStory(session, STORY.id)
   const [picked, setPicked] = useState(() => recall('chapter'))
   const [reading, setReading] = useState(false)
@@ -67,7 +77,7 @@ export function StoryPage({ session }) {
                   className={`rounded-full px-4 py-1.5 font-display text-sm tracking-wide transition ${tab === t ? 'bg-ember text-[#1a1404]' : 'text-lichen/70 hover:text-white'}`}>{label}</button>
               ))}
             </div>
-            {tab === 'bonds' ? <Bonds session={session} story={STORY.id} avatar={STORY.avatar} start={STORY.bonds} /> : (<>
+            {tab === 'bonds' ? <Bonds bonds={bonds} avatar={STORY.avatar} /> : (<>
             {api.error && <p className="mt-6 rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{api.error}</p>}
             {chapters.length === 0 ? <Beginning onAdd={add} /> : (
               <div className={`mt-6 grid grid-cols-1 gap-6 ${side ? 'lg:grid-cols-2' : 'lg:grid-cols-[17rem_1fr]'}`}>
@@ -106,7 +116,7 @@ export function StoryPage({ session }) {
                   ? <Reading chapter={current} number={index + 1} prev={chapters[index - 1]} next={chapters[index + 1]} onPick={pick} onWrite={() => setReading(false)} />
                   : <Desk key={current.id} chapter={current} number={index + 1} api={api} first={index === 0} last={index === chapters.length - 1}
                       scriptOpen={scriptOpen} onScript={() => showScript(!scriptOpen)} onRead={() => setReading(true)} onRemove={() => remove(current)} />)}
-                {side && <ScriptPanel chapter={current} api={api} avatar={STORY.avatar} onClose={() => showScript(false)} />}
+                {side && <ScriptPanel chapter={current} api={api} avatar={STORY.avatar} world={world} onClose={() => showScript(false)} />}
               </div>
             )}
             </>)}

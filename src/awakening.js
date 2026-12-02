@@ -28,6 +28,12 @@ export const CHAPTERS = [
     ['19: Irreconcilable Paths', 'Irreconcilable Paths'], ['20: A Hard Miracle', 'A Hard Miracle'], ['21: Ghost of a Blade', 'Ghost of a Blade'],
     ['22: The Wellspring of Truth', 'The Wellspring of Truth'], ['23: The Radiant Hero', 'The Radiant Hero (Awakening)'],
   ]],
+  ['DLC (Xenologues)', [
+    'Champions of Yore 1', 'Champions of Yore 2', 'Champions of Yore 3', 'The Golden Gaffe', 'EXPonential Growth', 'Infinite Regalia',
+    'Lost Bloodlines 1', 'Lost Bloodlines 2', 'Lost Bloodlines 3', 'Smash Brethren 1', 'Smash Brethren 2', 'Smash Brethren 3',
+    'Rogues & Redeemers 1', 'Rogues & Redeemers 2', 'Rogues & Redeemers 3', 'Death\'s Embrace', 'Five-Anna Firefight', 'Roster Rescue',
+    'Harvest Scramble', 'Summer Scramble', 'Hot-Spring Scramble', 'The Future Past 1', 'The Future Past 2', 'The Future Past 3', 'Apotheosis',
+  ].map((p) => [p, p])],
 ]
 export const chapterLabel = (page) => CHAPTERS.flatMap(([, list]) => list).find(([, p]) => p === page)?.[0] ?? page
 
@@ -86,10 +92,22 @@ export const PORTRAIT_CHOICE = ['robin', 'morgan']
 
 // ---- Scripts ----
 
+// Support conversations: each character's page holds all of theirs, one section per partner and one per rank.
+// Robin and Morgan have one page per version.
+const SUPPORT_PAGE = { tiki: 'Tiki/Supports (Awakening)' }
+CHAPTERS.push(['Support conversations', [
+  ['Robin (female)', 'Robin/Supports (female)'], ['Robin (male)', 'Robin/Supports (male)'],
+  ...CAST.filter((c) => c.id !== 'robin' && c.id !== 'morgan').map((c) => [c.name, SUPPORT_PAGE[c.id] ?? `${c.wiki}/Supports`]),
+  ['Morgan (male)', 'Morgan/Supports (male)'], ['Morgan (female)', 'Morgan/Supports (female)'],
+].map(([label, p]) => [`Supports: ${label}`, p])])
+
+// The wiki page holding a pick's text: a chapter's is its /Script page; a support page is already the page itself
+export const textPage = (page) => (page.includes('/') ? page : `${page}/Script`)
+
 const cache = new Map()
 export function loadScript(page) {
   if (!cache.has(page)) {
-    const q = new URLSearchParams({ action: 'parse', page: `${page}/Script`, prop: 'wikitext', format: 'json', origin: '*' })
+    const q = new URLSearchParams({ action: 'parse', page: textPage(page), prop: 'wikitext', format: 'json', origin: '*' })
     cache.set(page, fetch(`${API}?${q}`).then((r) => {
       if (!r.ok) throw new Error(`The wiki answered ${r.status}`)
       return r.json()
@@ -139,7 +157,7 @@ export function parseScript(text) {
       continue
     }
     if (!line || line.startsWith('{|') || line.startsWith('|') || line.startsWith('[[Category') || line.startsWith('__')) continue
-    const said = line.match(/^'''([^']+?):?'''\s*:?\s*(.*)$/)
+    const said = line.match(/^'''(.+?):?'''\s*:?\s*(.*)$/) // names can have an apostrophe: Lon'qu, Say'ri
     if (said) current.lines.push({ who: plain(said[1]).replace(/:$/, ''), says: plain(said[2]) })
     else {
       const t = plain(line)
@@ -159,4 +177,70 @@ export function asAvatar(text, name) {
     .replace(/<he\/she>/gi, 'they').replace(/<him\/her>/gi, 'them').replace(/<his\/her>/gi, 'their').replace(/<his\/hers>/gi, 'theirs')
     .replace(/<himself\/herself>/gi, 'themself').replace(/<man\/woman>/gi, 'person').replace(/<boy\/girl>/gi, 'kid')
     .replace(/<[^<>/]+\/[^<>]+>/g, (m) => m.slice(1, -1))
+}
+
+// ---- Which version is mine ----
+// Scripts hold every version of a scene: Chrom's proposal to each possible wife, Lucina meeting each possible mother,
+// "If Robin is Lucina's mother (female only)", "Chrom talks to Kjelle if he is her father"... Given my bonds and
+// Robin's version, this works out which of them happen in my story. Each section gets true (mine), false (not mine)
+// or null (depends on something else, like who survived: always shown).
+const CHROMS_WIVES = ['robin', 'sully', 'sumia', 'maribelle', 'olivia'] // otherwise he marries a village maiden
+
+export function versions(sections, { partner, female }) {
+  const chromsWife = partner('chrom')
+  const rule = (title, parentTitle) => {
+    const t = title.toLowerCase()
+    const pt = (parentTitle ?? '').toLowerCase()
+    let ok = null
+    const and = (v) => { if (ok !== false) ok = v }
+    if (/\(female only\)/.test(t)) and(female)
+    if (/\(male only\)/.test(t)) and(!female)
+    if (/^robin \(f\)/.test(t)) and(female)
+    if (/^robin \(m\)/.test(t)) and(!female)
+    if (/^morgan \(m\)/.test(t)) and(female) // Morgan is the other version from Robin
+    if (/^morgan \(f\)/.test(t)) and(!female)
+    if (/case of male morgan/.test(t)) and(female)
+    if (/lucina married robin/.test(t)) and(partner('lucina') === 'robin')
+    if (/robin is lucina's mother/.test(t)) and(partner('robin') === 'chrom')
+    const father = t.match(/if (?:chrom|he) is (not )?(?:([a-z']+)'s|her|his) father/)
+    if (father) {
+      const child = CAST.find((c) => c.id === id(father[2] ?? t.match(/talks to ([a-z']+)/)?.[1] ?? ''))
+      if (child?.parent) and((partner(child.parent) === 'chrom') !== Boolean(father[1]))
+    }
+    // A scene told once per wife or mother of Lucina: the one for Chrom's actual wife
+    if (/chrom's (proposal|wife)|her mother|lucina's mother/.test(pt) && !/regardless/.test(t)) {
+      const who = id(title.replace(/\(.*?\)/g, ''))
+      if (who === 'maiden') and(!CHROMS_WIVES.includes(chromsWife))
+      else if (CAST.some((c) => c.id === who)) and(who === chromsWife)
+    }
+    return ok
+  }
+  const byKey = new Map(sections.map((s) => [s.key, s]))
+  const parentKey = (key) => key.split(' › ').slice(0, -1).join(' › ')
+  const own = new Map(sections.map((s) => [s.key, rule(s.title, byKey.get(parentKey(s.key))?.title)]))
+  // "Normal": the version for when none of its siblings' conditions hold
+  for (const s of sections) {
+    if (!/^(normal|default|otherwise)$/i.test(s.title)) continue
+    const siblings = sections.filter((o) => o !== s && o.level === s.level && parentKey(o.key) === parentKey(s.key))
+    if (siblings.some((o) => own.get(o.key) !== null)) own.set(s.key, !siblings.some((o) => own.get(o.key) === true))
+  }
+  // Inside a version that isn't mine, nothing is mine
+  const result = new Map()
+  for (const s of sections) {
+    let v = own.get(s.key)
+    for (let k = parentKey(s.key); k; k = parentKey(k)) if (own.get(k) === false) v = false
+    result.set(s.key, v)
+  }
+  return result
+}
+
+// Lines said by one of several possible people (the Endgame's words from Robin's spouse and children): only the ones
+// who are really there. Gives back the lines to show, or null when the section isn't that kind.
+export function onlyPresent(section, { partner }) {
+  if (section.title === 'Spouse') return section.lines.filter((l) => !l.who || id(l.who) === partner('robin'))
+  if (section.title === 'Children') {
+    const kids = CAST.filter((c) => c.parent === 'robin' || (c.parent && c.parent === partner('robin'))).map((c) => c.id)
+    return section.lines.filter((l) => !l.who || kids.includes(id(l.who)))
+  }
+  return null
 }
