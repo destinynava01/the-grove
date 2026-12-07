@@ -22,12 +22,12 @@ export const NEW_GAMES = [
   ['June 24', 'Three Hopes (2022)'], ['July 26', 'Three Houses (2019)'], ['September 28', 'Warriors (2017)'],
   ['February 2', 'Heroes (2017)'], ['June 25', 'Fates (2015)'],
 ]
-// The ones already chosen for my own children, by name; anyone else takes the next unused game. Each has a roster
-// description in the game's manner: two short lines.
+// The ones already chosen for my own children, by name; anyone else takes the next unused game. Each has a barracks
+// roster entry in the game's manner: who they are, then a "The most…" (the birthday is added after it, as for everyone)
 const CHOSEN = {
-  orso: ['Fighter', 'January 20', 'A towering Feroxi warrior\nwho will wager on anything.'],
-  corvina: ['Dark Mage', 'July 26', 'A sly dark mage who can\'t\nresist a chance to show off.'],
-  "fay'lin": ['Myrmidon', 'September 17', 'A carefree swordswoman\nwith a farm girl\'s heart.'],
+  orso: ['Fighter', 'January 20', 'Flavia\'s future son, a towering Feroxi warrior with his father\'s build and his mother\'s grin. He will wager on anything, win or lose, and laughs loudest either way. The most likely to bet the army\'s rations.'],
+  corvina: ['Dark Mage', 'July 26', 'Aversa\'s future daughter, a sly mage with a flair for the dramatic. She delights in outdoing Morgan at anything, from tactics to teatime, and never lets a win go unmentioned. The quickest to say "I told you so."'],
+  "fay'lin": ['Myrmidon', 'September 17', 'Say\'ri\'s future daughter, a cheerful swordswoman who would sooner skip stones than stand on ceremony. She has her mother\'s blade, but her father\'s easy smile and country ways. The most at home in a pigpen.'],
 }
 // The children of my own planned for Ale's Awakening, and the parent each is fixed to (the other is whoever that one marries)
 export const PLANNED = [['Orso', 'flavia'], ['Corvina', 'aversa'], ["Fay'lin", 'sayri']]
@@ -46,31 +46,52 @@ export function profileOf(c, { originals = [], roster = {} } = {}) {
     }
   }
   const mine = roster[c.id] ?? {}
-  // blurb: the roster description I've written, or my child's; null means the game's, read from the wiki
+  // blurb: the roster entry I've written, or my child's; null means the game's, read from the wiki
   return { cls: mine.cls ?? base?.[0] ?? '', birthday: mine.birthday ?? base?.[1] ?? '', about: mine.about ?? '', blurb: mine.blurb ?? base?.[2] ?? null }
 }
 
-// The game's roster description of a character ("An enigmatic knight with / a love for training."), read live from
-// the flavor text on their Fire Emblem Wiki page, like the scripts: none of it is kept here
-const API = 'https://fireemblemwiki.org/w/api.php'
-const blurbs = new Map()
-export function loadBlurb(page) {
-  if (!blurbs.has(page)) {
-    const q = new URLSearchParams({ action: 'parse', page, prop: 'wikitext', format: 'json', origin: '*', redirects: '1' })
-    blurbs.set(page, fetch(`${API}?${q}`).then((r) => r.json()).then((d) => readBlurb(d.parse?.wikitext?.['*'] ?? ''))
-      .catch(() => { blurbs.delete(page); return null }))
+// The game's barracks roster entries ("Chrom's future daughter, a kind and just princess… The least likely to get a
+// joke."), read live from the Serenes Forest wiki's transcript, like the scripts: none of it is kept here. The
+// "Born on…" each ends with is left off; the page adds the birthday from the profile, so it follows any change.
+const SF = 'https://wiki.serenesforest.net/api.php'
+const squash = (s) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z]/g, '')
+let entries = null
+function loadEntries() {
+  if (!entries) {
+    const q = new URLSearchParams({ action: 'parse', page: 'Barracks Roster (Awakening)', prop: 'wikitext', format: 'json', origin: '*' })
+    entries = fetch(`${SF}?${q}`).then((r) => r.json()).then((d) => readEntries(d.parse?.wikitext?.['*'] ?? ''))
+      .catch(() => { entries = null; return new Map() })
   }
-  return blurbs.get(page)
+  return entries
 }
-export function readBlurb(wikitext) {
-  for (const cell of wikitext.split('{{DescriptionCell').slice(1)) {
-    const game = cell.match(/\|\s*game\s*=([^\n]*)/)?.[1] ?? ''
-    const text = cell.match(/\|\s*english\s*=([^\n]*)/)?.[1]
-    if (/Awakening|FE13/.test(game) && text) {
-      return text.replace(/<br\s*\/?>/gi, '\n').replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1').replace(/'''?|\{\{[^}]*\}\}/g, '').trim()
-    }
+export function readEntries(wikitext) {
+  const out = new Map()
+  for (const row of wikitext.split(/\n\|-/)) {
+    const cells = row.split('\n').filter((l) => l.startsWith('|') && !l.startsWith('|}') && !l.startsWith('{|'))
+    const who = row.match(/'''(.+?)'''/)?.[1]
+    if (!who || cells.length < 3) continue
+    const text = cells.at(-1).slice(1).replace(/\s*Born(?: on)?\s+[^.]*\.?\s*$/, '').trim()
+    out.set(squash(who), text)
   }
-  return null
+  return out
+}
+export const loadEntry = (id) => loadEntries().then((m) => m.get(squash(id)) ?? null)
+
+// Robin's and Morgan's entries are written both ways ("his/her", "his mother/her father"): pick one, when known
+const BOTH = new Set(['he', 'his', 'him', 'himself', 'son', 'boy'])
+export function forGender(text, female) {
+  if (female === null || female === undefined) return text
+  return text.replace(/his mother\/her father/g, female ? 'her father' : 'his mother')
+    .replace(/\b([A-Za-z]+)\/([A-Za-z]+)\b/g, (all, a, b) => (BOTH.has(a.toLowerCase()) ? (female ? b : a) : all))
+}
+
+// "May 27" → "May 27th", as the roster writes birthdays
+export function withOrdinal(b) {
+  const m = (b || '').match(/^(\D+?)\s*(\d{1,2})$/)
+  if (!m) return b
+  const n = +m[2]
+  const th = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'
+  return `${m[1]} ${n}${th}`
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
