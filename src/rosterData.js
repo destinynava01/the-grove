@@ -29,7 +29,9 @@ const CHOSEN = {
   corvina: ['Dark Mage', 'July 26', 'A sly dark mage who can\'t\nresist a chance to show off.'],
   "fay'lin": ['Myrmidon', 'September 17', 'A carefree swordswoman\nwith a farm girl\'s heart.'],
 }
-const keyOf = (name) => name.trim().toLowerCase().replace(/[‘’`]/g, "'")
+// The children of my own planned for Ale's Awakening, and the parent each is fixed to (the other is whoever that one marries)
+export const PLANNED = [['Orso', 'flavia'], ['Corvina', 'aversa'], ["Fay'lin", 'sayri']]
+export const keyOf = (name) => name.trim().toLowerCase().replace(/[‘’`]/g, "'")
 
 // A character's profile: the game's (or my defaults for my own children), with anything I've changed on top
 export function profileOf(c, { originals = [], roster = {} } = {}) {

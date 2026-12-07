@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { PORTRAIT_CHOICE, castWith, portraitUrl, wikiUrl } from './awakening'
-import { dayOfYear, loadBlurb, profileOf } from './rosterData'
+import { PLANNED, dayOfYear, keyOf, loadBlurb, profileOf } from './rosterData'
 import { aboutCharacter } from './storyGuide'
 
 // The army's roster, as the game keeps one: everyone's portrait, class and birthday, and a page for each with what the
@@ -38,6 +38,14 @@ export function Roster({ bonds, chapters, avatar }) {
         : sort === 'class' ? profile(a).cls.localeCompare(profile(b).cls) || order.get(a.id) - order.get(b.id)
           : order.get(a.id) - order.get(b.id)))
 
+  // My planned children who haven't been made yet (on the Bonds page or here), made all at once
+  const missing = PLANNED.filter(([n]) => !(tracker.originals ?? []).some((o) => keyOf(o.name) === keyOf(n)))
+  const list = (names) => (names.length < 2 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`)
+  async function addPlanned() {
+    const made = missing.map(([n, parent]) => ({ id: `oc-${crypto.randomUUID().slice(0, 8)}`, name: n, parent, portrait: '' }))
+    await bonds.setTracker({ ...tracker, originals: [...(tracker.originals ?? []), ...made] })
+  }
+
   async function change(id, patch) {
     await bonds.setTracker({ ...tracker, roster: { ...tracker.roster, [id]: { ...tracker.roster[id], ...patch } } })
   }
@@ -56,6 +64,14 @@ export function Roster({ bonds, chapters, avatar }) {
         </label>
       </div>
       {bonds.error && <p className="mt-3 rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{bonds.error}</p>}
+      {missing.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-ember/30 bg-ember/5 px-4 py-3">
+          <p className="text-base text-lichen/80">{list(missing.map(([n]) => n))} {missing.length === 1 ? "isn't" : "aren't"} in the army yet.</p>
+          <button type="button" onClick={addPlanned} className="rounded-full bg-ember/90 px-4 py-1.5 font-display text-sm font-bold tracking-wide text-[#1a1404] hover:bg-ember">
+            Bring {missing.length === 1 ? 'them' : 'them all'} in
+          </button>
+        </div>
+      )}
       {filter === 'mine' && !shown.length && (
         <p className="mt-6 text-lg italic text-lichen/55">No children of your own yet. Add them on the Bonds page ("+ A child of your own") and they'll join the roster.</p>
       )}
