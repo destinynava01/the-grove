@@ -43,8 +43,6 @@ const CHILD_WHEN = {
   owain: 'in Valm', inigo: 'in Valm', brady: 'in Valm', gerome: 'in Valm', cynthia: 'in Valm',
 }
 
-const joinAt = (id) => JOINS[id]?.[0] ?? (CHILD[id] ? CHILD[id][0] : null)
-
 // What the game says about someone, in a line
 export function aboutCharacter(id, name = (x) => BY_ID[x]?.name ?? x) {
   const c = BY_ID[id]
@@ -73,40 +71,63 @@ export function gamePoints(chapters) {
   return points
 }
 
-// A suggestion for a support between two people (paired or not), and anything about it that runs against the game
-export function aboutSupport(a, b, { paired, written, points, name = (x) => BY_ID[x]?.name ?? x }) {
-  const ja = joinAt(a)
-  const jb = joinAt(b)
-  const both = ja === null || jb === null ? null : Math.max(ja, jb)
-  const notes = []
-  const warnings = []
-  if (both !== null) notes.push(both >= CH(25) ? 'Together only after Ch 25: the whole support fits before the Endgame' : `Both in the army from ${short(both)}`)
-  if (paired && BY_ID[a]?.gen === 1 && BY_ID[b]?.gen === 1) {
-    const kids = CAST.filter((c) => c.parent === a || c.parent === b).map((c) => c.id).filter((k) => CHILD[k])
-    if (a === 'chrom' || b === 'chrom') notes.push('S by the end of Ch 11: Chrom marries before the two-year time skip')
-    else if (both !== null && both <= CH(9)) notes.push('Suggested S: in the time skip, between Ch 11 and 12')
-    else if (both !== null && both < CH(25)) notes.push(`Suggested S: after ${short(both)}, before their child arrives`)
-    for (const k of kids) notes.push(`${name(k)} can arrive after ${short(CHILD[k][0])}`)
-    // Chrom's wedding is the one deadline the game holds to
-    const s = written.S && points.get(written.S)
-    if ((a === 'chrom' || b === 'chrom') && s !== undefined && s !== null && s > WEDDING) warnings.push('The S is after Ch 11, but Chrom marries before the time skip')
-  }
-  return { notes, warnings }
+// When someone is in the army: the game's join point, or for a child of my own, once their parents' S is done (and
+// never before Ch 13, when the children start coming back)
+export const joinAt = (id) => JOINS[id]?.[0] ?? (CHILD[id] ? CHILD[id][0] : null)
+export function originalJoin(mother, father) {
+  if (!father) return Math.max(joinAt(mother) ?? 0, CHILDREN_RETURN)
+  const s = suggestTimes(mother, father, { paired: true, top: 'S' }).at(-1)?.at ?? 0
+  return Math.max(s, CHILDREN_RETURN)
 }
 
-// Anything about someone's introduction that runs against the game: a child before Ch 13, or before their parents' S.
-// parentOf finds the fixed parent of a child of my own (the game's children have theirs in the cast).
-export function introWarnings(id, { met, points, order, partner, ranks, pairKey, parentOf, name = (x) => BY_ID[x]?.name ?? x }) {
+const LAST = CH(25) // the last main chapter before the Endgame
+const RANKS = ['C', 'B', 'A', 'S']
+
+// A suggested time for each rank of a support, as a game point (the main chapter it comes after) and a line to show.
+// From when both are in the army; spread to a deadline for a couple (Chrom marries by the end of Ch 11; anyone else
+// together early marries in the time skip; later couples within a few chapters), and a few chapters apart otherwise.
+// joinOf: when someone joins (for children of my own).
+export function suggestTimes(a, b, { paired, top, joinOf = joinAt }) {
+  const ja = joinOf(a)
+  const jb = joinOf(b)
+  if (ja === null || jb === null) return []
+  const ranks = RANKS.slice(0, RANKS.indexOf(top) + 1)
+  const start = Math.min(Math.max(ja, jb, 1), LAST)
+  const couple = paired && ranks.includes('S')
+  const end = !couple ? null : start <= WEDDING ? WEDDING : Math.min(start + 3, LAST)
+  return ranks.map((rank, i) => {
+    const at = end === null ? Math.min(start + 3 * i, LAST) : Math.round(start + ((end - start) * i) / Math.max(ranks.length - 1, 1))
+    let label = at === 1 ? 'end of the Prologue' : at >= LAST ? 'after Ch 25, before the Endgame' : `after ${short(at)}`
+    if (rank === 'S' && at === WEDDING) label = a === 'chrom' || b === 'chrom' ? 'by the end of Ch 11, before the wedding' : 'in the time skip, between Ch 11 and 12'
+    return { rank, at, label }
+  })
+}
+
+// A note on a support between two people: when they're both in the army, and anything the game holds a couple to
+export function aboutSupport(a, b, { paired, joinOf = joinAt, name = (x) => BY_ID[x]?.name ?? x }) {
+  const ja = joinOf(a)
+  const jb = joinOf(b)
+  const both = ja === null || jb === null ? null : Math.max(ja, jb)
+  const notes = []
+  if (both !== null) notes.push(both >= LAST ? 'Together only after Ch 25: the whole support fits before the Endgame' : `Both in the army from ${short(Math.max(both, 1))}`)
+  if (paired && BY_ID[a]?.gen === 1 && BY_ID[b]?.gen === 1) {
+    if (a === 'chrom' || b === 'chrom') notes.push('Chrom marries before the two-year time skip')
+    const kids = CAST.filter((c) => c.parent === a || c.parent === b).map((c) => c.id).filter((k) => CHILD[k])
+    for (const k of kids) notes.push(`${name(k)} can arrive after ${short(CHILD[k][0])}`)
+  }
+  return { notes, warnings: [] }
+}
+
+// Anything about someone's introduction that runs against the game: a child before Ch 13, or before their parents'
+// suggested S. parentOf finds the fixed parent of a child of my own (the game's children have theirs in the cast).
+export function introWarnings(id, { met, points, order, partner, parentOf, name = (x) => BY_ID[x]?.name ?? x }) {
   const mother = CHILD[id] ? BY_ID[id].parent : parentOf?.(id)
   if (!mother || !met || !order.has(met)) return []
   const out = []
   const point = points.get(met)
   if (CHILD[id] && point !== undefined && point < CHILDREN_RETURN) out.push('Before Ch 13, when the children start coming back')
   const father = partner(mother)
-  if (father) {
-    const s = ranks[pairKey(mother, father)]?.S
-    if (!s || !order.has(s)) out.push(`${name(mother)} and ${name(father)}'s S isn't written yet`)
-    else if (order.get(s) > order.get(met)) out.push(`Comes before ${name(mother)} and ${name(father)}'s S`)
-  }
+  const s = father && suggestTimes(mother, father, { paired: true, top: 'S' }).find((r) => r.rank === 'S')
+  if (s && point !== undefined && point < s.at) out.push(`Before ${name(mother)} and ${name(father)}'s suggested S (${s.label})`)
   return out
 }

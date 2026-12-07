@@ -123,32 +123,3 @@ export function supportsOf(id, { female, partner, custom = [] }) {
   if (p && !rows.some((r) => r.other === p)) rows.push({ other: p, max: 'S', own: true })
   return rows.map((r) => ({ ...r, paired: r.other === p, top: r.other === p ? 'S' : r.max === 'S' ? 'A' : r.max }))
 }
-
-// Each rank of one support, in my story: where it's written (a chapter id) and whether it can be: 'done', 'open',
-// 'unmet' (one of them isn't introduced yet), 'waiting' (the rank before isn't written), 'never' (an S for two people
-// who aren't paired), or 'early' (written before one of them is introduced or before the rank under it).
-// order: chapter id → its place in the story; met: id → the chapter they're introduced in (Ale is there from the start).
-export function rankStates(a, b, { top, max, tracker, order }) {
-  const at = (chapter) => (chapter && order.has(chapter) ? order.get(chapter) : null)
-  const metAt = (x) => (x === 'robin' ? -1 : at(tracker.met[x]))
-  const written = tracker.ranks[pairKey(a, b)] ?? {}
-  const both = metAt(a) !== null && metAt(b) !== null ? Math.max(metAt(a), metAt(b)) : null
-  const states = []
-  let floor = both // the earliest chapter the next rank can be in
-  for (const rank of RANKS) {
-    if (rank === 'S' && max !== 'S' && top !== 'S') break
-    const here = at(written[rank])
-    const prev = states[states.length - 1]
-    let state
-    if (rank === 'S' && top !== 'S') state = 'never'
-    else if (here !== null) state = floor === null || here < floor ? 'early' : 'done'
-    else if (both === null) state = 'unmet'
-    else if (prev && prev.chapter === null) state = 'waiting'
-    else state = 'open'
-    states.push({ rank, state, chapter: here === null ? null : written[rank], min: floor })
-    if (here !== null && floor !== null) floor = Math.max(floor, here)
-  }
-  // A rank can't move past the one above it once that's written
-  states.forEach((s, i) => { s.max = states.slice(i + 1).map((n) => at(n.chapter)).find((x) => x !== null) ?? Infinity })
-  return states
-}
