@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { CAST } from './awakening'
+import { aboutCharacter, aboutSupport, gamePoints, introWarnings } from './storyGuide'
 import { pairKey, rankStates, supportsOf } from './supportRanks'
 
 // The bond tracker: which chapter of my story each character is introduced in, and which chapter holds each of their
@@ -24,6 +25,8 @@ export function Supports({ bonds, chapters, avatar, female }) {
   const order = useMemo(() => new Map(chapters.map((c, i) => [c.id, i])), [chapters])
   const label = (c, i) => `${i + 1}. ${c.title || 'Untitled'}`
   const metAt = (id) => (id === 'robin' ? -1 : order.get(tracker.met[id]) ?? null)
+  // Where each chapter sits in the game (from the game chapter it follows), for the guide's hints and warnings
+  const points = useMemo(() => gamePoints(chapters), [chapters])
 
   const meet = (id, chapter) => bonds.setTracker({ ...tracker, met: { ...tracker.met, [id]: chapter || undefined } })
   const write = (a, b, rank, chapter) => {
@@ -76,6 +79,8 @@ export function Supports({ bonds, chapters, avatar, female }) {
                       <option value="">Not yet</option>
                       {chapters.map((ch, i) => <option key={ch.id} value={ch.id}>{label(ch, i)}</option>)}
                     </select>
+                    <Hints className="col-span-2 -mt-0.5 pb-1" notes={[aboutCharacter(c.id, name)]}
+                      warnings={introWarnings(c.id, { met: tracker.met[c.id], points, order, partner, ranks: tracker.ranks, pairKey, name })} />
                   </label>
                 ))}
               </div>
@@ -115,6 +120,7 @@ export function Supports({ bonds, chapters, avatar, female }) {
                   {r.paired && !r.own && r.max !== 'S' && <span className="text-xs italic text-lichen/50">the game stops at {r.max}; the S is yours</span>}
                   {metAt(r.other) === null && <span className="text-sm italic text-lichen/45">not introduced yet</span>}
                 </div>
+                <Hints className="mt-1" {...aboutSupport(who, r.other, { paired: r.paired, written: tracker.ranks[pairKey(who, r.other)] ?? {}, points, name })} />
                 <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {r.states.map((s) => {
                     const off = s.state === 'never' || s.state === 'unmet' || s.state === 'waiting'
@@ -162,7 +168,19 @@ export function Supports({ bonds, chapters, avatar, female }) {
           </div>
         </div>
       </div>
-      <p className="mt-4 text-sm italic text-lichen/40">Who can support whom, and how far, from the Fire Emblem Wiki's support pages.</p>
+      <p className="mt-4 text-sm italic text-lichen/40">Who can support whom, and how far, from the Fire Emblem Wiki's support pages. The game's timeline (who joins when, when each child can return) is from its chapters and paralogues; a chapter of yours sits where the game chapter it follows does.</p>
     </section>
+  )
+}
+
+// The guide's notes on someone or a support (quiet), and anything that runs against the game (amber)
+function Hints({ notes = [], warnings = [], className = '' }) {
+  const shown = notes.filter(Boolean)
+  if (!shown.length && !warnings.length) return null
+  return (
+    <div className={`text-xs leading-snug ${className}`}>
+      {shown.length > 0 && <p className="italic text-lichen/45">{shown.join(' · ')}</p>}
+      {warnings.map((w) => <p key={w} className="text-amber-200/90">⚠ {w}</p>)}
+    </div>
   )
 }
