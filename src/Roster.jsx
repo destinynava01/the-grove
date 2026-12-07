@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { PORTRAIT_CHOICE, castWith, portraitUrl, wikiUrl } from './awakening'
-import { dayOfYear, profileOf } from './rosterData'
+import { dayOfYear, loadBlurb, profileOf } from './rosterData'
 import { aboutCharacter } from './storyGuide'
 
 // The army's roster, as the game keeps one: everyone's portrait, class and birthday, and a page for each with what the
@@ -105,8 +105,17 @@ function Page({ c, profile, portrait, name, partner, kids, met, onPick, onChange
   const parents = c.parent ? [c.parent, partner(c.parent)].filter(Boolean) : []
   const link = (id) => <button key={id} type="button" onClick={() => onPick(id)} className="underline decoration-dotted hover:text-white">{name(id)}</button>
   const join = (ids) => ids.flatMap((id, i) => (i ? [', ', link(id)] : [link(id)]))
+  // The roster description: mine if I've written one (or my child's), else the game's from the wiki
+  const [game, setGame] = useState(null)
+  useEffect(() => {
+    if (profile.blurb !== null || !c.wiki) return
+    let live = true
+    loadBlurb(c.wiki).then((b) => { if (live) setGame(b) })
+    return () => { live = false }
+  }, [c.wiki, profile.blurb])
+  const blurb = draft.blurb ?? game ?? ''
   async function keep() {
-    await onChange({ cls: draft.cls, birthday: draft.birthday, about: draft.about })
+    await onChange({ cls: draft.cls, birthday: draft.birthday, about: draft.about, blurb: draft.blurb === game ? null : draft.blurb })
     setSaved(true)
   }
 
@@ -121,6 +130,10 @@ function Page({ c, profile, portrait, name, partner, kids, met, onPick, onChange
               <button type="button" onClick={onClose} className="text-2xl leading-none text-lichen/50 hover:text-lichen" aria-label="Close">×</button>
             </div>
             {c.id === 'robin' && name('robin') !== 'Robin' && <p className="text-sm text-lichen/50">Robin, in the game</p>}
+            {blurb && <p className="mt-1 whitespace-pre-line text-lg leading-snug text-white/90">{blurb}</p>}
+            <p className="mt-1 font-display text-sm tracking-wide text-sky-100/70">
+              {draft.cls || '—'}{draft.birthday && <> · Birthday: {draft.birthday}</>}
+            </p>
             <div className="mt-2 space-y-0.5 text-base text-lichen/80">
               {love && <p>♥ {link(love)}</p>}
               {parents.length > 0 && <p>Child of {join(parents)}</p>}
@@ -142,6 +155,10 @@ function Page({ c, profile, portrait, name, partner, kids, met, onPick, onChange
           </label>
         </div>
 
+        <label className="mt-3 block font-display text-xs tracking-wide text-lichen/60">Roster description
+          <textarea value={blurb} onChange={(e) => set('blurb', e.target.value)} maxLength={200} rows={2}
+            placeholder="Two short lines, as the game's roster has them" className={`${field} resize-none`} />
+        </label>
         <label className="mt-3 block font-display text-xs tracking-wide text-lichen/60">In your story
           <textarea value={draft.about} onChange={(e) => set('about', e.target.value)} maxLength={4000} rows={6}
             placeholder="Who they are in your telling: things to remember, where they're headed…"

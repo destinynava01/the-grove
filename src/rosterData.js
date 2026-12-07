@@ -22,25 +22,53 @@ export const NEW_GAMES = [
   ['June 24', 'Three Hopes (2022)'], ['July 26', 'Three Houses (2019)'], ['September 28', 'Warriors (2017)'],
   ['February 2', 'Heroes (2017)'], ['June 25', 'Fates (2015)'],
 ]
-// The ones already chosen for my own children, by name; anyone else takes the next unused game
-const CHOSEN = { orso: ['Fighter', 'January 20'], corvina: ['Dark Mage', 'July 26'], "fay'lin": ['Myrmidon', 'September 17'] }
-
-
+// The ones already chosen for my own children, by name; anyone else takes the next unused game. Each has a roster
+// description in the game's manner: two short lines.
+const CHOSEN = {
+  orso: ['Fighter', 'January 20', 'A towering Feroxi warrior\nwho will wager on anything.'],
+  corvina: ['Dark Mage', 'July 26', 'A sly dark mage who can\'t\nresist a chance to show off.'],
+  "fay'lin": ['Myrmidon', 'September 17', 'A carefree swordswoman\nwith a farm girl\'s heart.'],
+}
+const keyOf = (name) => name.trim().toLowerCase().replace(/[‘’`]/g, "'")
 
 // A character's profile: the game's (or my defaults for my own children), with anything I've changed on top
 export function profileOf(c, { originals = [], roster = {} } = {}) {
   let base = PROFILE[c.id]
   if (!base && c.original) {
-    base = CHOSEN[c.name.trim().toLowerCase()]
+    base = CHOSEN[keyOf(c.name)]
     if (!base) {
-      const taken = new Set(originals.map((o) => CHOSEN[o.name.trim().toLowerCase()]?.[1]).filter(Boolean))
-      const unnamed = originals.filter((o) => !CHOSEN[o.name.trim().toLowerCase()])
+      const taken = new Set(originals.map((o) => CHOSEN[keyOf(o.name)]?.[1]).filter(Boolean))
+      const unnamed = originals.filter((o) => !CHOSEN[keyOf(o.name)])
       const free = NEW_GAMES.filter(([d]) => !taken.has(d))
       base = ['', free[unnamed.findIndex((o) => o.id === c.id) % free.length]?.[0] ?? '']
     }
   }
   const mine = roster[c.id] ?? {}
-  return { cls: mine.cls ?? base?.[0] ?? '', birthday: mine.birthday ?? base?.[1] ?? '', about: mine.about ?? '' }
+  // blurb: the roster description I've written, or my child's; null means the game's, read from the wiki
+  return { cls: mine.cls ?? base?.[0] ?? '', birthday: mine.birthday ?? base?.[1] ?? '', about: mine.about ?? '', blurb: mine.blurb ?? base?.[2] ?? null }
+}
+
+// The game's roster description of a character ("An enigmatic knight with / a love for training."), read live from
+// the flavor text on their Fire Emblem Wiki page, like the scripts: none of it is kept here
+const API = 'https://fireemblemwiki.org/w/api.php'
+const blurbs = new Map()
+export function loadBlurb(page) {
+  if (!blurbs.has(page)) {
+    const q = new URLSearchParams({ action: 'parse', page, prop: 'wikitext', format: 'json', origin: '*', redirects: '1' })
+    blurbs.set(page, fetch(`${API}?${q}`).then((r) => r.json()).then((d) => readBlurb(d.parse?.wikitext?.['*'] ?? ''))
+      .catch(() => { blurbs.delete(page); return null }))
+  }
+  return blurbs.get(page)
+}
+export function readBlurb(wikitext) {
+  for (const cell of wikitext.split('{{DescriptionCell').slice(1)) {
+    const game = cell.match(/\|\s*game\s*=([^\n]*)/)?.[1] ?? ''
+    const text = cell.match(/\|\s*english\s*=([^\n]*)/)?.[1]
+    if (/Awakening|FE13/.test(game) && text) {
+      return text.replace(/<br\s*\/?>/gi, '\n').replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, '$1').replace(/'''?|\{\{[^}]*\}\}/g, '').trim()
+    }
+  }
+  return null
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
