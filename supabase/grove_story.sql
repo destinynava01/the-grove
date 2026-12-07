@@ -49,3 +49,8 @@ drop policy if exists "change my bonds" on public.grove_story_bonds;
 create policy "read my bonds" on public.grove_story_bonds for select to authenticated using (user_id = auth.uid());
 create policy "write my bonds" on public.grove_story_bonds for insert to authenticated with check (user_id = auth.uid());
 create policy "change my bonds" on public.grove_story_bonds for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Added later: the bond tracker. Which chapter of my story each character is introduced in, and which chapter holds
+-- each support rank, and supports I've made up: { "met": { "lissa": "<chapter id>" },
+-- "ranks": { "chrom+robin": { "C": "<chapter id>" } }, "custom": [{ "a": "gangrel", "b": "emmeryn", "max": "A" }] }
+alter table public.grove_story_bonds add column if not exists tracker jsonb not null default '{}'::jsonb;

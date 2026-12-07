@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Bonds } from './Bonds'
 import { Sealed } from './Notes'
 import { ScriptPanel } from './ScriptPanel'
+import { Supports } from './Supports'
 import { useBonds, useStory } from './storyStore'
 
 // A writing desk in the Starfall Well: a retelling of Fire Emblem Awakening as Ale lived it. Chapters either follow
@@ -39,7 +40,7 @@ export function StoryPage({ session }) {
   const api = useStory(session, STORY.id)
   const [picked, setPicked] = useState(() => recall('chapter'))
   const [reading, setReading] = useState(false)
-  const [tab, setTab] = useState(() => (recall('tab') === 'bonds' ? 'bonds' : 'pages'))
+  const [tab, setTab] = useState(() => (['bonds', 'supports'].includes(recall('tab')) ? recall('tab') : 'pages'))
   const [scriptOpen, setScriptOpen] = useState(() => recall('script') === 'open')
   const { chapters } = api
   const index = Math.max(0, chapters.findIndex((c) => c.id === picked))
@@ -72,12 +73,13 @@ export function StoryPage({ session }) {
         : (
           <>
             <div className="mt-8 flex w-fit rounded-full border border-white/15 p-1" role="tablist" aria-label="Story views">
-              {[['pages', '✦ The pages'], ['bonds', '♥ Bonds & families']].map(([t, label]) => (
+              {[['pages', '✦ The pages'], ['bonds', '♥ Bonds & families'], ['supports', '✧ Supports']].map(([t, label]) => (
                 <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => showTab(t)}
                   className={`rounded-full px-4 py-1.5 font-display text-sm tracking-wide transition ${tab === t ? 'bg-ember text-[#1a1404]' : 'text-lichen/70 hover:text-white'}`}>{label}</button>
               ))}
             </div>
-            {tab === 'bonds' ? <Bonds bonds={bonds} avatar={STORY.avatar} /> : (<>
+            {tab === 'bonds' ? <Bonds bonds={bonds} avatar={STORY.avatar} />
+              : tab === 'supports' ? <Supports bonds={bonds} chapters={chapters} avatar={STORY.avatar} female={world.female} /> : (<>
             {api.error && <p className="mt-6 rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{api.error}</p>}
             {chapters.length === 0 ? <Beginning onAdd={add} /> : (
               <div className={`mt-6 grid grid-cols-1 gap-6 ${side ? 'lg:grid-cols-2' : 'lg:grid-cols-[17rem_1fr]'}`}>

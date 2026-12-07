@@ -99,21 +99,43 @@ export function useStory(session, story) {
 const LOCAL_BONDS = 'grove-story-bonds'
 const readBonds = () => { try { return JSON.parse(localStorage.getItem(LOCAL_BONDS) || '{}') } catch { return {} } }
 
+// The bond tracker sits beside them: { met: { id: chapter id }, ranks: { 'chrom+robin': { C: chapter id, ... } },
+// custom: [{ a, b, max }] (supports I've made up) }
+// (in this browser under its own key, or the same row's tracker column).
+const LOCAL_TRACKER = 'grove-story-tracker'
+const readTrackers = () => { try { return JSON.parse(localStorage.getItem(LOCAL_TRACKER) || '{}') } catch { return {} } }
+const EMPTY_TRACKER = { met: {}, ranks: {}, custom: [] }
+const asTracker = (t) => ({ met: t?.met ?? {}, ranks: t?.ranks ?? {}, custom: t?.custom ?? [] })
+
 export function useBonds(session, story, fallback) {
   const mode = !cloud ? 'local' : session === undefined ? 'loading' : session ? 'cloud' : 'locked'
   const [pairs, setPairs] = useState(() => (mode === 'local' ? readBonds()[story] ?? fallback : fallback))
+  const [tracker, setTrackerState] = useState(() => (mode === 'local' ? asTracker(readTrackers()[story]) : EMPTY_TRACKER))
   const [error, setError] = useState('')
 
   useEffect(() => {
     if (mode !== 'cloud') return
     let live = true
-    cloud.from('grove_story_bonds').select('pairs').eq('story', story).maybeSingle().then(({ data, error: e }) => {
+    // Every column, so the pairs still load if the tracker column hasn't been added yet
+    cloud.from('grove_story_bonds').select('*').eq('story', story).maybeSingle().then(({ data, error: e }) => {
       if (!live) return
       if (e) setError(e.message.includes('grove_story_bonds') ? 'The bonds aren\'t set up yet: run supabase/grove_story.sql again in the Grove\'s database.' : e.message)
-      else if (data) setPairs(data.pairs)
+      else if (data) { setPairs(data.pairs); setTrackerState(asTracker(data.tracker)) }
     })
     return () => { live = false }
   }, [mode, story])
+
+  // Save the whole tracker (it's small); the row keeps the current pairs if it's being made for the first time
+  const setTracker = useCallback(async (next) => {
+    setTrackerState(next)
+    if (mode === 'local') {
+      try { localStorage.setItem(LOCAL_TRACKER, JSON.stringify({ ...readTrackers(), [story]: next })) } catch { /* storage blocked */ }
+      return
+    }
+    const { error: e } = await cloud.from('grove_story_bonds')
+      .upsert({ user_id: session.user.id, story, pairs, tracker: next, updated_at: new Date().toISOString() }, { onConflict: 'user_id,story' })
+    setError(e ? (e.message.includes('tracker') ? 'The bond tracker isn\'t set up yet: run supabase/grove_story.sql again in the Grove\'s database.' : e.message) : '')
+  }, [mode, pairs, session, story])
 
   // Pair two people (or with b null, leave a unpaired); each person has at most one partner
   const pair = useCallback(async (a, b) => {
@@ -129,5 +151,5 @@ export function useBonds(session, story, fallback) {
     setError(e ? e.message : '')
   }, [mode, pairs, session, story])
 
-  return { pairs, pair, error, mode }
+  return { pairs, pair, tracker, setTracker, error, mode }
 }
