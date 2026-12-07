@@ -23,7 +23,7 @@ export const NEW_GAMES = [
   ['February 2', 'Heroes (2017)'], ['June 25', 'Fates (2015)'],
 ]
 // The ones already chosen for my own children, by name; anyone else takes the next unused game
-const CHOSEN = { orso: ['Fighter', 'January 20'], corvina: ['Dark Mage', 'September 25'], "fay'lin": ['Myrmidon', 'September 17'] }
+const CHOSEN = { orso: ['Fighter', 'January 20'], corvina: ['Dark Mage', 'July 26'], "fay'lin": ['Myrmidon', 'September 17'] }
 
 export const gameOf = (birthday) => NEW_GAMES.find(([d]) => d === birthday)?.[1] ?? null
 
