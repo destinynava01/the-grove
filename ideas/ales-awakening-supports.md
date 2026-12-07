@@ -15,7 +15,7 @@ Where each fits (from the Supports tab's timeline):
 | Priam & Anna (to A) | After Ch 25 | A light breather between the heavier late scenes |
 | Walhart & Tiki (to A) | After Ch 25 | Before the Endgame, when faith in Naga matters most |
 | Yen'fay & Emmeryn (to A) | After Ch 25 | Quiet scenes; after Yen'fay and Say'ri's first talk |
-| Flavia & Orso, Basilio & Orso (to A) | When Orso arrives | Soon after he arrives; Basilio's B after Basilio's return |
+| Flavia & Orso, Basilio & Orso (to A) | When Orso arrives | Flavia's soon after he arrives; Basilio's spread out, the A as late as it can go |
 | Aversa & Corvina, Gangrel & Corvina (to A) | When Corvina arrives | After Ch 25, before the Endgame |
 | Say'ri & Fay'lin, Donnel & Fay'lin (to A) | When Fay'lin arrives | Once home from Valm; Donnel's A late, it's the heaviest |
 | Ale & Orso, Corvina, Fay'lin (to A) | When each arrives | Spread through the late chapters; Corvina's A after her B with Aversa |
@@ -439,39 +439,40 @@ Where each fits (from the Supports tab's timeline):
 ---
 
 ## Basilio & Orso
+*Orso is warm with everyone but his father. In his world he mourned Basilio twice: once for a ruse, once for real.*
 
 ### C
-**Basilio:** Ha! Look at you! You're built like a Feroxi siege tower!
-**Orso:** Takes after his father, they say.
-**Basilio:** Do they now? And who's this father? Handsome fellow? Excellent sense of humor?
-**Orso:** Bald. Loud. Lost a hundred wagers to Mother and pretended he let her win.
-**Basilio:** ...Hm. Sounds about right. Did he ever win one?
-**Orso:** Just one. He bet her she'd marry him.
-**Basilio:** HA! That's my boy!
+**Basilio:** Ha! Look at you! Built like a Feroxi siege tower! Come here, son, let me get a look at—
+**Orso:** West-Khan.
+**Basilio:** ...West-Khan? Bit formal, isn't it? You call Flavia "Mother."
+**Orso:** She is my mother.
+**Basilio:** And I'm your father, last I checked! Here, I'll wager you a barrel I can still lift you over my head.
+**Orso:** No.
+**Basilio:** No? I heard you'd wager on which way a leaf falls!
+**Orso:** I do. Not with you. *(he leaves)*
+**Basilio:** ...Well. That's a first.
 
 ### B
-**Orso:** Father. Can I ask you something?
-**Basilio:** Anything, son. Except about my hair. That's a sore subject.
-**Orso:** You died against Walhart. Or pretended to. In my world, too.
-**Basilio:** Ah. That.
-**Orso:** You told me about it when I was small. You said you lay in that ditch and the only thing you thought about was Mother.
-**Basilio:** Still true.
-**Orso:** In my world, when Ferox fell, you didn't pretend.
-**Basilio:** ...I see.
-**Orso:** I just wanted you to know. You were brave. Both times.
-**Basilio:** Bah. Come here, you great lump. And don't tell your mother I teared up.
+**Basilio:** All right, boy. Out with it. You laugh with Kjelle, you race your mother up the walls, you'd bet the tactician your own boots. And me you won't look at.
+**Orso:** You want the truth?
+**Basilio:** I always want the truth. I just don't always tell it.
+**Orso:** That's it exactly. When I was nine, you rode out against the Risen and didn't come back. They found your axe in a ravine. We held a funeral. I wore your helm. It came down past my nose.
+**Basilio:** ...
+**Orso:** Six months later you walked into the hall, laughing. "A ruse!" you said. "Had them fooled, eh?" Everyone cheered. Mother hit you. I hid in the stables for two days.
+**Basilio:** Orso...
+**Orso:** And when Ferox fell, I waited. Every night, I watched the door, waiting for you to walk in laughing. You never did. I've buried you twice, West-Khan. I won't start on a third.
 
 ### A
-**Basilio:** I've been thinking about the crows.
-**Orso:** You heard about that?
-**Basilio:** Kjelle told me. Khan of the crows, she said. That's what they called you, after.
-**Orso:** It was a joke. Mostly.
-**Basilio:** A Khan with no one to rule, laughing so he doesn't cry. I know that trick, son. I invented it.
-**Orso:** ...I know. I learned it from you.
-**Basilio:** Then learn this, too. You don't have to do it here. Nobody's fallen. Your mother's alive and yelling. I'm alive and handsome. You can put the laugh down for a while.
-**Orso:** And if I can't?
-**Basilio:** Then laugh with me instead of alone. It's lighter, carried by two. Ha! Now, wager you a barrel I can still throw you.
-**Orso:** Ha! You're on, old man!
+**Basilio:** I'm not going to tell you I won't die. It's a war. I'd be lying, and you'd know.
+**Orso:** Good. Don't.
+**Basilio:** But I'll promise you this. No more ruses. Not ever. If I'm alive, you'll know it. If I'm not, you'll know that too. You won't spend one more night watching a door.
+**Orso:** ...You can't promise that. It's what you do. It's who you are.
+**Basilio:** It's who I was. Tell me something, son. The years between. After the ruse, before the end. Were they bad years?
+**Orso:** *(a long pause)* ...They were the best years I had. You taught me to throw an axe. You let me win at cards and pretended you didn't.
+**Basilio:** Then don't skip them this time. Whatever comes after, the middle's worth having.
+**Orso:** ...I'll wager you a barrel you can't keep that promise.
+**Basilio:** Ha! Then I'll just have to live long enough to collect.
+**Orso:** *(he almost smiles)* ...You'd better. Father.
 
 ---
 
