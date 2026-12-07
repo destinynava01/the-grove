@@ -23,6 +23,8 @@ Where each fits (from the Supports tab's timeline):
 | Say'ri & Yen'fay (to A) | After Paralogue 21 | Before Yen'fay & Emmeryn's B |
 | Gangrel & Emmeryn (to A) | After Ch 25 | After Gangrel & Aversa's B |
 | Basilio & Walhart (to A) | After Ch 25 | Comic relief between the heavier late scenes |
+| Lissa & Lucina, Chrom & Owain (to A) | Ch 13 (Lucina), Ch 14+ (Owain) | Once each child is known for who they are |
+| Yen'fay & Fay'lin (to A) | When both have arrived | After Say'ri & Yen'fay's B |
 | The children together (to A) | When both have arrived | Anywhere after that; Lucina & Orso early, the others as they join |
 
 ---
@@ -223,22 +225,34 @@ Where each fits (from the Supports tab's timeline):
 ### B
 **Corvina:** That's eleven to four. My favor.
 **Morgan:** Is it? I lost track.
-**Corvina:** You *lost track*. I've beaten you eleven times and you don't even remember?
-**Morgan:** I don't remember a lot of things, Corvina. Mother says I'll get them back. I just try not to hold on too tight.
-**Corvina:** ...Oh. I didn't think.
-**Morgan:** It's fine! Honestly. You beating me is one of my favorite new memories.
-**Corvina:** Don't say things like that. It makes winning feel cheap.
-**Morgan:** Then don't win just to win. Win because you want to.
+**Corvina:** You *lost track*. I've beaten you eleven times, and you don't even care.
+**Morgan:** Not really! Mother says a tactician who sulks over a loss only learns how to sulk.
+**Corvina:** "Mother says." Everything's "Mother says" with you.
+**Morgan:** Because she's usually right!
+**Corvina:** Usually. Was she right about Validar? My mother served that man for years. She says Ale was the thing he was proudest of making.
+**Morgan:** ...What's that supposed to mean?
+**Corvina:** It means your perfect mother was built to be Grima's puppet. At least mine *chose* who she served.
+**Morgan:** *(his smile is gone)* We're done for today.
+**Corvina:** Morgan—
+**Morgan:** I said we're done. Eleven to four. Write it down.
 
 ### A
-**Morgan:** Why do you keep score so carefully? Every match, every point, written down.
-**Corvina:** Because a written thing can't be changed.
-**Morgan:** That's a sad thing to have learned.
-**Corvina:** My mother learned it harder. Validar gave her a whole childhood that was a lie, and she believed it for years. When I was small, she'd make me write things down. "So no one can ever tell you it didn't happen."
-**Morgan:** And beating me?
-**Corvina:** Is proof. That I'm better at something. That it's real.
-**Morgan:** ...Corvina, I don't remember my past. But I'll remember this. You don't have to win for me to remember you.
-**Corvina:** *(quietly)* That's the problem. I think I'd like you to.
+**Corvina:** You've been avoiding me.
+**Morgan:** I've been busy.
+**Corvina:** You've played Laurent three times. You hate playing Laurent. He takes an hour a move.
+**Morgan:** He doesn't say things about my mother.
+**Corvina:** ...No. He doesn't.
+**Morgan:** I don't remember much, Corvina. But I remember her. That's most of what I've got. And you went straight for it.
+**Corvina:** I know. I wanted to win something you actually cared about. That's not an excuse.
+**Morgan:** No, it isn't.
+**Corvina:** I wrote down what I said. Every word. So I'd have to look at it. It's ugly. And it isn't even true. I've watched her. Nobody's pulling her strings.
+**Morgan:** ...
+**Corvina:** I'm sorry. That's all. You can go back to Laurent if you want.
+**Morgan:** *(a long pause)* ...Eleven to four.
+**Corvina:** What?
+**Morgan:** You had me eleven to four. I want a rematch. And this time, I'm keeping score.
+**Corvina:** You *never* keep score.
+**Morgan:** I'm starting. Write that down.
 
 ### S
 **Corvina:** I burned the score sheet.
@@ -933,6 +947,123 @@ Where each fits (from the Supports tab's timeline):
 **Walhart:** Nor did I. Teach me your arena, West-Khan. I would like to lose to someone, honestly, and still stand up after.
 **Basilio:** Ha! Now *that's* the spirit! Come on, Conqueror. First round's on me.
 
+---
+
+## Lissa & Lucina (to A)
+*Aunt and niece. In Lucina's world, Lissa died when Lucina was young.*
+
+### C
+**Lissa:** So I'm your aunt! That's so weird! Am I a good aunt? Tell me I'm a good aunt.
+**Lucina:** You were... very lively.
+**Lissa:** Lively! I'll take it. What did I do? Did I spoil you rotten?
+**Lucina:** You put a frog in my boot. Twice.
+**Lissa:** Hee hee! Only twice? I'm slipping.
+**Lucina:** The second time, it was a toad.
+**Lissa:** ...Okay, that's a little mean. Even for me.
+
+### B
+**Lissa:** *(snorting with laughter)* Pfft! Did you see Vaike's face?!
+**Lucina:** ...
+**Lissa:** Oh, come on! He fell right in the stew pot! That's funny!
+**Lucina:** I suppose it was.
+**Lissa:** You "suppose"? Lucina, when's the last time you laughed? Like, really laughed?
+**Lucina:** I... don't remember.
+**Lissa:** Okay. That's it. New mission. I'm making you laugh.
+**Lucina:** You don't need to—
+**Lissa:** Too late! The mission is underway!
+
+### A
+**Lucina:** Aunt Lissa. Why is there a toad in my boot?
+**Lissa:** Hmm? No idea! Toads just go places.
+**Lucina:** *(she tips it out; it lands in Frederick's tea)*
+**Frederick:** *(from across the camp)* Milady Lissa!
+**Lissa:** *(snorting)* Pfft! That wasn't me! That was gravity!
+**Lucina:** *(a laugh escapes her, then another)* Ha... ha ha! His *face*!
+**Lissa:** There it is! I knew it was in there somewhere!
+**Lucina:** *(catching her breath)* ...You snort when you laugh. You did in my world, too. I'd forgotten that.
+**Lissa:** Hey! I do not snort!
+**Lucina:** You do. I'm glad. I missed it.
+**Lissa:** ...Okay, now *I'm* gonna cry, and that's against the rules of the mission.
+
+---
+
+## Chrom & Owain (to A)
+*Uncle and nephew. Owain is Lissa's son; in his world, Chrom fell when Owain was small.*
+
+### C
+**Owain:** Uncle Chrom! I humbly request you teach me the secret technique of the Exalt!
+**Chrom:** The what?
+**Owain:** The legendary strike! The one passed from Exalt to Exalt!
+**Chrom:** There isn't one, Owain. I just swing the sword.
+**Owain:** ...That's exactly what a master would say.
+**Chrom:** It's what someone who doesn't have a secret technique would say.
+**Owain:** I shall study you in secret, then!
+**Chrom:** I'm standing right here.
+
+### B
+**Owain:** That strike you did today! The one that went up, then down!
+**Chrom:** That's... most strikes.
+**Owain:** I've named it! *Exalted Dawnbreaker!*
+**Chrom:** I'm not calling it that.
+**Owain:** And the one where you spun! *Falchion's Fury Tempest!*
+**Chrom:** I tripped, Owain. I tripped on a root.
+**Owain:** A *tempest* trips no one, Uncle. The root tripped on *you*.
+**Chrom:** *(trying not to laugh)* ...Fine. Dawnbreaker's not bad.
+**Owain:** Aha! The first step!
+
+### A
+**Owain:** Uncle! I heard it! In the battle today! You shouted "Dawnbreaker"!
+**Chrom:** I... did not.
+**Owain:** You did! Frederick heard you, too! He looked very concerned.
+**Chrom:** It just came out. You've been saying it at me for weeks.
+**Owain:** *(he goes quiet for a moment)* ...In my world, I never got to see you fight. I was too little. I only had stories. So I made up names for everything you did, so I'd have something.
+**Chrom:** Owain...
+**Owain:** But now I've *seen* it! The real Dawnbreaker! My sword hand is trembling!
+**Chrom:** *(laughing)* All right. Teach me another one. But nothing with "tempest" in it.
+**Owain:** *Radiant Exalt Starfall!*
+**Chrom:** ...I'll think about it.
+
+---
+
+## Yen'fay & Fay'lin (to A)
+*Uncle and niece. Fay'lin carries part of his name; in her world, he died before she was born.*
+
+### C
+**Fay'lin:** You're Ma's brother! Uncle Yen'fay!
+**Yen'fay:** ...I am Say'ri's brother. Though perhaps not in the way you think.
+**Fay'lin:** You're from another world. Ma told me. That's okay, so am I! We match!
+**Yen'fay:** That is... one way to see it.
+**Fay'lin:** Can I call you Uncle Yen?
+**Yen'fay:** No one has ever called me that.
+**Fay'lin:** So that's a yes!
+**Yen'fay:** I did not say—
+**Fay'lin:** Bye, Uncle Yen!
+
+### B
+**Yen'fay:** You hold your blade as Say'ri does. But you stand as no one in Chon'sin has ever stood.
+**Fay'lin:** That's Pa's stance! Feet wide, like you're about to lift a sack of feed.
+**Yen'fay:** ...It is effective. Strangely.
+**Fay'lin:** Uncle Yen, did you know I'm named after you?
+**Yen'fay:** *(he goes still)* ...I did not.
+**Fay'lin:** The "Fay" part. Ma picked it. Pa wanted to call me Turnip.
+**Yen'fay:** She named her daughter for the brother who served Walhart.
+**Fay'lin:** She never said that part. She said you were the best swordsman she ever knew. And that you were quiet, and you liked plum blossoms.
+**Yen'fay:** ...I do like plum blossoms.
+**Fay'lin:** See? She was right!
+
+### A
+**Yen'fay:** Fay'lin. You say your name differently from your mother. She pauses in the middle. You don't.
+**Fay'lin:** That's how Pa said it! He couldn't do the little stop. He tried for years. Ma gave up correcting him.
+**Yen'fay:** In Chon'sin, the pause matters. It marks the part of a name given in honor.
+**Fay'lin:** The "Fay" part. Your part.
+**Yen'fay:** ...Yes.
+**Fay'lin:** Then you say it. The proper way. You've got the most right to.
+**Yen'fay:** *(carefully)* Fay'lin.
+**Fay'lin:** Ooh, that sounds fancy. Again!
+**Yen'fay:** Fay'lin.
+**Fay'lin:** Now say it like Pa.
+**Yen'fay:** ...Faylin.
+**Fay'lin:** *(laughing)* That's terrible! Perfect! You can use both.
 
 ---
 
