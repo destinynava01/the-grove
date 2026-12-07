@@ -235,7 +235,7 @@ Where each fits (from the Supports tab's timeline):
 **Morgan:** Because she's usually right!
 **Corvina:** Then ask her where you came from.
 **Morgan:** ...What's that supposed to mean?
-**Corvina:** My mother served the Grimleal for years. She knew every one of Validar's plans for his vessel. In my world, Grima's vessel never had a son. Nobody had ever heard of a Morgan. So where *did* you come from, Grima spawn?
+**Corvina:** My mother served the Grimleal for years. She knew every one of Validar's plans for his vessel. Not one of them had a son in it. I'd never heard of a Morgan until I came through that gate. So where *did* you come from, Grima spawn?
 **Morgan:** *(his smile is gone)* We're done for today.
 **Corvina:** Morgan—
 **Morgan:** I said we're done. Eleven to four. Write it down.
@@ -502,7 +502,7 @@ Where each fits (from the Supports tab's timeline):
 ---
 
 ## Aversa & Corvina
-*After Corvina arrives. The game's children never mention Aversa; Corvina is from a world where she joined the Shepherds and stayed.*
+*After Corvina arrives. Corvina came through the Outrealm Gate, and which future she's from is left open: Lucina's, or Morgan's. In hers, Aversa learned the truth about her past at the Wellspring of Truth (her paralogue), never joined the Shepherds, and stayed by the Wellspring to raise her daughter.*
 
 ### C
 **Aversa:** You're writing again.
@@ -516,7 +516,7 @@ Where each fits (from the Supports tab's timeline):
 
 ### B
 **Aversa:** Corvina. The other me. In your world. What was she like?
-**Corvina:** Sharp. Funny, when she wanted to be. Terrifying at parties.
+**Corvina:** Sharp. Funny, when she wanted to be. Terrifying to anyone who came to the Wellspring with bad intentions.
 **Aversa:** And was she... kind? To you?
 **Corvina:** She tried. She didn't always know how. She said no one had ever been kind to her for real, so she had to make it up as she went.
 **Aversa:** ...That sounds like me.
@@ -544,16 +544,16 @@ Where each fits (from the Supports tab's timeline):
 ---
 
 ## Gangrel & Corvina
-*In Corvina's world, Gangrel was always around and never there: the man at the back of the column and the edge of every camp, muttering to himself, laughing at nothing. The other survivors called him "the mad man." Aversa never called him her husband, or Corvina's father. Only "him."*
+*In Corvina's world, Gangrel and Aversa met but never stayed together. He was what we meet in his paralogue: a husk, scrubbing pots for a pirate crew that called him "maggot." Whenever the crew camped nearby, he'd sneak off alone to the Wellspring of Truth and sit there. One day a little girl wandered up to him, and he led her home in silence, and never told anyone. After that, she always found him there. Around but never there. Corvina called him "the mad man," because he talked to himself. Aversa never called him her husband, or Corvina's father. Only "him."*
 
 ### C
 **Corvina:** ...You.
 **Gangrel:** Me? Have we met, darling? I'd remember a scowl like that. It's very nearly as good as mine.
-**Corvina:** In my world, you traveled with us. You walked at the back, behind everyone, and made your own fire at the edge of camp. Every night, for as long as I can remember.
-**Gangrel:** Did I! How mysterious of me. And what did I do at my lonely little fire? Brood magnificently?
-**Corvina:** Talked to yourself. Laughed at nothing. The others called you the mad man. Mother would say, "Leave him be, he's having a bad day." They were all bad days.
-**Gangrel:** Bwa ha... Well. Some things never change. And did this mad man ever deign to speak to you?
-**Corvina:** "Mind the step." Once, when I hit the target from fifty paces, "Good shot." I kept that one for a year.
+**Corvina:** In my world, you came to the Wellspring. A few times a year, whenever your crew camped nearby. You'd sit by the water all night, and be gone by morning.
+**Gangrel:** Did I! How mysterious of me. And what did I do at this Wellspring? Brood magnificently?
+**Corvina:** Stared into it. Talked to yourself. Your crew called you maggot. You scrubbed their pots. Mother would say, "Leave him be, he's having a bad day." They were all bad days.
+**Gangrel:** ...Maggot. Bwa ha. I've been called that rather recently, as it happens. And did this maggot ever deign to speak to you?
+**Corvina:** The first time, I was lost. You walked me home and never said a word. After that, "Mind the step." Once, when I hit the target from fifty paces, "Good shot." I kept that one for a year.
 **Gangrel:** *(he goes very still, counting something in his head)* ...I see.
 **Corvina:** Don't. Whatever you're thinking. Don't.
 
@@ -562,8 +562,8 @@ Where each fits (from the Supports tab's timeline):
 **Gangrel:** Did you now. And what pearls did she drop?
 **Corvina:** She said, "Knowing the two of us? Everything, and we'd never have said so." ...You're my father. Aren't you.
 **Gangrel:** ...Bwa ha. Well. That would explain the scowl. And knowing me, I never found the spine to tell you.
-**Corvina:** You were *right there*. At the edge of every camp. Every single day. I used to pretend my father was a knight. A scholar. A tactician, once, mostly to annoy Morgan. And all that time, he was the mad man at the back of the column.
-**Gangrel:** Quite the fall, isn't it? From the Mad King of Plegia to a bad smell at the back of a march. I walked behind you for years, girl, and most days I was still at the bottom of that cliff.
+**Corvina:** You were *right there*. Three, four times a year, my whole life. I used to pretend my father was a knight. A scholar. A tactician, once. And all that time, he was the mad man by the Wellspring.
+**Gangrel:** Quite the fall, isn't it? From the Mad King of Plegia to a pirate's pot-scrubber. Tear out everything that makes a man, girl, and you're left with a husk. That's what sat by your Wellspring. Most days I was still at the bottom of that cliff.
 **Corvina:** That isn't an excuse.
 **Gangrel:** No. It's not. It's just the truth. I'm told you like those written down.
 
@@ -584,9 +584,9 @@ Where each fits (from the Supports tab's timeline):
 **Gangrel:** Was it? Could've been any madman. There are more of us than you'd think.
 **Corvina:** You're on half the pages.
 **Gangrel:** Then you were a very dull child.
-**Corvina:** *(quieter)* "I asked the mad man if he was my papa. He didn't say anything. He walked me back to Mother's fire."
+**Corvina:** *(quieter)* "I asked the mad man if he was my papa. He didn't say anything. He walked me back to Mother's door. He was gone in the morning."
 **Gangrel:** ...
-**Corvina:** All I remembered was a man at the edge of camp who never talked to me.
+**Corvina:** All I remembered was a man who came and went and never talked to me.
 **Gangrel:** That's mostly what I was.
 **Corvina:** Mostly.
 **Gangrel:** *(he looks away)* ...Got a deck of cards in that pack of yours?
