@@ -104,8 +104,8 @@ const readBonds = () => { try { return JSON.parse(localStorage.getItem(LOCAL_BON
 // (in this browser under its own key, or the same row's tracker column).
 const LOCAL_TRACKER = 'grove-story-tracker'
 const readTrackers = () => { try { return JSON.parse(localStorage.getItem(LOCAL_TRACKER) || '{}') } catch { return {} } }
-const EMPTY_TRACKER = { met: {}, ranks: {}, custom: [], originals: [] }
-const asTracker = (t) => ({ met: t?.met ?? {}, ranks: t?.ranks ?? {}, custom: t?.custom ?? [], originals: t?.originals ?? [] })
+const EMPTY_TRACKER = { met: {}, ranks: {}, custom: [], originals: [], roster: {} }
+const asTracker = (t) => ({ met: t?.met ?? {}, ranks: t?.ranks ?? {}, custom: t?.custom ?? [], originals: t?.originals ?? [], roster: t?.roster ?? {} })
 
 export function useBonds(session, story, fallback) {
   const mode = !cloud ? 'local' : session === undefined ? 'loading' : session ? 'cloud' : 'locked'

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Bonds } from './Bonds'
 import { Sealed } from './Notes'
+import { Roster } from './Roster'
 import { ScriptPanel } from './ScriptPanel'
 import { Supports } from './Supports'
 import { StoryNotes } from './StoryNotes'
@@ -50,6 +51,8 @@ export function StoryPage({ session }) {
   const current = chapters[index]
   const pick = (id) => { setPicked(id); remember('chapter', id) }
   const showTab = (t) => { setTab(t); remember('tab', t) }
+  const [noteView, setNoteView] = useState(() => (recall('notes') === 'roster' ? 'roster' : 'board'))
+  const showNotes = (v) => { setNoteView(v); remember('notes', v) }
   const showScript = (open) => { setScriptOpen(open); remember('script', open ? 'open' : 'closed') }
   const side = scriptOpen && !reading && current
   async function add(kind) {
@@ -82,7 +85,15 @@ export function StoryPage({ session }) {
               ))}
             </div>
             {tab === 'bonds' ? <Bonds bonds={bonds} avatar={STORY.avatar} />
-              : tab === 'notes' ? <StoryNotes api={notes} />
+              : tab === 'notes' ? (<>
+                <div className="mt-6 flex gap-1" role="tablist" aria-label="Notes">
+                  {[['board', 'The board'], ['roster', 'The roster']].map(([v, label]) => (
+                    <button key={v} type="button" role="tab" aria-selected={noteView === v} onClick={() => showNotes(v)}
+                      className={`rounded-full px-3 py-1 font-display text-xs tracking-wide ${noteView === v ? 'bg-sky-200/20 text-white' : 'text-lichen/60 hover:text-lichen'}`}>{label}</button>
+                  ))}
+                </div>
+                {noteView === 'roster' ? <Roster bonds={bonds} chapters={chapters} avatar={STORY.avatar} /> : <StoryNotes api={notes} />}
+              </>)
               : tab === 'supports' ? <Supports bonds={bonds} chapters={chapters} avatar={STORY.avatar} female={world.female} /> : (<>
             {api.error && <p className="mt-6 rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{api.error}</p>}
             {chapters.length === 0 ? <Beginning onAdd={add} /> : (
