@@ -23,6 +23,7 @@ Where each fits (from the Supports tab's timeline):
 | Say'ri & Yen'fay (to A) | After Paralogue 21 | Before Yen'fay & Emmeryn's B |
 | Gangrel & Emmeryn (to A) | After Ch 25 | After Gangrel & Aversa's B |
 | Basilio & Walhart (to A) | After Ch 25 | Comic relief between the heavier late scenes |
+| The children together (to A) | When both have arrived | Anywhere after that; Lucina & Orso early, the others as they join |
 
 ---
 
@@ -185,7 +186,7 @@ Where each fits (from the Supports tab's timeline):
 **Orso:** It's not. Ask anyone who's tried for my throne.
 
 ### A
-**Kjelle:** I watched your mother in the arena today. She fights the way you do.
+**Kjelle:** I watched your mother sparring today. She fights the way you do.
 **Orso:** Loud and grinning? Everyone says I've got Father's face and Mother's mouth.
 **Kjelle:** She told me she lost a hundred matches before she won one. She was proud of every loss.
 **Orso:** That's her! Losing just means you found out where to get better.
@@ -253,7 +254,7 @@ Where each fits (from the Supports tab's timeline):
 ## Brady ♥ Fay'lin
 
 ### C
-**Fay'lin:** Was that you playing? Just now, by the river?
+**Fay'lin:** Was that you playing? Just now, behind the tents?
 **Brady:** Tch. Nope. Wasn't me. Go away.
 **Fay'lin:** It was so pretty! My pa'd have dropped his hoe to listen.
 **Brady:** I said it wasn't me!
@@ -416,14 +417,14 @@ Where each fits (from the Supports tab's timeline):
 **Flavia:** *(laughing)* Gods. All right, boy. I don't know you yet. But I think I'm going to like you.
 
 ### B
-**Orso:** Mother! Wager with me. First to the top of the wall.
-**Flavia:** You want to race the East-Khan? I've never lost a race on these walls.
+**Orso:** Mother! Wager with me. First to the top of that hill.
+**Flavia:** You want to race the East-Khan? I've never lost a footrace in my life.
 **Orso:** I know. That's why I've been practicing for fourteen years.
 **Flavia:** ...Fourteen years?
-**Orso:** Since I was six. You beat me every morning. "Again," you'd say. "Again, cub, until you win."
+**Orso:** Since I was six. You raced me up the walls of Ferox every morning, and you beat me every time. "Again," you'd say. "Again, cub, until you win."
 **Flavia:** And did you? Win?
 **Orso:** *(a pause)* Not before you were gone. After that, the only races I ran were for the throne.
-**Flavia:** Then what are you standing there for? The wall's not getting shorter.
+**Flavia:** Then what are you standing there for? The hill's not getting shorter.
 **Orso:** Ha! There she is. *Go!*
 
 ### A
@@ -644,12 +645,12 @@ Where each fits (from the Supports tab's timeline):
 ## Ale & Orso
 
 ### C
-**Orso:** Tactician! I'll wager you five gold my squad takes the ridge first.
-**Ale:** Your squad is the only one going to the ridge, Orso.
+**Orso:** Tactician! I'll wager you five gold my squad's first back from the next skirmish.
+**Ale:** Your squad is the only one I'm sending out, Orso.
 **Orso:** Then it's easy money!
 **Ale:** ...That's not how wagers work.
 **Orso:** It is in Ferox! Mother says never bet against the tactician. So I bet *with* you. Clever, eh?
-**Ale:** Very. Fine. Five gold. If you take the ridge without anyone getting hurt.
+**Ale:** Very. Fine. Five gold. If you're back without anyone getting hurt.
 **Orso:** Ha! A condition! Now *that's* a wager.
 
 ### B
@@ -931,3 +932,266 @@ Where each fits (from the Supports tab's timeline):
 **Basilio:** ...Didn't expect to hear that from you.
 **Walhart:** Nor did I. Teach me your arena, West-Khan. I would like to lose to someone, honestly, and still stand up after.
 **Basilio:** Ha! Now *that's* the spirit! Come on, Conqueror. First round's on me.
+
+
+---
+
+# The children together (to A)
+
+## Orso & Lucina
+*As "Marth," Lucina knocked Lon'qu flat and took his place as Basilio's champion (Ch 4). In Orso's world, Lon'qu taught him the sword.*
+
+### C
+**Orso:** You! You're the one who beat Lon'qu!
+**Lucina:** ...That was some time ago.
+**Orso:** Father says you knocked him flat in one evening. *Lon'qu*. In my world he taught me the sword. I never landed a hit on him. Not once in ten years.
+**Lucina:** He was tired that night. And he didn't expect much from a stranger in a mask.
+**Orso:** Ha! Modest, too. Fight me.
+**Lucina:** No.
+**Orso:** I'll put a barrel on it.
+**Lucina:** I don't wager, Orso.
+**Orso:** Two barrels.
+**Lucina:** *(walking away)* Still no.
+
+### B
+**Lucina:** You've been following me.
+**Orso:** I've been *studying* you. Different thing. You drop your left shoulder before a thrust.
+**Lucina:** I do not.
+**Orso:** Just a hair. Lon'qu would've seen it. I suppose he was tired.
+**Lucina:** ...Fine. One match. No wager.
+**Orso:** None at all?
+**Lucina:** None.
+**Orso:** *(after the match, flat on his back)* Gods. All right. You don't drop your shoulder.
+**Lucina:** I may. A little. You were just too slow to use it.
+**Orso:** Ha! Rematch tomorrow. And I'm betting on myself, whether you like it or not.
+
+### A
+**Lucina:** You hold a sword like a man who's had to win every time.
+**Orso:** Ferox crowns whoever wins the arena. I was fifteen when it was my turn to hold it. Lose once and you're not the Khan anymore.
+**Lucina:** I was the Exalt at sixteen. No arena. Just a council that looked at me and saw my father's empty chair.
+**Orso:** Did they challenge you?
+**Lucina:** Not with swords. With silence. Which was worse, I think.
+**Orso:** I'll take the swords. At least you can hit back.
+**Lucina:** *(a short laugh)* Perhaps that's why I took Basilio's coin. In the arena, I knew where I stood.
+**Orso:** And you knocked Lon'qu flat.
+**Lucina:** And I knocked Lon'qu flat.
+**Orso:** Rematch?
+**Lucina:** ...One barrel. On me.
+**Orso:** Ha! Now we're talking.
+
+---
+
+## Orso & Owain
+
+### C
+**Owain:** Behold! *Radiant Dawn Bladefall!*
+**Orso:** *(the training dummy is untouched)* ...Did it work?
+**Owain:** The technique is still... maturing.
+**Orso:** I'll give you five to one it never works.
+**Owain:** You'd bet against the hidden power of my sword hand?!
+**Orso:** Happily. What else has it got?
+**Owain:** *Crimson Fury Eclipse!*
+**Orso:** Ten to one.
+
+### B
+**Owain:** Aha! You were *watching* Crimson Fury Eclipse this morning!
+**Orso:** I've money on it. Of course I was watching.
+**Owain:** And?
+**Orso:** You hit the dummy.
+**Owain:** I hit the dummy!
+**Orso:** You also hit the fence, the water barrel, and Frederick's boots.
+**Owain:** A technique of such might cannot be contained!
+**Orso:** Ha! Frederick didn't think so. He's looking for you, by the way.
+**Owain:** ...Then I must vanish into the shadows.
+
+### A
+**Orso:** You never say the move's name when it matters. In a real fight.
+**Owain:** Hm? Of course I do.
+**Orso:** You don't. I've watched. In practice, it's "Radiant this" and "Eclipse that." Out there, you go quiet.
+**Owain:** ...Out there, there's no time.
+**Orso:** I used to do the same with laughing. Laughed in every fight for years. Then one day a man got his axe a hair from my neck, and I realized I'd stopped.
+**Owain:** What did you do?
+**Orso:** Started again the next morning. Louder.
+**Owain:** Hmph. *(he draws his sword)* Very well. Watch closely. This one has no name yet.
+**Orso:** Ten to one it hits the fence.
+**Owain:** You're on!
+
+---
+
+## Orso & Corvina
+
+### C
+**Corvina:** You owe Inigo three gold.
+**Orso:** Do I?
+**Corvina:** And Vaike a barrel of ale. And Lucina one as well. And Kjelle's armor gets polished every morning for a week.
+**Orso:** ...How do you know all that?
+**Corvina:** I write it down. Somebody has to. You certainly don't.
+**Orso:** Ha! A bookkeeper! Every Khan needs one.
+**Corvina:** I'm not *your* bookkeeper.
+**Orso:** Not yet!
+
+### B
+**Orso:** Bookkeeper! How do I stand?
+**Corvina:** I told you not to call me that. You're down forty-one gold, six barrels, and one horse.
+**Orso:** A horse? Whose?
+**Corvina:** Sully's. You bet it on Owain's new technique.
+**Orso:** ...It hit the fence, didn't it.
+**Corvina:** It hit the fence.
+**Orso:** Ah, well. Easy come, easy go.
+**Corvina:** It was *never* your horse, Orso. It's Sully's. She's going to kill you.
+**Orso:** Hm. Write that down, too. I'll want to know how it ends.
+
+### A
+**Corvina:** I don't understand you. You lose more than you win. Why keep betting?
+**Orso:** Because I'm good at losing. That's what nobody gets.
+**Corvina:** That isn't a skill.
+**Orso:** It is in Ferox. Lose a wager, you pay up, shake hands, and drink together. Lose in the arena, you lose your crown. I'll take the first kind every time.
+**Corvina:** ...So the wagers are practice. For losing things that don't matter.
+**Orso:** Ha! Now you're thinking like a Khan.
+**Corvina:** *(she turns to a fresh page)* Fine. New ledger. Things that don't matter.
+**Orso:** And the horse?
+**Corvina:** The horse goes in the other one.
+
+---
+
+## Corvina & Severa
+
+### C
+**Severa:** Ugh. Are you seriously writing down what I'm saying?
+**Corvina:** Only the good parts.
+**Severa:** There aren't any good parts! I was complaining!
+**Corvina:** You complain very precisely. "Mother's hair is perfect even after a battle, and mine looks like a wet cat." That's a good line.
+**Severa:** Give me that!
+**Corvina:** No.
+
+### B
+**Severa:** So your mom's Aversa. The *dark flier*. The one who tried to kill everyone.
+**Corvina:** Tried. She's better now. And your mother's Cordelia. The one who's perfect at everything.
+**Severa:** Don't. Just don't.
+**Corvina:** Everyone stares at her. Everyone stares at mine, too. They're just hoping for different things.
+**Severa:** ...Huh. Okay. That's actually kind of the worst.
+**Corvina:** It is.
+**Severa:** So what do you do about it?
+**Corvina:** Win at things. Loudly. You?
+**Severa:** Complain. Loudly.
+**Corvina:** Hm. Mine's better.
+
+### A
+**Severa:** I read your notebook.
+**Corvina:** You *what*?
+**Severa:** You left it on the table! It was open! And you wrote about me. "Severa is the best fighter of us. She doesn't believe it."
+**Corvina:** ...That was a private observation.
+**Severa:** It's dumb. I'm not the best.
+**Corvina:** I keep records. Your wins against the rest of us are better than anyone's but Lucina's. Look. Numbers don't flatter people.
+**Severa:** ...Fine. Maybe I'm a *little* good.
+**Corvina:** I'll write that down.
+**Severa:** Don't you dare!
+**Corvina:** *(writing)* "Severa admits to being a little good."
+
+---
+
+## Corvina & Laurent
+
+### C
+**Laurent:** Corvina. You are documenting the battle.
+**Corvina:** So are you.
+**Laurent:** Indeed. Might I compare notes? You recorded that the left flank fell back at the second bell.
+**Corvina:** Because it did.
+**Laurent:** It fell back at the *third* bell.
+**Corvina:** Second.
+**Laurent:** Third. I was standing beside the bell.
+**Corvina:** ...Then the bell was wrong.
+
+### B
+**Laurent:** I have reviewed your notes. Your observations are thorough. Your conclusions are, I'm afraid, often a matter of spite.
+**Corvina:** Such as?
+**Laurent:** "Morgan's plan worked, but only by accident."
+**Corvina:** That's accurate.
+**Laurent:** He was explaining the plan aloud an hour before.
+**Corvina:** Then he got lucky for an hour.
+**Laurent:** ...I see. Shall I note that I disagree?
+**Corvina:** Write whatever you like. I'll know you're wrong.
+
+### A
+**Laurent:** Might I ask why you write everything? Mine is a scholar's habit. Mother's, really. Yours seems different.
+**Corvina:** Mine is my mother's too. Different reasons.
+**Laurent:** Oh?
+**Corvina:** She didn't trust her own memory. Someone had tampered with it, once. So she wrote things down to be sure they'd happened.
+**Laurent:** ...That is a far better reason than mine.
+**Corvina:** Is it? Yours is just curiosity.
+**Laurent:** Curiosity has never been taken from me. I suppose I have never needed to guard it.
+**Corvina:** *(she slides her notebook over)* The second bell. Write it in yours as well. Then there are two records.
+**Laurent:** It was the third bell.
+**Corvina:** Two records, Laurent.
+**Laurent:** ...Very well. "Second bell, by some accounts."
+
+---
+
+## Fay'lin & Gerome
+
+### C
+**Gerome:** You. Stop feeding Minerva.
+**Fay'lin:** I wasn't! ...Okay, I was. Just a little. She was looking at my apple.
+**Gerome:** She looks at everything. That doesn't mean she eats it.
+**Fay'lin:** She ate it, though. Core and all. And then she looked at my hat.
+**Gerome:** Do not feed her the hat.
+**Fay'lin:** I wasn't going to! It's Pa's hat!
+**Gerome:** ...Fine. Apples only. No hats.
+
+### B
+**Fay'lin:** Minerva likes having her chin scratched. Did you know that?
+**Gerome:** I know everything about Minerva. I've known her longer than I've known anyone.
+**Fay'lin:** Then why don't you scratch her chin?
+**Gerome:** ...I do.
+**Fay'lin:** Not where anyone can see!
+**Gerome:** That's the point.
+**Fay'lin:** Back home, Pa said animals know who's soft-hearted. They follow 'em around. Minerva follows you everywhere.
+**Gerome:** She follows me because I have the meat.
+**Fay'lin:** Hee hee. Sure.
+
+### A
+**Fay'lin:** Gerome? Can I ask why you wear the mask?
+**Gerome:** No.
+**Fay'lin:** Okay! *(she goes back to brushing Minerva)*
+**Gerome:** ...You're not going to press?
+**Fay'lin:** You said no. Pa always said, if a cow won't come out of the barn, you don't drag it. You leave the door open and put some hay down.
+**Gerome:** Did you just compare me to a cow?
+**Fay'lin:** A nice cow!
+**Gerome:** *(a long pause; something that may be a laugh)* ...Minerva's chin. The left side. She likes that side best.
+**Fay'lin:** Really? *(scratching)* Oh, she *does*!
+**Gerome:** Don't tell anyone I told you.
+
+---
+
+## Fay'lin & Nah
+
+### C
+**Fay'lin:** Nah! Want to help me plant beans?
+**Nah:** Plant beans? We're marching tomorrow.
+**Fay'lin:** That's why they're going in this pot. They can march too!
+**Nah:** Is that... Frederick's soup pot?
+**Fay'lin:** He's got two!
+**Nah:** ...Fine. But I'm not getting my dress muddy.
+**Fay'lin:** *(already elbow-deep)* Okay!
+
+### B
+**Nah:** Can I ask you something? Doesn't it bother you? Being the youngest? Everyone treats you like a kid.
+**Fay'lin:** I am kind of a kid!
+**Nah:** I'm older than you, and I look younger than you. People pat me on the head. Like I'm a pet.
+**Fay'lin:** Ooh. I'd hate that.
+**Nah:** Thank you!
+**Fay'lin:** Want me to stand next to you? Then you look taller.
+**Nah:** ...That's not how that works.
+**Fay'lin:** It works if I slouch!
+
+### A
+**Nah:** Fay'lin! The pot! Come look!
+**Fay'lin:** Did they come up?!
+**Nah:** Three of them. Right through the dirt, after all that marching.
+**Fay'lin:** Nah, that's the best thing ever!
+**Nah:** I didn't think they'd make it. We never stay anywhere long enough for anything to grow.
+**Fay'lin:** They grew anyway. Beans are stubborn like that.
+**Nah:** ...Frederick wants his pot back, by the way.
+**Fay'lin:** He can have it when there's beans on 'em!
+**Nah:** I'll tell him. *(she brushes dirt off her dress, then stops caring)* Can I water them tomorrow?
+**Fay'lin:** Ha! We'll make a farmer of you yet.
