@@ -215,15 +215,15 @@ Where each fits (from the Supports tab's timeline):
 
 ### C
 **Corvina:** Your flank's exposed, Grima spawn.
-**Morgan:** Huh? Grima what?
-**Corvina:** Your *flank*.
-**Morgan:** Oh! Wait, no. That's bait. See, if the enemy takes the flank, the archers—
+**Morgan:** Ooh, straight for the family tree! *(he looks at the board)* Wait, no. That's bait. See, if the enemy takes the flank, the archers—
 **Corvina:** —are three turns too far back to cover it. I moved them while you were explaining.
-**Morgan:** You... did? *(he looks at the board)* You did! That's brilliant!
+**Morgan:** You... did? You did! That's brilliant!
 **Corvina:** You're supposed to be annoyed.
-**Morgan:** Why? I learned something! Do it again! ...Oh, and what's a "Grima spawn"? Is it a tactics term?
-**Corvina:** ...Yes. It means "loser."
-**Morgan:** Ha! Then I'll be one until I win. Again!
+**Morgan:** Why? I learned something! Do it again!
+**Corvina:** You're not going to say anything? About what I called you?
+**Morgan:** Hmm. Your flank's exposed, Aversa's daughter.
+**Corvina:** ...That's not even an insult.
+**Morgan:** I know! I'm terrible at those. Again!
 **Corvina:** You're insufferable. Fine. Again. And this time, try to keep up.
 
 ### B
@@ -233,11 +233,9 @@ Where each fits (from the Supports tab's timeline):
 **Morgan:** Not really! Mother says a tactician who sulks over a loss only learns how to sulk.
 **Corvina:** "Mother says." Everything's "Mother says" with you.
 **Morgan:** Because she's usually right!
-**Corvina:** Do you even know what she is? My mother served the Grimleal for years. She knows exactly what Validar made Ale for.
+**Corvina:** Then ask her where you came from.
 **Morgan:** ...What's that supposed to mean?
-**Corvina:** Did you never wonder why I call you Grima spawn?
-**Morgan:** You said it meant "loser."
-**Corvina:** It means in my world, Grima wore your mother's face. Everyone our age knows it. Lucina knows it. You're the only one who doesn't, because you can't remember a thing.
+**Corvina:** My mother served the Grimleal for years. She knew every one of Validar's plans for his vessel. In my world, Grima's vessel never had a son. Nobody had ever heard of a Morgan. So where *did* you come from, Grima spawn?
 **Morgan:** *(his smile is gone)* We're done for today.
 **Corvina:** Morgan—
 **Morgan:** I said we're done. Eleven to four. Write it down.
@@ -246,16 +244,16 @@ Where each fits (from the Supports tab's timeline):
 **Corvina:** You've been avoiding me.
 **Morgan:** I've been busy.
 **Corvina:** You've played Laurent three times. You hate playing Laurent. He takes an hour a move.
-**Morgan:** Laurent doesn't tell me my mother's a monster.
-**Corvina:** ...I didn't say that.
-**Morgan:** You said it was her face. So I asked Lucina. She told me all of it.
-**Corvina:** I'm sorry. Not for it being true. For how I said it. I wanted to win something you cared about.
-**Morgan:** It's not even her I keep thinking about. It's me. I don't remember my world, Corvina. Nobody knows where I came from. Not even me. What if I'm part of it somehow?
+**Morgan:** Laurent doesn't ask me where I came from.
+**Corvina:** ...No. He doesn't.
+**Morgan:** I asked Lucina, after. Whether there was a Morgan in her world. She'd never heard of me either.
+**Corvina:** I'm sorry. Not for asking. For how I asked. I wanted to win something you cared about.
+**Morgan:** I don't remember my world, Corvina. Nobody knows where I came from. Not even me. What if I'm part of it somehow? Part of *him*?
 **Corvina:** ...That's what you've been thinking? This whole time?
 **Morgan:** Since Lucina. Yes.
 **Corvina:** Then listen. I wrote down what I said to you. Every word. But I've been writing down your mother, too. Every time she puts herself between Grima's people and ours. Forty-three times, so far.
 **Morgan:** You've been keeping score on her?
-**Corvina:** I keep score on everything. Grima doesn't do that forty-three times. And you lose to me at tactics and *thank* me for it. Grima definitely doesn't do that.
+**Corvina:** I keep score on everything. Grima doesn't do that forty-three times. And whatever you are, you lose to me at tactics and *thank* me for it. Grima definitely doesn't do that.
 **Morgan:** *(a small laugh)* ...That's your proof?
 **Corvina:** It's written down. You know what I think of written things.
 **Morgan:** ...Eleven to four. I want a rematch. And this time, I'm keeping score.
