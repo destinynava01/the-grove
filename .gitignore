@@ -23,5 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Private plans for seeds; kept on this computer only
-ideas/
+# Private plans for seeds; kept on this computer only, except what's listed with ! below
+ideas/*
+!ideas/ales-awakening-supports.md
