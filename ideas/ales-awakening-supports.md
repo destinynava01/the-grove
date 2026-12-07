@@ -113,52 +113,52 @@ Where each fits (from the Supports tab's timeline):
 *Both join after Ch 25, so all four ranks share the last stretch before the Endgame. The Aversa from another world in Champions of Yore 2–3 suits the A.*
 
 ### C
-**Gangrel:** Well, well. My old tactician. Come to finish me off, or just to gloat?
+**Gangrel:** Well, well, well! My old tactician! Come to finish me off, or merely to gloat? Take your time, darling. I've nowhere to be. No kingdom, you see.
 **Aversa:** Neither, Your Majesty. You're not worth either anymore.
-**Gangrel:** "Your Majesty." Ha! There's no kingdom left to be Majesty of.
+**Gangrel:** "Your Majesty"! Bwa ha! There's nothing left to be Majesty of. I'm the king of a bedroll.
 **Aversa:** Then I'll call you what you are. A man who started a war because I whispered that he should.
-**Gangrel:** Don't flatter yourself. I'd have burned the world down without your whispering.
+**Gangrel:** Oh, don't flatter yourself. I'd have set the world alight without any whispering. You just handed me the kindling.
 **Aversa:** Would you? I was *very* good at whispering.
-**Gangrel:** ...You were. Plegia trusted you. I trusted you.
+**Gangrel:** ...You were. All of Plegia hung on your every breath. So did I. More fool me.
 **Aversa:** And I was Validar's, the whole time. I know. Spare me the speech.
-**Gangrel:** No speech. I've no right to one. We were both somebody's puppet, darling. Mine just had a crown on.
+**Gangrel:** Speech? Bwa ha! I've given my last speech, darling. We were both somebody's puppet. Mine just came with a crown and a very fetching cape.
 
 ### B
 **Aversa:** You're staring.
-**Gangrel:** You're humming. You never hummed in the palace.
+**Gangrel:** You're humming. All those years in the palace, I never once heard you hum. Plot, yes. Purr, frequently. Hum, never.
 **Aversa:** I didn't know I was. ...It's a lullaby. I don't know where I learned it.
 **Gangrel:** From your mother, I'd wager.
 **Aversa:** I don't know who my mother was, Gangrel. Validar gave me a childhood that never happened. Every memory before him is a painted set. Pretty, and hollow.
 **Gangrel:** Then the lullaby's the real thing. Painted sets don't hum.
 **Aversa:** ...That's oddly kind, coming from you.
-**Gangrel:** Don't spread it around. I've a reputation for madness to keep up.
+**Gangrel:** Kind? Bwa ha! Bite your tongue. Tell a soul and I'll deny it to my grave. I've a reputation for madness to maintain.
 **Aversa:** Your secret's safe with me. I'm excellent at keeping secrets. I had a whole life's worth of false ones.
 
 ### A
 *(After meeting the other Aversa, in Champions of Yore)*
 **Aversa:** Did you see her? The other me?
-**Gangrel:** Hard to miss. She had your face and twice the cruelty.
+**Gangrel:** Hard to miss, darling. Your face, your figure, and twice the cruelty. I confess I felt a little nostalgic.
 **Aversa:** She's what I'd have stayed. If Validar had lived. If I'd never learned the truth.
-**Gangrel:** She seemed to be enjoying herself.
-**Aversa:** She was. That's what frightens me. I *remember* enjoying it.
-**Gangrel:** ...I watched a woman throw herself off a cliff to end a war I started, and I laughed. I remember enjoying that, too.
+**Gangrel:** She seemed to be having a marvelous time.
+**Aversa:** She was. That's what frightens me. I *remember* having that time.
+**Gangrel:** ...I watched a woman step off a cliff to end a war I started, and I laughed till my sides ached. I remember enjoying that, too. Vividly. Most nights.
 **Aversa:** Gangrel...
-**Gangrel:** So don't ask me to tell you you're not her. I can't tell you that about myself. All I know is that we're the ones standing here, wishing we'd been different. She isn't.
+**Gangrel:** So don't ask me to tell you you're not her. I'd only be lying, and you'd know. You taught me how. All I can say is that we're the ones standing here, wishing we'd been different. She isn't. ...Bwa ha. Listen to me. Philosophizing. Plegia would be appalled.
 **Aversa:** Is that enough?
 **Gangrel:** It'll have to be. It's all either of us has got.
 
 ### S
-**Gangrel:** I had a speech for this. Very grand. Lots of shouting.
+**Gangrel:** I had a speech for this. Very grand. Trumpets. Lots of shouting. A small fire, for drama.
 **Aversa:** And?
-**Gangrel:** I burned it. Seemed fitting.
-**Aversa:** You're nervous. The Mad King of Plegia is nervous.
+**Gangrel:** I burned it. Seemed fitting. Also, I lit the small fire too early.
+**Aversa:** You're nervous. The Mad King of Plegia is *nervous*.
 **Gangrel:** Ex-mad. Ex-king. Very much nervous. Aversa, you and I have done terrible things, and I won't pretend a ring makes them smaller.
 **Aversa:** A ring?
-**Gangrel:** The only thing I kept from the palace. My mother's. Real. I checked. I'm told it's the one genuine thing about me.
+**Gangrel:** The one thing I took from the palace that I didn't steal. My mother's. Real gold. I bit it to be sure. I'm told it's the only genuine thing about me.
 **Aversa:** ...You want to give a real thing to a woman built out of fake ones.
 **Gangrel:** I want to give it to the woman who hums lullabies she can't remember learning. She's real enough for me.
-**Aversa:** *(she takes it)* If you ever betray me, I'll know how to ruin you. I wrote half your speeches.
-**Gangrel:** Ha! Darling, I'd expect nothing less.
+**Aversa:** *(she takes it)* If you ever betray me, I'll know exactly how to ruin you. I wrote half your speeches.
+**Gangrel:** Bwa ha ha! Darling, I'd expect nothing less.
 
 ---
 
@@ -534,22 +534,22 @@ Where each fits (from the Supports tab's timeline):
 
 ### C
 **Corvina:** ...You.
-**Gangrel:** Me? Have we met, darling? I'd remember a scowl like that.
+**Gangrel:** Me? Have we met, darling? I'd remember a scowl like that. It's very nearly as good as mine.
 **Corvina:** In my world, you traveled with us. You walked at the back, behind everyone, and made your own fire at the edge of camp. Every night, for as long as I can remember.
-**Gangrel:** Did I? Doing what?
-**Corvina:** Talking to yourself. Laughing at nothing. The others called you the mad man. Mother would say, "Leave him be, he's having a bad day." They were all bad days.
-**Gangrel:** ...And what did I say to you? In all those days?
+**Gangrel:** Did I! How mysterious of me. And what did I do at my lonely little fire? Brood magnificently?
+**Corvina:** Talked to yourself. Laughed at nothing. The others called you the mad man. Mother would say, "Leave him be, he's having a bad day." They were all bad days.
+**Gangrel:** Bwa ha... Well. Some things never change. And did this mad man ever deign to speak to you?
 **Corvina:** "Mind the step." Once, when I hit the target from fifty paces, "Good shot." I kept that one for a year.
 **Gangrel:** *(he goes very still, counting something in his head)* ...I see.
 **Corvina:** Don't. Whatever you're thinking. Don't.
 
 ### B
 **Corvina:** I asked her. Mother. The one here. I asked her what you were to her, in my world.
-**Gangrel:** And what did she say?
+**Gangrel:** Did you now. And what pearls did she drop?
 **Corvina:** She said, "Knowing the two of us? Everything, and we'd never have said so." ...You're my father. Aren't you.
-**Gangrel:** ...Probably. And knowing me, I never told you.
+**Gangrel:** ...Bwa ha. Well. That would explain the scowl. And knowing me, I never found the spine to tell you.
 **Corvina:** You were *right there*. At the edge of every camp. Every single day. I used to pretend my father was a knight. A scholar. A tactician, once, mostly to annoy Morgan. And all that time, he was the mad man at the back of the column.
-**Gangrel:** I walked behind you for years, girl, and most days I was still at the bottom of that cliff.
+**Gangrel:** Quite the fall, isn't it? From the Mad King of Plegia to a bad smell at the back of a march. I walked behind you for years, girl, and most days I was still at the bottom of that cliff.
 **Corvina:** That isn't an excuse.
 **Gangrel:** No. It's not. It's just the truth. I'm told you like those written down.
 
@@ -1328,3 +1328,254 @@ Where each fits (from the Supports tab's timeline):
 **Fay'lin:** He can have it when there's beans on 'em!
 **Nah:** I'll tell him. *(she brushes dirt off her dress, then stops caring)* Can I water them tomorrow?
 **Fay'lin:** Ha! We'll make a farmer of you yet.
+
+---
+
+## Inigo & Fay'lin
+
+### C
+**Inigo:** Well, hello there! Has anyone ever told you your smile could light up a whole battlefield?
+**Fay'lin:** Ooh, really? That'd be handy at night!
+**Inigo:** ...That's not quite what I meant.
+**Fay'lin:** Then what'd you mean?
+**Inigo:** It was a compliment. A flirtation. You're supposed to blush and giggle.
+**Fay'lin:** Oh! Okay! *(she giggles, very loudly)* Like that?
+**Inigo:** ...Gods, no. Never mind.
+
+### B
+**Fay'lin:** Inigo! I saw you dancing behind the supply wagons!
+**Inigo:** You did NOT. I mean, I wasn't. I was... stretching.
+**Fay'lin:** You were spinning! You were really good!
+**Inigo:** *(groaning)* Please don't tell anyone.
+**Fay'lin:** Why not? Back home, everybody danced at harvest. Even Pa, and he had a bad knee and two left feet.
+**Inigo:** It's different for me. My mother's a dancer. Everyone expects me to be as good as she is. If I never dance, I can't disappoint anybody.
+**Fay'lin:** Huh. That's dumb.
+**Inigo:** Thank you, Fay'lin. Very supportive.
+
+### A
+**Fay'lin:** Inigo! Dance with me!
+**Inigo:** What? Here? Now? Everyone can see!
+**Fay'lin:** It's a harvest dance! You can't do it wrong, it's just stomping. Pa did it with a bad knee!
+**Inigo:** I... All right. Just one. And if anyone laughs—
+**Fay'lin:** They'll be laughing at *me*. I'm awful! *(she stomps; he follows, then adds a spin without meaning to)*
+**Fay'lin:** Ooh! What was that?
+**Inigo:** ...My mother's turn. It just came out.
+**Fay'lin:** Do it again!
+**Inigo:** *(laughing)* Fine. But you have to learn it too. Fair trade.
+**Fay'lin:** Deal! ...Hey, Inigo? Your smile could light up a whole battlefield.
+**Inigo:** *(he goes red)* ...Oh, *now* you get it.
+
+---
+
+## Inigo & Corvina
+
+### C
+**Inigo:** Pardon me, miss, but I believe you dropped something. My heart.
+**Corvina:** *(writing)* Four.
+**Inigo:** ...Four?
+**Corvina:** Out of ten. It's been done. I've heard it from you twice this week. Once to Severa, and once to Cordelia's pegasus.
+**Inigo:** I did not say it to the pegasus!
+**Corvina:** You were facing it. Severa had left.
+**Inigo:** ...Okay. That one doesn't count.
+
+### B
+**Inigo:** All right. I've been practicing. Are you a tome? Because I can't stop reading you.
+**Corvina:** Six. Points for tailoring it to me. Minus two for the delivery. You winced.
+**Inigo:** I did not wince!
+**Corvina:** You always wince right before the end. Like you expect to be slapped.
+**Inigo:** ...Usually I am.
+**Corvina:** That's your problem. You don't believe a word of it, so neither do they.
+**Inigo:** Ouch. Is that going in the book too?
+**Corvina:** Everything goes in the book.
+
+### A
+**Inigo:** No line this time, Corvina. I just want to know why you keep score of my flirting. You don't keep score of anyone else's.
+**Corvina:** Nobody else flirts this badly.
+**Inigo:** Fair. But really.
+**Corvina:** ...Because you keep trying. You get slapped, you get laughed at, and the next day you're out there again. It's sort of impressive.
+**Inigo:** It's sort of pathetic.
+**Corvina:** Those aren't opposites. Here. *(she tears out a page)* Your best one. You said it to Severa last week, when you thought no one was listening. You didn't wince.
+**Inigo:** *(reading)* ..."I like it when you're angry with me. It means you're still here." I said that?
+**Corvina:** Ten out of ten. Say it again. To her, not me.
+**Inigo:** ...Corvina, I could kiss you.
+**Corvina:** Two.
+
+---
+
+## Yarne & Orso
+
+### C
+**Yarne:** Are you *insane*? You charged three axe fighters at once!
+**Orso:** And won! You saw!
+**Yarne:** I saw your odds! I worked them out. One in eight that you'd survive.
+**Orso:** One in eight! Ha! I'd have taken one in twenty.
+**Yarne:** That's the most horrifying thing anyone's ever said to me.
+**Orso:** I'll wager you a barrel I can say something more horrifying by supper.
+**Yarne:** *(backing away)* No! No wagers! The last taguel does not gamble!
+
+### B
+**Orso:** Yarne! What are the odds on today's skirmish?
+**Yarne:** For you? Terrible. For me? Fine, because I'll be at the back. Way at the back.
+**Orso:** You keep a whole book of odds, don't you? Like a bookie!
+**Yarne:** It's a survival journal! Every battle, every enemy, every way I could get killed. If the taguel are going to last, *somebody* has to be careful.
+**Orso:** Ha! You'd have made a fortune in the Feroxi arena.
+**Yarne:** I'd have made a fortune by never going *into* the Feroxi arena.
+**Orso:** ...That's fair, actually.
+
+### A
+**Yarne:** I don't get you. You know the odds. You know them better than I do. And you still charge in.
+**Orso:** Somebody's got to be at the front, Yarne. If it's not me, it's Kjelle. Or Lucina. Or you.
+**Yarne:** It's never going to be me.
+**Orso:** I know. That's why I charge.
+**Yarne:** ...Oh. That's... Well, that's annoyingly noble.
+**Orso:** Ha! Don't tell anyone. They'll stop betting against me.
+**Yarne:** *(opening his journal)* I'm changing your odds. One in six.
+**Orso:** Only one in six?!
+**Yarne:** I'm adding a rabbit to watch your back. Me. From very far away.
+
+---
+
+## Noire & Fay'lin
+
+### C
+**Fay'lin:** Hi! I'm Fay'lin! You're Noire, right? You're always by yourself.
+**Noire:** Eep! I-I'm sorry! I'll go!
+**Fay'lin:** No, stay! I brought too many apples. Gerome won't let me give Minerva any more.
+**Noire:** You... want to share apples with me?
+**Fay'lin:** Sure! Why not?
+**Noire:** Most people don't. Mother says it's because I have a cursed aura.
+**Fay'lin:** Does it make apples taste funny?
+**Noire:** ...I don't think so?
+**Fay'lin:** Then it's fine!
+
+### B
+**Noire:** Fay'lin... aren't you scared of me? Even a little? You saw me in battle yesterday.
+**Fay'lin:** The "BLOOD AND THUNDER" part? That was amazing!
+**Noire:** It wasn't amazing! It was mortifying! I screamed at a wyvern!
+**Fay'lin:** And it flew away! I've never seen a wyvern scared of anybody!
+**Noire:** ...It did fly away, didn't it.
+**Fay'lin:** Pa said everybody's got a loud part and a quiet part. Yours are just really far apart.
+**Noire:** *(a small, surprised laugh)* That's one way to put it.
+
+### A
+**Noire:** Fay'lin! I made you something. A charm. For luck.
+**Fay'lin:** For me? Ooh, is it cursed?
+**Noire:** No! Well. Mother helped. So... maybe a little.
+**Fay'lin:** Hee hee! What does it do?
+**Noire:** It's supposed to keep bad luck away. I don't know if it works. Nothing I make ever works.
+**Fay'lin:** *(putting it on)* Then we'll find out! If I trip in battle, it's broken.
+**Noire:** And if you don't?
+**Fay'lin:** Then you made a lucky charm, Noire! I can't do that!
+**Noire:** ...I'd like that. Being good at something without shouting.
+**Fay'lin:** You can still shout a little. I like the shouting.
+**Noire:** *(softly)* ...Blood and thunder.
+**Fay'lin:** Ha! There it is!
+
+---
+
+## Cynthia & Corvina
+
+### C
+**Cynthia:** Halt, villain! Your evil schemes end here!
+**Corvina:** ...Excuse me?
+**Cynthia:** I'm practicing! Every hero needs an archenemy, and you're perfect! Your mom's Aversa! You wear a lot of black! You laugh at people!
+**Corvina:** I laugh at *Morgan*.
+**Cynthia:** Villainously!
+**Corvina:** ...Fine. *(she smirks)* "Fool! You think you can stop me with *that* pose?"
+**Cynthia:** Ooh, you're GOOD at this!
+
+### B
+**Cynthia:** Okay, so in this scene, you've captured the princess—
+**Corvina:** Who's the princess?
+**Cynthia:** Lucina said no. So it's a sack of flour with a crown on.
+**Corvina:** I'm holding a sack of flour hostage.
+**Cynthia:** A *royal* sack of flour! Then I swoop in on my pegasus and—
+**Corvina:** And I hit you with a fire tome, because you announced your attack from forty feet away. Heroes always do that.
+**Cynthia:** ...Wait. Do they?
+**Corvina:** Every hero I've ever read about. It's why the villains win in the first act.
+**Cynthia:** Oh no. You're right. I have to rethink *everything*.
+
+### A
+**Cynthia:** Corvina! I didn't announce my attack today! I just swooped!
+**Corvina:** I saw. You took out that sniper before he knew you were there.
+**Cynthia:** And it was SO weird. Nobody heard my hero line. I didn't even get to pose.
+**Corvina:** But you saved Severa.
+**Cynthia:** I did! ...Huh. So that's what it feels like. Without the line.
+**Corvina:** Quieter. Better, though.
+**Cynthia:** ...Can I still do the pose afterward? Just a little one?
+**Corvina:** I'd be disappointed if you didn't. Villains need something to sneer at.
+**Cynthia:** You'll sneer at my pose?!
+**Corvina:** Every single time.
+**Cynthia:** Best archenemy EVER!
+
+---
+
+## Morgan & Orso
+
+### C
+**Orso:** Morgan! What's the plan for tomorrow?
+**Morgan:** Why? Do you want to help?
+**Orso:** I want to bet on it. Half the camp's laying odds on your plans now.
+**Morgan:** They're *betting* on my plans?!
+**Orso:** Your last three worked. The odds are short. I'm taking the long side.
+**Morgan:** You're betting *against* me?
+**Orso:** Somebody's got to keep it interesting!
+
+### B
+**Morgan:** You lost! Ha! My plan worked!
+**Orso:** It did. I'm out two barrels. Worth it, though. How did you know their cavalry would swing wide?
+**Morgan:** I didn't, really. I just... felt it. Like I'd seen it before. That happens a lot. Things feel familiar, but I can't remember why.
+**Orso:** Huh. Like a hand of cards you've seen dealt before.
+**Morgan:** Exactly like that!
+**Orso:** In Ferox, we'd call that luck. Lucky men get challenged twice as often.
+**Morgan:** That doesn't sound lucky at all.
+**Orso:** It isn't! Ha!
+
+### A
+**Orso:** Morgan. I'm betting on you tomorrow. First time.
+**Morgan:** Really? Why now?
+**Orso:** Because the odds went long. Word's gone round about your memory. They think you'll freeze.
+**Morgan:** ...Do you think I will?
+**Orso:** I was fifteen with a crown I didn't want. I didn't know how to be a Khan either. Nobody does, the first time.
+**Morgan:** What did you do?
+**Orso:** Showed up. Grinned. Won enough to keep showing up.
+**Morgan:** ...That's not a plan.
+**Orso:** It's the only one I've ever had! And I've got a barrel on yours.
+**Morgan:** Then I'd better not lose you a barrel.
+**Orso:** Ha! Now *that's* a plan.
+
+---
+
+## Morgan & Fay'lin
+
+### C
+**Fay'lin:** Morgan! I lost Pa's hat! You're a tactician, help me find it!
+**Morgan:** A search operation! Okay. We divide the camp into quarters, sweep from one end to the other, and—
+**Fay'lin:** Ooh, that sounds fancy.
+**Morgan:** —and we question witnesses. When did you last see it?
+**Fay'lin:** This morning, when I put it on.
+**Morgan:** ...Fay'lin. Check your head.
+**Fay'lin:** *(she does)* ...Oh! Hee hee! Good plan!
+
+### B
+**Morgan:** Fay'lin, can I ask you something? You lost your whole world, like I did. But you're always so cheerful.
+**Fay'lin:** You're cheerful too!
+**Morgan:** I don't remember mine. It's easy to be cheerful when there's nothing to miss. You remember everything.
+**Fay'lin:** Not everything! I forget my hat a lot.
+**Morgan:** You know what I mean.
+**Fay'lin:** ...Yeah. I remember. I just keep the good parts out front. The rest can sit in the back. Like Pa's hat on its hook.
+**Morgan:** That's... actually a pretty good system.
+**Fay'lin:** You can borrow it! It's not a fancy tactic, though.
+
+### A
+**Fay'lin:** Morgan! Corvina says you remembered something!
+**Morgan:** A little! Mother, tapping her quill three times before every move. Tap, tap, tap. That's all. I don't even know where we were.
+**Fay'lin:** That's wonderful!
+**Morgan:** And today, at the war table, she did it. Tap, tap, tap. Exactly the same.
+**Fay'lin:** Did you tell her?
+**Morgan:** Not yet. What would I say? "Hello, Mother, I remember your quill"?
+**Fay'lin:** Hee hee. That's a good start!
+**Morgan:** I want to keep it out front, like you said. I just need a plan for how to—
+**Fay'lin:** Morgan. *(she drops her pa's hat on his head)* Check your head.
+**Morgan:** ...What does that mean?
+**Fay'lin:** It means the plan's already there. Go tell her!
