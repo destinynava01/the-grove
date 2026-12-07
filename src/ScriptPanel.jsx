@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CHAPTERS, asAvatar, chapterLabel, loadScript, onlyPresent, textPage, versions, wikiUrl } from './awakening'
+import { CHAPTERS, asAvatar, chapterLabel, draftIndex, inDraft, loadScript, onlyPresent, textPage, versions, wikiUrl } from './awakening'
 
 // The game's script for the chapter I'm writing (or a DLC chapter, or a character's support conversations), read live
 // from the Fire Emblem Wiki, beside my draft. Each part can be ticked off once my version covers it, so nothing in the
@@ -37,6 +37,15 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
   const showMine = (on) => { setMine(on); try { localStorage.setItem(MINE, on ? 'mine' : 'all') } catch { /* storage blocked */ } }
   const unfold = (key) => setOpened((o) => new Set(o).add(key))
   const text = (s) => asAvatar(s, asAle ? avatar : null)
+
+  // Lines my draft already says (in my own words or the game's): 2 written, 1 partly, 0 not yet. Follows the saved
+  // draft, so it catches up a moment after I stop typing.
+  const index = useMemo(() => draftIndex(chapter.body), [chapter.body])
+  const written = (says) => {
+    const share = inDraft(says, index, { avatar, female: world.female })
+    if (share >= 0.8) return 2
+    return share >= 0.5 && says.split(/\s+/).length >= 8 ? 1 : 0
+  }
 
   // In "my story" mode, a version that isn't mine shows as one folded line (its parts inside it fold with it)
   const notMine = (s) => mine && fate.get(s.key) === false
@@ -79,6 +88,9 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
             <label className="flex items-center gap-1.5" title="Scenes the game tells several ways show the version from your bonds">
               <input type="checkbox" checked={mine} onChange={(e) => showMine(e.target.checked)} className="h-3.5 w-3.5 accent-sky-300" /> Only my story's versions
             </label>
+            <span className="flex items-center gap-1.5" title="Lines your draft already says, in the game's words or close to them (it checks what's saved)">
+              <span className="h-3 w-1 rounded-full bg-emerald-400/80" aria-hidden="true" /> Written
+            </span>
             <label className="flex items-center gap-1.5">
               <input type="checkbox" checked={asAle} onChange={(e) => setAsAle(e.target.checked)} className="h-3.5 w-3.5 accent-sky-300" /> Call Robin {avatar}
             </label>
@@ -94,13 +106,13 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
         {groups.map(({ head, parts }) => (notMine(head) && !opened.has(head.key)
           ? <Folded key={head.key} title={head.title} onOpen={() => unfold(head.key)} />
           : (
-            <details key={head.key} open={head.title !== 'In battle' && !supports} className={`script-part mb-3 ${notMine(head) ? 'opacity-60' : ''}`}>
+            <details key={head.key} open={!supports} className={`script-part mb-3 ${notMine(head) ? 'opacity-60' : ''}`}>
               <summary className="flex cursor-pointer items-center gap-2 py-1 font-display text-base font-bold text-white">
                 <Beat on={beats.includes(head.key)} onToggle={() => toggle(head.key)} label={head.title} />
                 {head.title}
                 {fate.get(head.key) === true && <Yours />}
               </summary>
-              <Lines lines={lines(head)} text={text} />
+              <Lines lines={lines(head)} text={text} written={written} />
               {parts.filter((s) => !(mine && insideFolded(s))).map((s) => (
                 <div key={s.key} className={`mt-3 ${notMine(s) && opened.has(s.key) ? 'opacity-60' : ''}`} style={{ paddingLeft: `${(s.level - 3) * 0.75}rem` }}>
                   {notMine(s) && !opened.has(s.key) ? <Folded title={s.title} onOpen={() => unfold(s.key)} /> : (
@@ -110,7 +122,7 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
                         {s.title}
                         {fate.get(s.key) === true && <Yours />}
                       </p>
-                      <Lines lines={lines(s)} text={text} />
+                      <Lines lines={lines(s)} text={text} written={written} />
                       {mine && onlyPresent(s, world)?.length === 0 && s.lines.length > 0 && (
                         <p className="mt-1 italic text-lichen/45">Whoever speaks here in your story has no line of their own in this list, so none of these are said.</p>
                       )}
@@ -143,12 +155,20 @@ function Beat({ on, onToggle, label }) {
   )
 }
 
-function Lines({ lines, text }) {
+// A line my draft has gets a green bar and wash (a faint bar when it's only partly there)
+const MARK = [
+  'border-transparent',
+  'border-emerald-400/35',
+  'rounded-r border-emerald-400/80 bg-emerald-400/10',
+]
+const MARK_TITLE = [undefined, 'Partly in your draft', 'In your draft']
+
+function Lines({ lines, text, written }) {
   if (!lines.length) return null
   return (
     <div className="mt-1 space-y-1.5 text-base leading-snug">
       {lines.map((l, i) => ('who' in l
-        ? <p key={i}><span className="font-bold text-ember/90">{text(l.who) || '???'}:</span> <span className="text-lichen/85">{text(l.says)}</span></p>
+        ? <p key={i} className={`-ml-2 border-l-2 py-0.5 pl-2 ${MARK[written(l.says)]}`} title={MARK_TITLE[written(l.says)]}><span className="font-bold text-ember/90">{text(l.who) || '???'}:</span> <span className="text-lichen/85">{text(l.says)}</span></p>
         : <p key={i} className={l.choice ? 'pt-2 font-display text-sm font-bold tracking-wide text-sky-200/85' : 'italic text-lichen/50'}>{text(l.note)}</p>))}
     </div>
   )

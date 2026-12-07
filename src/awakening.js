@@ -179,6 +179,32 @@ export function asAvatar(text, name) {
     .replace(/<[^<>/]+\/[^<>]+>/g, (m) => m.slice(1, -1))
 }
 
+// ---- What my draft already says ----
+// How much of a script line is in my chapter, from 0 to 1, so the panel can mark the lines I've written. I retell the
+// lines in my own words, so this is loose: it counts the line's words that sit in a run of three the draft also has
+// ("pay this actress", "into our flock"). A line of one or two words has to be in the draft whole.
+const wordsOf = (s) => (s.toLowerCase().replace(/['’‘]/g, '').match(/[a-z0-9]+/g) ?? [])
+const scriptWords = (says, avatar, female) => wordsOf(
+  says.replace(/<([^<>/\s]+)\/([^<>\s]+)>/g, (_, him, her) => (female ? her : him)).replace(/\bRobin\b/g, avatar || 'Robin'))
+
+export function draftIndex(body) {
+  const w = wordsOf(body ?? '')
+  const runs = new Set()
+  for (let i = 0; i + 2 < w.length; i++) runs.add(`${w[i]} ${w[i + 1]} ${w[i + 2]}`)
+  return { runs, all: ` ${w.join(' ')} ` }
+}
+
+export function inDraft(says, index, { avatar, female } = {}) {
+  const w = scriptWords(says ?? '', avatar, female)
+  if (!w.length) return 0
+  if (w.length < 3) return index.all.includes(` ${w.join(' ')} `) ? 1 : 0
+  const covered = new Array(w.length).fill(false)
+  for (let i = 0; i + 2 < w.length; i++) {
+    if (index.runs.has(`${w[i]} ${w[i + 1]} ${w[i + 2]}`)) covered[i] = covered[i + 1] = covered[i + 2] = true
+  }
+  return covered.filter(Boolean).length / w.length
+}
+
 // ---- Which version is mine ----
 // Scripts hold every version of a scene: Chrom's proposal to each possible wife, Lucina meeting each possible mother,
 // "If Robin is Lucina's mother (female only)", "Chrom talks to Kjelle if he is her father"... Given my bonds and
