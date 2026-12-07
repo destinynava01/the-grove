@@ -25,7 +25,7 @@ export const NEW_GAMES = [
 // The ones already chosen for my own children, by name; anyone else takes the next unused game
 const CHOSEN = { orso: ['Fighter', 'January 20'], corvina: ['Dark Mage', 'July 26'], "fay'lin": ['Myrmidon', 'September 17'] }
 
-export const gameOf = (birthday) => NEW_GAMES.find(([d]) => d === birthday)?.[1] ?? null
+
 
 // A character's profile: the game's (or my defaults for my own children), with anything I've changed on top
 export function profileOf(c, { originals = [], roster = {} } = {}) {

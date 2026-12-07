@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { PORTRAIT_CHOICE, castWith, portraitUrl, wikiUrl } from './awakening'
-import { NEW_GAMES, dayOfYear, gameOf, profileOf } from './rosterData'
+import { dayOfYear, profileOf } from './rosterData'
 import { aboutCharacter } from './storyGuide'
 
 // The army's roster, as the game keeps one: everyone's portrait, class and birthday, and a page for each with what the
@@ -69,7 +69,7 @@ export function Roster({ bonds, chapters, avatar }) {
                 className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-black/25 p-2 text-left transition hover:border-sky-200/40 hover:bg-sky-200/5">
                 <Face src={portrait(c)} name={name(c.id)} size="h-12 w-12" />
                 <span className="min-w-0">
-                  <span className="block truncate font-display text-sm font-bold text-white">{name(c.id)}{c.original && <span className="ml-1 text-ember/80" title="One of your own">✦</span>}</span>
+                  <span className="block truncate font-display text-sm font-bold text-white">{name(c.id)}</span>
                   <span className="block truncate text-sm text-lichen/70">{p.cls || '—'}</span>
                   <span className="block truncate text-xs text-lichen/45">{p.birthday || 'No birthday yet'}</span>
                 </span>
@@ -103,7 +103,6 @@ function Page({ c, profile, portrait, name, partner, kids, met, onPick, onChange
   const field = 'mt-1 block w-full rounded-lg border border-white/15 bg-black/40 px-3 py-1.5 text-base text-lichen focus:border-sky-200/50 focus:outline-none'
   const love = partner(c.id)
   const parents = c.parent ? [c.parent, partner(c.parent)].filter(Boolean) : []
-  const game = gameOf(draft.birthday)
   const link = (id) => <button key={id} type="button" onClick={() => onPick(id)} className="underline decoration-dotted hover:text-white">{name(id)}</button>
   const join = (ids) => ids.flatMap((id, i) => (i ? [', ', link(id)] : [link(id)]))
   async function keep() {
@@ -122,7 +121,6 @@ function Page({ c, profile, portrait, name, partner, kids, met, onPick, onChange
               <button type="button" onClick={onClose} className="text-2xl leading-none text-lichen/50 hover:text-lichen" aria-label="Close">×</button>
             </div>
             {c.id === 'robin' && name('robin') !== 'Robin' && <p className="text-sm text-lichen/50">Robin, in the game</p>}
-            {c.original && <p className="text-sm text-ember/80">✦ One of your own, from the future</p>}
             <div className="mt-2 space-y-0.5 text-base text-lichen/80">
               {love && <p>♥ {link(love)}</p>}
               {parents.length > 0 && <p>Child of {join(parents)}</p>}
@@ -139,16 +137,14 @@ function Page({ c, profile, portrait, name, partner, kids, met, onPick, onChange
             <input value={draft.cls} onChange={(e) => set('cls', e.target.value)} maxLength={60} className={field} />
           </label>
           <label className="font-display text-xs tracking-wide text-lichen/60">Birthday
-            <input value={draft.birthday} onChange={(e) => set('birthday', e.target.value)} maxLength={40} list="new-game-days"
+            <input value={draft.birthday} onChange={(e) => set('birthday', e.target.value)} maxLength={40}
               placeholder={c.id === 'robin' ? 'Yours to choose' : 'Month day'} className={field} />
           </label>
         </div>
-        <datalist id="new-game-days">{NEW_GAMES.map(([d, g]) => <option key={d} value={d}>{g}</option>)}</datalist>
-        {game && <p className="mt-1 text-xs italic text-lichen/50">The day Fire Emblem {game} came out, as the game's children are born on Fire Emblem release days.</p>}
 
         <label className="mt-3 block font-display text-xs tracking-wide text-lichen/60">In your story
           <textarea value={draft.about} onChange={(e) => set('about', e.target.value)} maxLength={4000} rows={6}
-            placeholder={c.original ? 'Who they are: looks, temper, what they want, who they take after…' : 'How they differ in your telling, things to remember, where they\'re headed…'}
+            placeholder="Who they are in your telling: things to remember, where they're headed…"
             className={`${field} resize-y`} />
         </label>
         <div className="mt-3 flex items-center gap-3">
