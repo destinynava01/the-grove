@@ -15,6 +15,14 @@ Where each fits (from the Supports tab's timeline):
 | Priam & Anna (to A) | After Ch 25 | A light breather between the heavier late scenes |
 | Walhart & Tiki (to A) | After Ch 25 | Before the Endgame, when faith in Naga matters most |
 | Yen'fay & Emmeryn (to A) | After Ch 25 | Quiet scenes; after Yen'fay and Say'ri's first talk |
+| Flavia & Orso, Basilio & Orso (to A) | When Orso arrives | Soon after he arrives; Basilio's B after Basilio's return |
+| Aversa & Corvina, Gangrel & Corvina (to A) | When Corvina arrives | After Ch 25, before the Endgame |
+| Say'ri & Fay'lin, Donnel & Fay'lin (to A) | When Fay'lin arrives | Once home from Valm; Donnel's A late, it's the heaviest |
+| Ale & Orso, Corvina, Fay'lin (to A) | When each arrives | Spread through the late chapters; Corvina's A after her B with Aversa |
+| Chrom & Emmeryn, Lissa & Emmeryn (to A) | After Paralogue 20 | Chrom's A once Lucina is known to all |
+| Say'ri & Yen'fay (to A) | After Paralogue 21 | Before Yen'fay & Emmeryn's B |
+| Gangrel & Emmeryn (to A) | After Ch 25 | After Gangrel & Aversa's B |
+| Basilio & Walhart (to A) | After Ch 25 | Comic relief between the heavier late scenes |
 
 ---
 
@@ -385,3 +393,517 @@ Where each fits (from the Supports tab's timeline):
 **Yen'fay:** You are kind, my lady. Kinder than I deserve.
 **Emmeryn:** Not lady. Just... Emm. Friends... say Emm.
 **Yen'fay:** ...Then thank you, Emm.
+
+
+---
+
+# Parents and children (to A, as the game's are)
+
+## Flavia & Orso
+*After Orso arrives. In his world, Ferox fell and Flavia with it.*
+
+### C
+**Flavia:** So. You're my son.
+**Orso:** Ha! So I'm told. You look exactly like the portrait, you know. Smaller, though.
+**Flavia:** *Smaller?*
+**Orso:** It was a very big portrait. Father commissioned it. He said it was the only way to fit your ego on the wall.
+**Flavia:** That oaf. Even in the future he's insulting me.
+**Orso:** He hung it over the throne! Said it kept the court honest. Nobody lies to the East-Khan, even a painted one.
+**Flavia:** ...He did that?
+**Orso:** Every morning he'd salute it. Then he'd lose a wager to it.
+**Flavia:** *(laughing)* Gods. All right, boy. I don't know you yet. But I think I'm going to like you.
+
+### B
+**Orso:** Mother! Wager with me. First to the top of the wall.
+**Flavia:** You want to race the East-Khan? I've never lost a race on these walls.
+**Orso:** I know. That's why I've been practicing for fourteen years.
+**Flavia:** ...Fourteen years?
+**Orso:** Since I was six. You beat me every morning. "Again," you'd say. "Again, cub, until you win."
+**Flavia:** And did you? Win?
+**Orso:** *(a pause)* Not before the fall. I never got the chance.
+**Flavia:** Then what are you standing there for? The wall's not getting shorter.
+**Orso:** Ha! There she is. *Go!*
+
+### A
+**Flavia:** You let me win.
+**Orso:** I did not!
+**Flavia:** You did. You slowed on the last stretch. I saw you look back at me.
+**Orso:** ...I wanted to see your face. When you win, you look the way you did in my world. Before. I'd forgotten it.
+**Flavia:** Orso.
+**Orso:** I'm not sad! Well. A little. Mostly I'm glad. I got to race you again.
+**Flavia:** Listen to me, cub. I don't care what world you're from. You're mine. And tomorrow you're going to race me properly, and you're going to beat me, and I am going to be *furious*.
+**Orso:** *(grinning)* And proud?
+**Flavia:** Insufferably proud. Now go. Before I do something embarrassing, like hug you.
+**Orso:** Too late. *(he hugs her)*
+
+---
+
+## Basilio & Orso
+
+### C
+**Basilio:** Ha! Look at you! You're built like a Feroxi siege tower!
+**Orso:** Takes after his father, they say.
+**Basilio:** Do they now? And who's this father? Handsome fellow? Excellent sense of humor?
+**Orso:** Bald. Loud. Lost a hundred wagers to Mother and pretended he let her win.
+**Basilio:** ...Hm. Sounds about right. Did he ever win one?
+**Orso:** Just one. He bet her she'd marry him.
+**Basilio:** HA! That's my boy!
+
+### B
+**Orso:** Father. Can I ask you something?
+**Basilio:** Anything, son. Except about my hair. That's a sore subject.
+**Orso:** You died against Walhart. Or pretended to. In my world, too.
+**Basilio:** Ah. That.
+**Orso:** You told me about it when I was small. You said you lay in that ditch and the only thing you thought about was Mother.
+**Basilio:** Still true.
+**Orso:** In my world, when Ferox fell, you didn't pretend.
+**Basilio:** ...I see.
+**Orso:** I just wanted you to know. You were brave. Both times.
+**Basilio:** Bah. Come here, you great lump. And don't tell your mother I teared up.
+
+### A
+**Basilio:** I've been thinking about the crows.
+**Orso:** You heard about that?
+**Basilio:** Kjelle told me. Khan of the crows, she said. That's what they called you, after.
+**Orso:** It was a joke. Mostly.
+**Basilio:** A Khan with no one to rule, laughing so he doesn't cry. I know that trick, son. I invented it.
+**Orso:** ...I know. I learned it from you.
+**Basilio:** Then learn this, too. You don't have to do it here. Nobody's fallen. Your mother's alive and yelling. I'm alive and handsome. You can put the laugh down for a while.
+**Orso:** And if I can't?
+**Basilio:** Then laugh with me instead of alone. It's lighter, carried by two. Ha! Now, wager you a barrel I can still throw you.
+**Orso:** Ha! You're on, old man!
+
+---
+
+## Aversa & Corvina
+*After Corvina arrives. The game's children never mention Aversa; Corvina is from a world where she joined the Shepherds and stayed.*
+
+### C
+**Aversa:** You're writing again.
+**Corvina:** I'm always writing.
+**Aversa:** What is it this time?
+**Corvina:** The date. The weather. What you're wearing. That you spoke to me first.
+**Aversa:** ...Why would you write that?
+**Corvina:** Because you taught me to. "Write it down, so no one can tell you it didn't happen."
+**Aversa:** I haven't taught you anything yet.
+**Corvina:** Not this you. But you will. I'm just making sure you know where I got it.
+
+### B
+**Aversa:** Corvina. The other me. In your world. What was she like?
+**Corvina:** Sharp. Funny, when she wanted to be. Terrifying at parties.
+**Aversa:** And was she... kind? To you?
+**Corvina:** She tried. She didn't always know how. She said no one had ever been kind to her for real, so she had to make it up as she went.
+**Aversa:** ...That sounds like me.
+**Corvina:** She used to sing to me. A lullaby. She said she didn't know where it came from.
+**Aversa:** *(she goes very still)* Does it go like this? *(she hums)*
+**Corvina:** ...Yes. That's it.
+**Aversa:** Then it's real. Something of me is real, if it reached you.
+
+### A
+**Corvina:** I'm going to write something down, and I want you to watch me do it.
+**Aversa:** All right.
+**Corvina:** "Today, my mother asked about me. Not about her other self. About me. My favorite color. Whether I sleep well. What I'm afraid of."
+**Aversa:** You didn't answer the last one.
+**Corvina:** ...Forgetting. That one day I'll wake up and it'll all be painted, like your childhood was. That I made you up.
+**Aversa:** Then here. *(she takes the pen and writes)* "I am real. My daughter is real. Signed, Aversa."
+**Corvina:** ...That's going in the front of the book.
+**Aversa:** Good. Now you'll never have to wonder.
+
+---
+
+## Gangrel & Corvina
+
+### C
+**Gangrel:** You're the one who keeps beating the tactician's boy at chess.
+**Corvina:** Morgan. And it's not chess, it's tactics. Chess is for people with no imagination.
+**Gangrel:** Ha! Spoken like a true Plegian. You've got my mouth, girl.
+**Corvina:** Mother says I've got your *timing*. She says that isn't a compliment.
+**Gangrel:** She's right. Terrible timing, mine. Started a war, lost a kingdom, met your mother. Two out of three were disasters.
+**Corvina:** Which one wasn't?
+**Gangrel:** *(a wolfish grin)* Work it out, clever girl.
+
+### B
+**Corvina:** Can I ask about the war?
+**Gangrel:** No.
+**Corvina:** About Emmeryn, then.
+**Gangrel:** ...You're as stubborn as your mother. Fine. What about her?
+**Corvina:** In my world, you told me it was the worst thing you ever did. Then you wouldn't say anything else for a week.
+**Gangrel:** Sounds like me.
+**Corvina:** I wanted to know why it was the worst. You'd done a lot of bad things.
+**Gangrel:** Because she didn't fight. Everyone else I hurt, I could tell myself they'd have done the same to me. Not her. She just... stepped off. To stop me.
+**Corvina:** ...And did it? Stop you?
+**Gangrel:** Took a while. But yes. Your mother finished the job.
+
+### A
+**Gangrel:** You told the tactician's boy you'd write down how much you love him. I heard.
+**Corvina:** You were *eavesdropping*?
+**Gangrel:** I'm a former king of Plegia. I'm always eavesdropping. ...Is he good to you?
+**Corvina:** He's an idiot. He forgets everything. He doesn't even care that I keep beating him.
+**Gangrel:** That's not what I asked.
+**Corvina:** ...Yes. He's good to me.
+**Gangrel:** Then I'll only threaten him a little.
+**Corvina:** Father!
+**Gangrel:** A *little*, I said. Nothing on fire. You're the only real treasure I've got, Corvina. I'll not hand you to just anyone.
+
+---
+
+## Say'ri & Fay'lin
+
+### C
+**Say'ri:** Fay'lin. Your stance is uneven.
+**Fay'lin:** Is it? It feels fine!
+**Say'ri:** It is the stance of one who learned the sword from a Chon'sin master, then spent years unlearning it in a field.
+**Fay'lin:** Ha! That's exactly what happened. You taught me, and then I ran off to plant beans.
+**Say'ri:** ...I taught you?
+**Fay'lin:** Every morning at dawn. You said it was what your house did. Then Pa'd come and steal me for the harvest.
+**Say'ri:** And I allowed this?
+**Fay'lin:** You pretended to be cross. But you always saved me a peach.
+
+### B
+**Fay'lin:** Ma. What was Chon'sin like? The real one.
+**Say'ri:** You never saw it?
+**Fay'lin:** It was gone before I could walk. You used to tell me about it. The tea gardens. The bells on the temple roofs. But I was always too busy wriggling to listen properly.
+**Say'ri:** ...Then I shall tell you again. Sit.
+**Fay'lin:** Can I sit in the tree?
+**Say'ri:** A princess of Chon'sin does not sit in trees.
+**Fay'lin:** You said that last time too!
+**Say'ri:** *(a sigh, then a small smile)* ...Fine. The tree. But you will listen to all of it.
+
+### A
+**Say'ri:** I wanted you to be a proper princess. In your world. Did I push you hard?
+**Fay'lin:** Oh, so hard! You made me learn the tea ceremony three times.
+**Say'ri:** ...I am sorry.
+**Fay'lin:** Don't be! I liked it. Well, I liked spilling it. But I liked that you wanted me to have something from home.
+**Say'ri:** I feared you would have nothing of me. You laugh like your father. You walk like your father. You eat like your father, which I tried very hard to stop.
+**Fay'lin:** Ma. I've got your sword hand. Everybody says so. And when I'm scared, I go quiet and stand up straight, exactly like you.
+**Say'ri:** ...Truly?
+**Fay'lin:** Truly. You just don't see it, 'cause I'm usually covered in mud.
+
+---
+
+## Donnel & Fay'lin
+
+### C
+**Donnel:** Shoot! You're my... you're really my...
+**Fay'lin:** Daughter! Hi, Pa!
+**Donnel:** But you're so grown! And you've got a sword! Your ma's sword!
+**Fay'lin:** And your hat! Look, I kept it. It's a bit burnt.
+**Donnel:** That's my hat! That's my *good* hat!
+**Fay'lin:** You gave it to me. You said a farmer's girl oughta have proper shade.
+**Donnel:** ...Aw, heck. I'm gonna cry, and I just met ya.
+
+### B
+**Donnel:** Fay'lin, can I ask ya somethin'? Is your ma happy? In your world?
+**Fay'lin:** She was. She laughed at all your jokes. Even the bad ones. *Especially* the bad ones.
+**Donnel:** She did? She never laughs at 'em now.
+**Fay'lin:** That's 'cause she doesn't know they're funny yet. Give her a few years.
+**Donnel:** Ha! I'll hold ya to that.
+**Fay'lin:** And she kept the turnip seed. The one you gave her. She planted it every spring.
+**Donnel:** ...She did?
+**Fay'lin:** Every spring. She said it was the only promise she ever wanted to keep growing.
+
+### A
+**Fay'lin:** Pa. You said something to me once. At the end.
+**Donnel:** In your world?
+**Fay'lin:** Everything was burning. You said, "Fay'lin, smilin's free, and it's the last thing they can take." And then you went back for Ma.
+**Donnel:** ...Did I come back?
+**Fay'lin:** *(she shakes her head)*
+**Donnel:** Aw, sweet pea.
+**Fay'lin:** I'm not sad you went! I'm proud. I just... I never got to tell you I kept smiling. Every day. Like you said.
+**Donnel:** Then I'll tell ya somethin' back. You ain't gotta smile all the time for me. Smilin's free, sure. But cryin's free, too. And I'm right here for both.
+**Fay'lin:** *(her smile wobbles)* ...Okay, Pa.
+
+---
+
+# Ale and the new children (to A)
+
+## Ale & Orso
+
+### C
+**Orso:** Tactician! I'll wager you five gold my squad takes the ridge first.
+**Ale:** Your squad is the only one going to the ridge, Orso.
+**Orso:** Then it's easy money!
+**Ale:** ...That's not how wagers work.
+**Orso:** It is in Ferox! Mother says never bet against the tactician. So I bet *with* you. Clever, eh?
+**Ale:** Very. Fine. Five gold. If you take the ridge without anyone getting hurt.
+**Orso:** Ha! A condition! Now *that's* a wager.
+
+### B
+**Orso:** You never laugh at my jokes.
+**Ale:** I laugh at some of them.
+**Orso:** You smile at them. Politely. Like a tactician who's three moves ahead and knows the punchline.
+**Ale:** ...Maybe I'm just tired. I don't sleep much.
+**Orso:** Bad dreams?
+**Ale:** One. The same one. I don't remember enough of my past to know what it means.
+**Orso:** In my world, nobody slept much at the end. I used to tell jokes at the fire until people dozed off. Out of boredom, mostly.
+**Ale:** *(laughing)* There. That one was funny.
+**Orso:** Ha! I'll make a Feroxi of you yet!
+
+### A
+**Ale:** Orso. I want to ask you something, and I want an honest answer. Not a joke.
+**Orso:** That's hard for me. But go on.
+**Ale:** In your world. What happened to me?
+**Orso:** ...You were gone before I was old enough to know you. They didn't talk about it. Mother would go quiet if anyone said your name.
+**Ale:** Quiet because she was sad? Or because she was angry?
+**Orso:** I don't know. I was too small to wager on it.
+**Ale:** ...That's all right.
+**Orso:** But here's what I do know. Here, Mother says your name like it's a lucky charm. So whatever happened there, it isn't happening here. I'll put my whole barrel on it.
+**Ale:** That's quite a wager.
+**Orso:** It's the safest one I've ever made.
+
+---
+
+## Ale & Corvina
+*Aversa envied Ale; her daughter wants to outdo her.*
+
+### C
+**Corvina:** I've studied all your battle plans.
+**Ale:** All of them?
+**Corvina:** Every one since the Ylissean border. I found three mistakes.
+**Ale:** Only three? I'm flattered.
+**Corvina:** Four, if you count the time you let Vaike lead a charge.
+**Ale:** That wasn't a mistake. That was a tactic. Everyone underestimates Vaike, including Vaike.
+**Corvina:** ...Hm. I'll take that one off the list. For now.
+
+### B
+**Corvina:** Mother talks about you, you know.
+**Ale:** Aversa? I can imagine what she says.
+**Corvina:** Probably not. In my world, she said you were the only person she was ever truly jealous of.
+**Ale:** ...I'm sorry. That can't have been easy to hear.
+**Corvina:** That's not the whole thing. She said you were also the only person she was ever glad to lose to.
+**Ale:** She said that?
+**Corvina:** Once. She'd had a lot of wine. I wrote it down.
+**Ale:** Of course you did.
+**Corvina:** So I decided I'd beat you. For her. So she'd have one win.
+
+### A
+**Corvina:** Checkmate.
+**Ale:** ...So it is. Well played.
+**Corvina:** You didn't let me win?
+**Ale:** I never let anyone win. You saw the gap on my left two turns before I did.
+**Corvina:** I... I actually beat the tactician.
+**Ale:** You did. Are you going to write it down?
+**Corvina:** No. I'm going to *tell* Mother. Out loud. In front of everyone.
+**Ale:** *(laughing)* She'll be insufferable.
+**Corvina:** I know! It'll be wonderful. ...Ale? Thank you. For playing me properly.
+**Ale:** Thank you for the game. Rematch tomorrow?
+**Corvina:** Ha! You'll lose again.
+
+---
+
+## Ale & Fay'lin
+
+### C
+**Fay'lin:** Ale! I found you a flower. It's for your tent. Tents are all so *brown*.
+**Ale:** Oh, thank you. ...It still has its roots on.
+**Fay'lin:** Course it does! It's not dead, silly. You plant it.
+**Ale:** In my tent?
+**Fay'lin:** In a cup! Or a helmet. Frederick's got lots of spare helmets.
+**Ale:** I'm not asking Frederick for a helmet to plant a flower in.
+**Fay'lin:** I'll ask him! He likes me. He says I'm "spirited." I think that's good.
+
+### B
+**Fay'lin:** Your flower's doing great!
+**Ale:** I've been watering it. It's the only thing in my tent that's grown.
+**Fay'lin:** Ma says you don't remember anything from before you met Chrom.
+**Ale:** No. Just my name, and a few scraps.
+**Fay'lin:** I don't remember Chon'sin either. Not really. I was too little. Everyone talks about it like it's this big lost thing, and I just... nod.
+**Ale:** Does it bother you?
+**Fay'lin:** Sometimes! But then I think, a seed doesn't remember the tree it fell from either. It just grows where it lands.
+**Ale:** ...That's surprisingly wise.
+**Fay'lin:** Pa said it first. I'm just borrowing it.
+
+### A
+**Ale:** Fay'lin. I planted something.
+**Fay'lin:** You did? What?
+**Ale:** I asked Donnel for a seed. He gave me a turnip. I didn't know what else to do with it.
+**Fay'lin:** You planted a turnip! On purpose!
+**Ale:** In Frederick's spare helmet. He was very confused.
+**Fay'lin:** *(laughing)* Ale! That's the best thing anyone's done in this whole army!
+**Ale:** I wanted to grow something that was mine. From here, not from before. You gave me the idea.
+**Fay'lin:** Then it's ours. Half yours, half mine. And when it's grown, we'll make soup.
+**Ale:** I can't cook.
+**Fay'lin:** I know. I've heard. I'll cook, you plan. It's what you're good at!
+
+---
+
+# Supports the game never wrote
+
+## Chrom & Emmeryn (to A)
+*After Emmeryn returns in Paralogue 20. Her speech and memory are still broken.*
+
+### C
+**Chrom:** Emm. You're up early.
+**Emmeryn:** Light... is nice. Warm.
+**Chrom:** You used to love the mornings. You'd walk the palace gardens before anyone else was awake.
+**Emmeryn:** Did I?
+**Chrom:** Every day. I'd follow you when I was small. I thought you didn't notice.
+**Emmeryn:** ...I think. I noticed.
+**Chrom:** *(he swallows)* Then may I walk with you? Like before?
+**Emmeryn:** Yes. Walk. ...Slowly.
+
+### B
+**Emmeryn:** You look... at me. Sad.
+**Chrom:** I'm sorry. I don't mean to.
+**Emmeryn:** Why... sad? I'm here.
+**Chrom:** You are. But I watched you fall, Emm. I couldn't reach you in time. I've seen it every night since.
+**Emmeryn:** Fall... I don't remember. Only wind.
+**Chrom:** I'm glad you don't. I remember enough for both of us.
+**Emmeryn:** Then... put it down. Heavy thing. *(she touches his hand)* I'm here now. Not falling.
+**Chrom:** ...No. You're not.
+
+### A
+**Chrom:** Emm. I want you to meet someone. This is Lucina. My daughter.
+**Emmeryn:** Daughter... Chrom's daughter?
+**Chrom:** Yes. And Ale's. Lucina's from the future. You... didn't get to meet her, there.
+**Emmeryn:** *(she studies Lucina's face)* She has... your eyes. And... the brand.
+**Chrom:** She does.
+**Emmeryn:** Then... I'm an aunt?
+**Chrom:** *(laughing, close to tears)* You are.
+**Emmeryn:** Good. Very good. ...Chrom. You did well. Exalt... Shepherd... father. I am... proud.
+**Chrom:** Those were the words I wanted to hear more than any others. Thank you, Emm.
+
+---
+
+## Lissa & Emmeryn (to A)
+
+### C
+**Lissa:** Emmy! I brought you a frog!
+**Emmeryn:** ...A frog?
+**Lissa:** You used to scream when I put them in your bed! It was the best. I thought it might, you know, jog your memory.
+**Emmeryn:** *(she holds out her hand; the frog sits in it)* ...Small. Cold. Nice.
+**Lissa:** You're not screaming!
+**Emmeryn:** Should I?
+**Lissa:** No! I mean, a little? It's kind of tradition.
+**Emmeryn:** *(very seriously)* ...Ah.
+**Lissa:** *(laughing)* That was terrible, Emmy! I love it!
+
+### B
+**Emmeryn:** Lissa. You talk... very much.
+**Lissa:** Ha! Yeah, everyone says that.
+**Emmeryn:** I like it. Fills the quiet. My head... is very quiet.
+**Lissa:** Oh. I didn't think of it like that.
+**Emmeryn:** Tell me. Things. From before.
+**Lissa:** Okay! Um. You used to braid my hair for state dinners. You were awful at it. Frederick had to fix it every time.
+**Emmeryn:** Awful?
+**Lissa:** *So* awful. But I never let anyone else do it first.
+**Emmeryn:** ...Then. Tomorrow. I will braid. Awfully.
+
+### A
+**Lissa:** Emmy, I have to tell you something, and you can't be mad.
+**Emmeryn:** Not mad.
+**Lissa:** When you fell, I didn't cry. Not at first. Chrom was screaming, and Frederick was dragging us away, and I just kept thinking, "Who's going to braid my hair now?"
+**Emmeryn:** ...Oh, Lissa.
+**Lissa:** It's so stupid. My sister died, and that's what I thought.
+**Emmeryn:** Not stupid. Small things... are where love lives. Big things... too heavy to hold.
+**Lissa:** *(sniffling)* ...When did you get so wise again?
+**Emmeryn:** Always wise. Just... slow now. *(she starts to braid Lissa's hair, badly)*
+**Lissa:** *(laughing through tears)* It's awful, Emmy. It's perfect.
+
+---
+
+## Say'ri & Yen'fay (to A)
+*This Yen'fay is from another world, found in Paralogue 21, after Say'ri killed her own brother at Ch 18.*
+
+### C
+**Say'ri:** You wear his face.
+**Yen'fay:** I am Yen'fay. Though not, I think, the one you knew.
+**Say'ri:** The one I knew died by my hand. On a mountain, in the smoke. I felt the blade go in.
+**Yen'fay:** ...In my world, it was the same. My Say'ri struck the blow. I let her.
+**Say'ri:** You *let* her.
+**Yen'fay:** I had chosen my road. It was the only way it could end that left her free.
+**Say'ri:** Do not speak to me of freedom. Not with that face. Not yet.
+**Yen'fay:** ...As you wish, sister. I will wait.
+
+### B
+**Yen'fay:** You train at dawn. As our father taught us.
+**Say'ri:** I train at dawn because there is no one about to see me weep. Is that why you are here? To watch?
+**Yen'fay:** No. To train beside you. If you will allow it.
+**Say'ri:** ...My brother never asked my leave for anything.
+**Yen'fay:** Your brother made a great many choices without asking. I am trying to make fewer.
+**Say'ri:** *(a long silence; then she shifts her stance to make room)* Your left foot was always too far forward.
+**Yen'fay:** And yours too far back. Father despaired of us both.
+**Say'ri:** ...He did. I had forgotten that.
+
+### A
+**Say'ri:** Yen'fay. I must ask you something. In your world, after. Did your sister forgive you?
+**Yen'fay:** I do not know. I died. I did not get to hear her answer.
+**Say'ri:** Then hear mine, though I am not her. I hated you. I hated you for serving Walhart, and for making me the one to end it, and for being so very sure it was right.
+**Yen'fay:** I know.
+**Say'ri:** And I forgive you. For all of it. Not because you deserve it. Because I could not bear to bury you twice without saying it.
+**Yen'fay:** ...Say'ri.
+**Say'ri:** Do not weep, brother. A dynast of Chon'sin does not weep.
+**Yen'fay:** Then it is fortunate I am no longer a dynast.
+
+---
+
+## Gangrel & Emmeryn (to A)
+*The man who drove her off the cliff, and the woman who no longer remembers why.*
+
+### C
+**Emmeryn:** You. Always leave. When I come.
+**Gangrel:** Heh. Noticed that, did you?
+**Emmeryn:** Why?
+**Gangrel:** Because I'm the reason you're like this, Your Grace. I'm the man who stood at the bottom of that cliff.
+**Emmeryn:** ...I don't remember you.
+**Gangrel:** No. That's the cruelest part. I'd hoped you'd at least hate me.
+**Emmeryn:** Hate is... heavy. I can't. Carry much.
+**Gangrel:** ...Then I'll carry it for both of us. It's the least I can do.
+
+### B
+**Emmeryn:** They told me. What you did.
+**Gangrel:** Good. Now you can hate me properly.
+**Emmeryn:** You... laughed. When I fell.
+**Gangrel:** I did.
+**Emmeryn:** Do you laugh... now?
+**Gangrel:** ...No. Not about that. Never about that, since.
+**Emmeryn:** Then... something changed.
+**Gangrel:** Don't. Don't look for the good in me. You did that once, and look what it cost you.
+**Emmeryn:** It cost. But... it worked. Plegia... stopped. You... stopped.
+
+### A
+**Gangrel:** Why do you keep sitting with me? I'm the last man in this army you should trust.
+**Emmeryn:** Because you... remember. For me.
+**Gangrel:** What?
+**Emmeryn:** I lost it. The cliff. The war. Who I was. You... kept it. Every bad part. You carry it every day. I see.
+**Gangrel:** ...Somebody has to.
+**Emmeryn:** Then you... are my memory. The bad part. That is... a strange friend to have.
+**Gangrel:** Ha. Friend. You're mad, you know that? Madder than I ever was.
+**Emmeryn:** Maybe. *(she smiles)* But Plegia... has peace. And you... have a friend. Both good.
+**Gangrel:** ...Both good. Yes. Gods help me, Emmeryn. I'm sorry.
+**Emmeryn:** I know. ...Sit. Watch the light.
+
+---
+
+## Basilio & Walhart (to A)
+*The two men who "killed" each other, now in the same army.*
+
+### C
+**Basilio:** Ha! Walhart! Remember me?
+**Walhart:** The West-Khan. I killed you.
+**Basilio:** You *tried*. Took a nap in a ditch, got up, had a nice lunch. Very relaxing.
+**Walhart:** ...Your death was a deception.
+**Basilio:** A brilliant one! You fell for it like a sack of potatoes.
+**Walhart:** I do not fall for deceptions.
+**Basilio:** You fell for that one! Ha! I'll be telling it at every feast for the rest of my life.
+
+### B
+**Walhart:** West-Khan. Spar with me.
+**Basilio:** Oho! Want a rematch, eh? Fair enough. But I'm not dying this time. It's bad for my reputation.
+**Walhart:** You did not die last time.
+**Basilio:** Precisely! Perfect record!
+**Walhart:** *(after the bout)* ...You fight differently than before. You held back on the mountain.
+**Basilio:** Course I did. I had to lose convincingly. Hardest fight of my life, losing well to a man I could've hurt.
+**Walhart:** You could have?
+**Basilio:** Might have. Wasn't worth the risk. My army needed a live Khan more than a dead Conqueror.
+**Walhart:** ...That is a strategy I would not have considered. To lose on purpose.
+
+### A
+**Walhart:** I have thought on your deception. I conquered a continent because I believed strength meant never yielding.
+**Basilio:** And I won a war by yielding on purpose. Ha! Funny old world.
+**Walhart:** It is not funny. It is instructive. Your Khans fight each other in an arena, and yet they stand together when it matters.
+**Basilio:** That's Ferox for you. We bash each other's heads in every few years and call it a government. Works better than you'd think.
+**Walhart:** Better than an empire built on fear.
+**Basilio:** ...Didn't expect to hear that from you.
+**Walhart:** Nor did I. Teach me your arena, West-Khan. I would like to lose to someone, honestly, and still stand up after.
+**Basilio:** Ha! Now *that's* the spirit! Come on, Conqueror. First round's on me.
