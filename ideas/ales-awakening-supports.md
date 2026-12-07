@@ -1149,6 +1149,63 @@ Where each fits (from the Supports tab's timeline):
 
 ---
 
+## Lucina & Corvina
+*Lucina keeps things to herself; Corvina writes everything down. Aversa stood at Gangrel's side when Emmeryn fell (Ch 9).*
+
+### C
+**Corvina:** That's four.
+**Lucina:** Four what?
+**Corvina:** Times you've called me "Lady Corvina." You call Severa "Severa." You call Owain "Owain," and he'd *love* a title.
+**Lucina:** I... hadn't noticed.
+**Corvina:** I had. Just say it. My mother helped plan what happened to your aunt.
+**Lucina:** ...I wasn't going to say that.
+**Corvina:** I know. That's what bothers me.
+**Lucina:** Very well. I grew up on stories of Emmeryn. Your mother is in the worst of them. And none of that is yours, Corvina. I know that.
+**Corvina:** Knowing it and acting like it are different.
+**Lucina:** Yes. They are. I'm working on the second one.
+**Corvina:** Hm. Drop the "Lady," then. It makes me feel like I'm on trial.
+**Lucina:** ...Corvina.
+**Corvina:** Better.
+
+### B
+**Corvina:** You told the others you slept last night.
+**Lucina:** I did.
+**Corvina:** Your bedroll was still rolled up at dawn.
+**Lucina:** You checked my bedroll?
+**Corvina:** I check everything. You lied about your own name for months. Why should I believe "I slept"?
+**Lucina:** That's not fair.
+**Corvina:** It's not meant to be fair. It's meant to be accurate.
+**Lucina:** I hid my name because the truth would have broken things if it came out too soon. I told Father when he could bear it. Not before.
+**Corvina:** And now? What aren't you saying now?
+**Lucina:** ...That's mine to keep.
+**Corvina:** *(writing)* "Didn't answer."
+**Lucina:** You're writing that down?
+**Corvina:** It's not an accusation. It's a record.
+**Lucina:** It feels like an accusation.
+**Corvina:** Then answer next time, and I'll cross it out.
+
+### A
+**Lucina:** You asked what I wasn't saying.
+**Corvina:** I did. You walked off.
+**Lucina:** I know. ...I don't say what I'm afraid of, because if I start, I don't think I'll stop. So I don't start.
+**Corvina:** That sounds exhausting.
+**Lucina:** It is. Why do you write everything down?
+**Corvina:** So I don't have to carry it around in my head. Paper doesn't forget, and it doesn't change its story later.
+**Lucina:** Maybe I should try it.
+**Corvina:** Maybe. Or you could just tell one person one thing. See what happens.
+**Lucina:** ...When this is over, I'm afraid I won't know what to do with a morning that's just a morning. No march. No enemy. Nothing to fix.
+**Corvina:** *(she doesn't write)*
+**Lucina:** You're not writing it down?
+**Corvina:** No. That one's yours.
+**Lucina:** ...Thank you, Corvina.
+**Corvina:** Don't thank me yet. You still owe me an answer. The bedroll.
+**Lucina:** *(a small laugh)* I slept on the ground. The bedroll's too soft. I'm used to rocks.
+**Corvina:** That's the saddest thing I've heard all week.
+**Lucina:** Are you writing *that* down?
+**Corvina:** Obviously.
+
+---
+
 ## Orso & Owain
 
 ### C
