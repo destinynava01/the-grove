@@ -883,36 +883,36 @@ Where each fits (from the Supports tab's timeline):
 
 ### C
 **Emmeryn:** You. Always leave. When I come.
-**Gangrel:** Heh. Noticed that, did you?
+**Gangrel:** Bwa ha! Caught, am I? And I thought I'd been so subtle. Exit Gangrel, stage left, every time the Exalt enters. A fine bit of theater.
 **Emmeryn:** Why?
-**Gangrel:** Because I'm the reason you're like this, Your Grace. I'm the man who stood at the bottom of that cliff.
+**Gangrel:** Why, darling? Because the last time we shared a stage, I had a dozen archers on you and a crowd howling for blood. I'm told it wasn't my finest performance.
 **Emmeryn:** ...I don't remember you.
-**Gangrel:** No. That's the cruelest part. I'd hoped you'd at least hate me.
-**Emmeryn:** Hate is... heavy. I can't. Carry much.
-**Gangrel:** ...Then I'll carry it for both of us. It's the least I can do.
+**Gangrel:** Not at all? The voice? The magnificent hair? ...Hmph. Of all the punishments I braced for, being forgettable wasn't one of them.
+**Emmeryn:** Sorry.
+**Gangrel:** Don't you DARE apologize to me. *(he leaves, quickly)*
 
 ### B
 **Emmeryn:** They told me. What you did.
-**Gangrel:** Good. Now you can hate me properly.
+**Gangrel:** Ah! The curtain rises at last. Go on, then. Shriek. Throw something. I'll hold still, I promise.
 **Emmeryn:** You... laughed. When I fell.
-**Gangrel:** I did.
-**Emmeryn:** Do you laugh... now?
-**Gangrel:** ...No. Not about that. Never about that, since.
-**Emmeryn:** Then... something changed.
-**Gangrel:** Don't. Don't look for the good in me. You did that once, and look what it cost you.
-**Emmeryn:** It cost. But... it worked. Plegia... stopped. You... stopped.
+**Gangrel:** Like a hyena. "How disgustingly noble," I said. "So lovely a fall." I was rather proud of that line.
+**Emmeryn:** And now?
+**Gangrel:** Now? ...Now it's all I hear when I close my eyes. Isn't that a fine joke? The only line of mine anyone remembers, and I'm the one who can't stop hearing it.
+**Emmeryn:** You don't laugh. Saying it.
+**Gangrel:** Bwa... Bah. Go away, Your Grace. You're ruining my reputation for cruelty.
 
 ### A
-**Gangrel:** Why do you keep sitting with me? I'm the last man in this army you should trust.
-**Emmeryn:** Because you... remember. For me.
-**Gangrel:** What?
-**Emmeryn:** I lost it. The cliff. The war. Who I was. You... kept it. Every bad part. You carry it every day. I see.
-**Gangrel:** ...Somebody has to.
-**Emmeryn:** Then you... are my memory. The bad part. That is... a strange friend to have.
-**Gangrel:** Ha. Friend. You're mad, you know that? Madder than I ever was.
-**Emmeryn:** Maybe. *(she smiles)* But Plegia... has peace. And you... have a friend. Both good.
-**Gangrel:** ...Both good. Yes. Gods help me, Emmeryn. I'm sorry.
-**Emmeryn:** I know. ...Sit. Watch the light.
+**Gangrel:** You again. Have you no one better to haunt? Your little prince? The cleric? That knight with the eyebrows?
+**Emmeryn:** I like... here. Quiet.
+**Gangrel:** Quiet! Next to me! Are you certain the fall didn't knock something loose?
+**Emmeryn:** Maybe. *(she sits anyway)*
+**Gangrel:** ...Men are beasts, you know. I used to shout it at anyone who'd listen. We fight, we kill, we devour. Beasts don't sit beside the beast that pushed them.
+**Emmeryn:** You didn't push. I... stepped.
+**Gangrel:** Oh, don't split hairs with me, woman. I built the stage. I brought the archers. I'd have pushed, if you hadn't saved me the trouble.
+**Emmeryn:** And Plegia... has peace. Because I stepped.
+**Gangrel:** ...Yes. It does. Do you know how humiliating that is? I had an army, a crown, and Grima's own lapdogs at my back, and I was beaten by a woman falling off a cliff.
+**Emmeryn:** *(a small smile)* ...Good fall.
+**Gangrel:** Bwa ha! Don't. That's my line. *(a long pause; he settles back beside her)* ...Fine. I'll sit. But if anyone asks, I was plotting.
 
 ---
 
