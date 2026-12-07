@@ -829,15 +829,18 @@ Where each fits (from the Supports tab's timeline):
 **Emmeryn:** ...Then. Tomorrow. I will braid. Awfully.
 
 ### A
-**Lissa:** Emmy, I have to tell you something, and you can't be mad.
-**Emmeryn:** Not mad.
-**Lissa:** When you fell, I didn't cry. Not at first. Chrom was screaming, and Frederick was dragging us away, and I just kept thinking, "Who's going to braid my hair now?"
-**Emmeryn:** ...Oh, Lissa.
-**Lissa:** It's so stupid. My sister died, and that's what I thought.
-**Emmeryn:** Not stupid. Small things... are where love lives. Big things... too heavy to hold.
-**Lissa:** *(sniffling)* ...When did you get so wise again?
-**Emmeryn:** Always wise. Just... slow now. *(she starts to braid Lissa's hair, badly)*
-**Lissa:** *(laughing through tears)* It's awful, Emmy. It's perfect.
+**Emmeryn:** Lissa. You are... quiet today.
+**Lissa:** Huh? No, I'm not! I'm never quiet! Ask anyone!
+**Emmeryn:** Today... you are.
+**Lissa:** ...I had the dream again. The cliff.
+**Emmeryn:** I don't remember... the cliff.
+**Lissa:** I do. I screamed your name till my voice went. Frederick had to carry me off. I didn't even know I was crying until I couldn't see.
+**Emmeryn:** ...
+**Lissa:** After that, I decided I'd be the one who laughs. Chrom had enough to carry without me falling apart too. So whenever I have the dream, I put a frog somewhere. Frederick's helmet, usually.
+**Emmeryn:** And today?
+**Lissa:** Today you're here. I didn't know what to do with my hands.
+**Emmeryn:** *(she holds out a ribbon)* ...Hair. I braid. Badly.
+**Lissa:** *(sniffling, then laughing)* ...Yeah. Okay. Do it awfully.
 
 ---
 
