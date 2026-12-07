@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { CAST } from './awakening'
+import { castWith } from './awakening'
 import { aboutCharacter, aboutSupport, gamePoints, introWarnings } from './storyGuide'
 import { pairKey, rankStates, supportsOf } from './supportRanks'
 
@@ -7,7 +7,6 @@ import { pairKey, rankStates, supportsOf } from './supportRanks'
 // support conversations. A support only opens once both of them are introduced, each rank after the one before it,
 // and an S only for a couple I've paired in Bonds & families; the game's other S supports won't happen in my story.
 
-const BY_ID = Object.fromEntries(CAST.map((c) => [c.id, c]))
 const STATE = {
   done: { label: 'Written', className: 'border-emerald-400/60 bg-emerald-400/15 text-emerald-100' },
   early: { label: 'Written too early: before they meet, or before the rank under it', className: 'border-amber-400/70 bg-amber-400/15 text-amber-100' },
@@ -19,9 +18,12 @@ const STATE = {
 
 export function Supports({ bonds, chapters, avatar, female }) {
   const [who, setWho] = useState('robin')
+  const { tracker } = bonds
+  // The game's cast and any children of my own
+  const CAST = useMemo(() => castWith(tracker.originals), [tracker.originals])
+  const BY_ID = useMemo(() => Object.fromEntries(CAST.map((c) => [c.id, c])), [CAST])
   const name = (id) => (id === 'robin' ? avatar : BY_ID[id]?.name ?? id)
   const partner = (id) => bonds.pairs.find((p) => p.includes(id))?.find((x) => x !== id) ?? null
-  const { tracker } = bonds
   const order = useMemo(() => new Map(chapters.map((c, i) => [c.id, i])), [chapters])
   const label = (c, i) => `${i + 1}. ${c.title || 'Untitled'}`
   const metAt = (id) => (id === 'robin' ? -1 : order.get(tracker.met[id]) ?? null)
@@ -79,8 +81,9 @@ export function Supports({ bonds, chapters, avatar, female }) {
                       <option value="">Not yet</option>
                       {chapters.map((ch, i) => <option key={ch.id} value={ch.id}>{label(ch, i)}</option>)}
                     </select>
-                    <Hints className="col-span-2 -mt-0.5 pb-1" notes={[aboutCharacter(c.id, name)]}
-                      warnings={introWarnings(c.id, { met: tracker.met[c.id], points, order, partner, ranks: tracker.ranks, pairKey, name })} />
+                    <Hints className="col-span-2 -mt-0.5 pb-1"
+                      notes={[c.original ? `Your own: ${name(c.parent)}${partner(c.parent) ? ` and ${name(partner(c.parent))}` : ''}'s child. Bring them in after their parents' S.` : aboutCharacter(c.id, name)]}
+                      warnings={introWarnings(c.id, { met: tracker.met[c.id], points, order, partner, ranks: tracker.ranks, pairKey, name, parentOf: (x) => BY_ID[x]?.original && BY_ID[x].parent })} />
                   </label>
                 ))}
               </div>

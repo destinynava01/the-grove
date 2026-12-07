@@ -100,12 +100,12 @@ const LOCAL_BONDS = 'grove-story-bonds'
 const readBonds = () => { try { return JSON.parse(localStorage.getItem(LOCAL_BONDS) || '{}') } catch { return {} } }
 
 // The bond tracker sits beside them: { met: { id: chapter id }, ranks: { 'chrom+robin': { C: chapter id, ... } },
-// custom: [{ a, b, max }] (supports I've made up) }
+// custom: [{ a, b, max }] (supports I've made up), originals: [{ id, name, parent, portrait }] (children of my own) }
 // (in this browser under its own key, or the same row's tracker column).
 const LOCAL_TRACKER = 'grove-story-tracker'
 const readTrackers = () => { try { return JSON.parse(localStorage.getItem(LOCAL_TRACKER) || '{}') } catch { return {} } }
-const EMPTY_TRACKER = { met: {}, ranks: {}, custom: [] }
-const asTracker = (t) => ({ met: t?.met ?? {}, ranks: t?.ranks ?? {}, custom: t?.custom ?? [] })
+const EMPTY_TRACKER = { met: {}, ranks: {}, custom: [], originals: [] }
+const asTracker = (t) => ({ met: t?.met ?? {}, ranks: t?.ranks ?? {}, custom: t?.custom ?? [], originals: t?.originals ?? [] })
 
 export function useBonds(session, story, fallback) {
   const mode = !cloud ? 'local' : session === undefined ? 'loading' : session ? 'cloud' : 'locked'
@@ -216,9 +216,10 @@ export function useStoryNotes(session, story) {
 
 // A picture, shrunk to fit 1280px and re-encoded (WebP keeps transparency; JPEG if the browser can't), small enough to
 // keep in a row. Gives back a data URL, or throws if the file isn't a picture the browser can read.
-export async function shrinkPicture(file, limit = 1400000) {
+export async function shrinkPicture(file, { limit = 1400000, sides = [1280, 1024, 800, 640] } = {}) {
   const bitmap = await createImageBitmap(file)
-  for (const [side, quality] of [[1280, 0.85], [1024, 0.8], [800, 0.75], [640, 0.7]]) {
+  for (const [k, side] of sides.entries()) {
+    const quality = 0.85 - k * 0.05
     const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height))
     const canvas = document.createElement('canvas')
     canvas.width = Math.round(bitmap.width * scale)

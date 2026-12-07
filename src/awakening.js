@@ -276,3 +276,12 @@ export function onlyPresent(section, { partner }) {
   }
   return null
 }
+
+// ---- Children of my own ----
+// Original children from the future, kept with the bonds: { id ('oc-…'), name, parent (the parent the child is
+// fixed to, like the game's mothers), portrait (a small data URL, optional) }. With them, the cast is the game's
+// plus mine, read the same way everywhere.
+export const castWith = (originals = []) => [
+  ...CAST,
+  ...originals.map((o) => ({ id: o.id, name: o.name || 'Unnamed child', wiki: null, gen: 2, parent: o.parent, original: true, portrait: o.portrait || '' })),
+]

@@ -94,13 +94,14 @@ export function aboutSupport(a, b, { paired, written, points, name = (x) => BY_I
   return { notes, warnings }
 }
 
-// Anything about someone's introduction that runs against the game: a child before Ch 13, or before their parents' S
-export function introWarnings(id, { met, points, order, partner, ranks, pairKey, name = (x) => BY_ID[x]?.name ?? x }) {
-  if (!CHILD[id] || !met || !order.has(met)) return []
+// Anything about someone's introduction that runs against the game: a child before Ch 13, or before their parents' S.
+// parentOf finds the fixed parent of a child of my own (the game's children have theirs in the cast).
+export function introWarnings(id, { met, points, order, partner, ranks, pairKey, parentOf, name = (x) => BY_ID[x]?.name ?? x }) {
+  const mother = CHILD[id] ? BY_ID[id].parent : parentOf?.(id)
+  if (!mother || !met || !order.has(met)) return []
   const out = []
   const point = points.get(met)
-  if (point !== undefined && point < CHILDREN_RETURN) out.push('Before Ch 13, when the children start coming back')
-  const mother = BY_ID[id].parent
+  if (CHILD[id] && point !== undefined && point < CHILDREN_RETURN) out.push('Before Ch 13, when the children start coming back')
   const father = partner(mother)
   if (father) {
     const s = ranks[pairKey(mother, father)]?.S

@@ -52,7 +52,8 @@ create policy "change my bonds" on public.grove_story_bonds for update to authen
 
 -- Added later: the bond tracker. Which chapter of my story each character is introduced in, and which chapter holds
 -- each support rank, and supports I've made up: { "met": { "lissa": "<chapter id>" },
--- "ranks": { "chrom+robin": { "C": "<chapter id>" } }, "custom": [{ "a": "gangrel", "b": "emmeryn", "max": "A" }] }
+-- "ranks": { "chrom+robin": { "C": "<chapter id>" } }, "custom": [{ "a": "gangrel", "b": "emmeryn", "max": "A" }],
+-- "originals": [{ "id": "oc-…", "name": "Aurelia", "parent": "flavia", "portrait": "<data URL>" }] } (children of my own)
 alter table public.grove_story_bonds add column if not exists tracker jsonb not null default '{}'::jsonb;
 
 -- Each story's notes board: things to keep while writing. A note (words), a picture for the vision board (shrunk in
