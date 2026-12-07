@@ -434,7 +434,7 @@ Where each fits (from the Supports tab's timeline):
 **Orso:** He hung it over the throne! Said it kept the court honest. Nobody lies to the East-Khan, even a painted one.
 **Flavia:** ...He did that?
 **Orso:** Every morning he'd salute it. Then he'd lose a wager to it.
-**Flavia:** *(laughing)* Gods. All right, boy. I don't know you yet. But I think I'm going to like you.
+**Flavia:** *(laughing)* Gods. Sit down, boy. I want to hear every stupid thing that oaf did.
 
 ### B
 **Orso:** Mother! Wager with me. First to the top of that hill.
@@ -454,9 +454,9 @@ Where each fits (from the Supports tab's timeline):
 **Orso:** ...I wanted to see your face. When you win, you look the way you did in my world. Before. I'd forgotten it.
 **Flavia:** Orso.
 **Orso:** I'm not sad! Well. A little. Mostly I'm glad. I got to race you again.
-**Flavia:** Listen to me, cub. I don't care what world you're from. You're mine. And tomorrow you're going to race me properly, and you're going to beat me, and I am going to be *furious*.
+**Flavia:** Don't you ever let me win again, cub. Tomorrow you race me properly, you beat me, and I'll be *furious*.
 **Orso:** *(grinning)* And proud?
-**Flavia:** Insufferably proud. Now go. Before I do something embarrassing, like hug you.
+**Flavia:** Insufferably. Now go, before I hug you in front of the soldiers.
 **Orso:** Too late. *(he hugs her)*
 
 ---
@@ -492,10 +492,12 @@ Where each fits (from the Supports tab's timeline):
 **Orso:** ...You can't promise that. It's what you do. It's who you are.
 **Basilio:** It's who I was. Tell me something, son. The years between. After the ruse, before the end. Were they bad years?
 **Orso:** *(a long pause)* ...They were the best years I had. You taught me to throw an axe. You let me win at cards and pretended you didn't.
-**Basilio:** Then don't skip them this time. Whatever comes after, the middle's worth having.
-**Orso:** ...I'll wager you a barrel you can't keep that promise.
-**Basilio:** Ha! Then I'll just have to live long enough to collect.
-**Orso:** *(he almost smiles)* ...You'd better. Father.
+**Basilio:** Ha! I did let you win. You were terrible at cards.
+**Orso:** I was not!
+**Basilio:** You tugged your ear every time you had a good hand. Still do, I'd wager.
+**Orso:** ...I'll wager you a barrel you can't keep that promise. No ruses.
+**Basilio:** Then I'll just have to live long enough to collect. Cards tonight?
+**Orso:** *(a long pause)* ...Bring the barrel.
 
 ---
 
@@ -520,18 +522,24 @@ Where each fits (from the Supports tab's timeline):
 **Aversa:** ...That sounds like me.
 **Corvina:** She used to sing to me. A lullaby. She said she didn't know where it came from.
 **Aversa:** *(she goes very still)* Does it go like this? *(she hums)*
-**Corvina:** ...Yes. That's it.
-**Aversa:** Then it's real. Something of me is real, if it reached you.
+**Corvina:** ...Yes. That's it. You were always a little flat on the high part.
+**Aversa:** I am *not* flat.
+**Corvina:** You're flat right now.
 
 ### A
-**Corvina:** I'm going to write something down, and I want you to watch me do it.
-**Aversa:** All right.
-**Corvina:** "Today, my mother asked about me. Not about her other self. About me. My favorite color. Whether I sleep well. What I'm afraid of."
-**Aversa:** You didn't answer the last one.
-**Corvina:** ...Forgetting. That one day I'll wake up and it'll all be painted, like your childhood was. That I made you up.
-**Aversa:** Then here. *(she takes the pen and writes)* "I am real. My daughter is real. Signed, Aversa."
-**Corvina:** ...That's going in the front of the book.
-**Aversa:** Good. Now you'll never have to wonder.
+**Corvina:** What are you doing with my notebook?
+**Aversa:** Reading it. You left it open. It's mostly about me, you know.
+**Corvina:** Give that back!
+**Aversa:** "Mother wore the purple today. She looks tired." "Mother laughed at something Gangrel said, then pretended she hadn't." ...You watch me very closely.
+**Corvina:** I'm making sure.
+**Aversa:** Of what?
+**Corvina:** ...That you're really here. That I won't wake up one day and find out I made you up. Like your childhood.
+**Aversa:** *(a pause; then she takes the quill and writes)*
+**Corvina:** You can't write in my book!
+**Aversa:** Already done. *(she hands it back)*
+**Corvina:** *(reading)* "Your handwriting is atrocious. —A."
+**Aversa:** There. Now it's in mine, too.
+**Corvina:** ...That's going in the front.
 
 ---
 
@@ -645,7 +653,8 @@ Where each fits (from the Supports tab's timeline):
 **Donnel:** Ha! I'll hold ya to that.
 **Fay'lin:** And she kept the turnip seed. The one you gave her. She planted it every spring.
 **Donnel:** ...She did?
-**Fay'lin:** Every spring. She said it was the only promise she ever wanted to keep growing.
+**Fay'lin:** Every spring. They always came up tiny and bitter. She ate 'em anyway.
+**Donnel:** ...Aw, shucks.
 
 ### A
 **Fay'lin:** Pa. You said something to me once. At the end.
@@ -653,10 +662,13 @@ Where each fits (from the Supports tab's timeline):
 **Fay'lin:** Everything was burning. You said, "Fay'lin, smilin's free, and it's the last thing they can take." And then you went back for Ma.
 **Donnel:** ...Did I come back?
 **Fay'lin:** *(she shakes her head)*
-**Donnel:** Aw, sweet pea.
-**Fay'lin:** I'm not sad you went! I'm proud. I just... I never got to tell you I kept smiling. Every day. Like you said.
-**Donnel:** Then I'll tell ya somethin' back. You ain't gotta smile all the time for me. Smilin's free, sure. But cryin's free, too. And I'm right here for both.
-**Fay'lin:** *(her smile wobbles)* ...Okay, Pa.
+**Donnel:** ...
+**Fay'lin:** I kept smiling, though! Like you said. Every day.
+**Donnel:** You're doin' it right now. And your chin's wobblin'.
+**Fay'lin:** ...Is it?
+**Donnel:** Ma always said a wobbly chin means the smile's workin' too hard. C'mere. Give it a rest a minute.
+**Fay'lin:** *(she leans on his shoulder)* ...Just a minute.
+**Donnel:** Take your time, sweet pea.
 
 ---
 
@@ -692,9 +704,12 @@ Where each fits (from the Supports tab's timeline):
 **Ale:** Quiet because she was sad? Or because she was angry?
 **Orso:** I don't know. I was too small to wager on it.
 **Ale:** ...That's all right.
-**Orso:** But here's what I do know. Here, Mother says your name like it's a lucky charm. So whatever happened there, it isn't happening here. I'll put my whole barrel on it.
-**Ale:** That's quite a wager.
-**Orso:** It's the safest one I've ever made.
+**Orso:** But here, Mother calls you "the tactician" like it's a compliment. She doesn't say that about anyone. Not even Father.
+**Ale:** ...Flavia said that?
+**Orso:** Don't tell her I told you. She'll deny it and challenge me to something.
+**Ale:** I won't.
+**Orso:** Good. Now, five gold says you can't go a whole day without making a plan.
+**Ale:** ...You're on.
 
 ---
 
@@ -730,8 +745,10 @@ Where each fits (from the Supports tab's timeline):
 **Ale:** You did. Are you going to write it down?
 **Corvina:** No. I'm going to *tell* Mother. Out loud. In front of everyone.
 **Ale:** *(laughing)* She'll be insufferable.
-**Corvina:** I know! It'll be wonderful. ...Ale? Thank you. For playing me properly.
-**Ale:** Thank you for the game. Rematch tomorrow?
+**Corvina:** I know! It'll be wonderful. ...You really didn't let me win?
+**Ale:** If I'd let you win, you'd have written it down as a loss.
+**Corvina:** ...I would have. Rematch tomorrow?
+**Ale:** I'll be ready this time.
 **Corvina:** Ha! You'll lose again.
 
 ---
@@ -792,9 +809,9 @@ Where each fits (from the Supports tab's timeline):
 **Emmeryn:** Why... sad? I'm here.
 **Chrom:** You are. But I watched you fall, Emm. I couldn't reach you in time. I've seen it every night since.
 **Emmeryn:** Fall... I don't remember. Only wind.
-**Chrom:** I'm glad you don't. I remember enough for both of us.
-**Emmeryn:** Then... put it down. Heavy thing. *(she touches his hand)* I'm here now. Not falling.
-**Chrom:** ...No. You're not.
+**Chrom:** I'm glad you don't.
+**Emmeryn:** *(she stands, and stamps one foot, then the other)* ...See? Ground. Not falling.
+**Chrom:** *(a surprised laugh)* ...No. You're not.
 
 ### A
 **Chrom:** Emm. I want you to meet someone. This is Lucina. My daughter.
@@ -803,9 +820,14 @@ Where each fits (from the Supports tab's timeline):
 **Emmeryn:** *(she studies Lucina's face)* She has... your eyes. And... the brand.
 **Chrom:** She does.
 **Emmeryn:** Then... I'm an aunt?
-**Chrom:** *(laughing, close to tears)* You are.
-**Emmeryn:** Good. Very good. ...Chrom. You did well. Exalt... Shepherd... father. I am... proud.
-**Chrom:** Those were the words I wanted to hear more than any others. Thank you, Emm.
+**Chrom:** You are.
+**Emmeryn:** ...Old.
+**Chrom:** *(laughing)* You're not old, Emm.
+**Emmeryn:** Aunt... is old. *(she reaches up and smooths a strand of Lucina's hair)* ...There. Messy. Like Chrom.
+**Chrom:** I'm not messy!
+**Emmeryn:** Always messy. I fixed it... every morning. I think.
+**Chrom:** ...You did. Every morning. You remember that?
+**Emmeryn:** Hands... remember.
 
 ---
 
@@ -873,14 +895,15 @@ Where each fits (from the Supports tab's timeline):
 **Say'ri:** ...He did. I had forgotten that.
 
 ### A
-**Say'ri:** Yen'fay. I must ask you something. In your world, after. Did your sister forgive you?
-**Yen'fay:** I do not know. I died. I did not get to hear her answer.
-**Say'ri:** Then hear mine, though I am not her. I hated you. I hated you for serving Walhart, and for making me the one to end it, and for being so very sure it was right.
-**Yen'fay:** I know.
-**Say'ri:** And I forgive you. For all of it. Not because you deserve it. Because I could not bear to bury you twice without saying it.
-**Yen'fay:** ...Say'ri.
-**Say'ri:** Do not weep, brother. A dynast of Chon'sin does not weep.
-**Yen'fay:** Then it is fortunate I am no longer a dynast.
+**Say'ri:** Yen'fay. In your world, after. Did your sister forgive you?
+**Yen'fay:** I do not know. I died. I did not hear her answer.
+**Say'ri:** I have thought on it. I cannot forgive the man who served Walhart. He is dead, and I killed him, and that is between him and me.
+**Yen'fay:** I understand.
+**Say'ri:** You, however, have done nothing here but stand too far forward on your left foot and eat all the plums.
+**Yen'fay:** ...The plums were offered.
+**Say'ri:** They were not.
+**Yen'fay:** Then I apologize. For the plums.
+**Say'ri:** *(a pause)* Stay, brother. Eat the plums. We shall see about the rest.
 
 ---
 
@@ -952,8 +975,10 @@ Where each fits (from the Supports tab's timeline):
 **Basilio:** That's Ferox for you. We bash each other's heads in every few years and call it a government. Works better than you'd think.
 **Walhart:** Better than an empire built on fear.
 **Basilio:** ...Didn't expect to hear that from you.
-**Walhart:** Nor did I. Teach me your arena, West-Khan. I would like to lose to someone, honestly, and still stand up after.
-**Basilio:** Ha! Now *that's* the spirit! Come on, Conqueror. First round's on me.
+**Walhart:** Nor did I. Teach me your arena, West-Khan.
+**Basilio:** Ha! Love to. Fair warning, though. The first lesson's losing to me.
+**Walhart:** ...I shall endeavor not to learn it.
+**Basilio:** That's the spirit! Come on, Conqueror. First round's on me.
 
 ---
 
@@ -990,8 +1015,12 @@ Where each fits (from the Supports tab's timeline):
 **Lissa:** There it is! I knew it was in there somewhere!
 **Lucina:** *(catching her breath)* ...You snort when you laugh. You did in my world, too. I'd forgotten that.
 **Lissa:** Hey! I do not snort!
-**Lucina:** You do. I'm glad. I missed it.
-**Lissa:** ...Okay, now *I'm* gonna cry, and that's against the rules of the mission.
+**Lucina:** You do. Loudly. Owain does too, you know.
+**Lissa:** He does NOT.
+**Lucina:** He hides it in his sleeve. He thinks no one notices.
+**Lissa:** ...Okay, that's adorable, and I'm telling him you said so.
+**Lucina:** Aunt Lissa, don't you dare—
+**Lissa:** Mission accomplished!
 
 ---
 
