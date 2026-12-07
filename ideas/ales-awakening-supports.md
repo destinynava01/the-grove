@@ -1422,8 +1422,8 @@ Where each fits (from the Supports tab's timeline):
 ### B
 **Orso:** Yarne! What are the odds on today's skirmish?
 **Yarne:** For you? Terrible. For me? Fine, because I'll be at the back. Way at the back.
-**Orso:** You keep a whole book of odds, don't you? Like a bookie!
-**Yarne:** It's a survival journal! Every battle, every enemy, every way I could get killed. If the taguel are going to last, *somebody* has to be careful.
+**Orso:** You've got odds on everything, don't you? Like a bookie!
+**Yarne:** It's called survival! Every battle, every enemy, every way I could get killed. I work them all out. If the taguel are going to last, *somebody* has to be careful.
 **Orso:** Ha! You'd have made a fortune in the Feroxi arena.
 **Yarne:** I'd have made a fortune by never going *into* the Feroxi arena.
 **Orso:** ...That's fair, actually.
@@ -1435,7 +1435,7 @@ Where each fits (from the Supports tab's timeline):
 **Orso:** I know. That's why I charge.
 **Yarne:** ...Oh. That's... Well, that's annoyingly noble.
 **Orso:** Ha! Don't tell anyone. They'll stop betting against me.
-**Yarne:** *(opening his journal)* I'm changing your odds. One in six.
+**Yarne:** *(he counts on his fingers)* ...Fine. I'm changing your odds. One in six.
 **Orso:** Only one in six?!
 **Yarne:** I'm adding a rabbit to watch your back. Me. From very far away.
 
