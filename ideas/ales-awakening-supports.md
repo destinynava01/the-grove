@@ -537,20 +537,24 @@ Where each fits (from the Supports tab's timeline):
 **Gangrel:** No. It's not. It's just the truth. I'm told you like those written down.
 
 ### A
-**Corvina:** I need you to read something. It was my mother's, in my world. I've carried it since she died. I've never been able to open it.
-**Gangrel:** A notebook? Locked?
-**Corvina:** Written in a cipher. I've tried for years. I can't crack it.
-**Gangrel:** *(he takes it, and laughs, then stops)* ...This is the Plegian court cipher. I taught it to her. Gods, she used to write her grocery lists in it, just to vex me.
-**Corvina:** You can read it?
-**Gangrel:** *(he turns the pages, slower and slower)* "G. hummed the lullaby to the baby tonight. Wrong notes. He thinks no one heard." ..."G. fixed C.'s bowstring while she slept. Pretended in the morning he hadn't." ..."Bad day. Sat with him by the fire. Neither of us talked. That's our way."
-**Corvina:** ...My bowstring. I thought it was Mother.
-**Gangrel:** *(the last page)* "If she ever asks about her father, and I can't say it aloud, tell her: he loved her. He just never learned how to stand in a room with it."
-**Corvina:** ...Why couldn't you? Either of you?
-**Gangrel:** Because saying it would have made it real, and real things can be lost. We'd both lost enough. So we hid it in ciphers and corners.
-**Corvina:** Then don't hide it here. Get out of the corner chair. Be in the room.
+**Corvina:** I found something at the bottom of my pack. My first notebook. I was six. Mother had just taught me to write things down, and I wrote *everything*.
+**Gangrel:** Ha! I'll bet it's riveting. "Today I ate porridge."
+**Corvina:** Some of it. But there's a lot about someone else. Listen. "The mad man in the chair gave me his cloak when it rained. It smelled like smoke. I didn't give it back."
+**Gangrel:** ...
+**Corvina:** "Mother says not to bother the mad man. I bothered him. He showed me a card trick. He made the queen come out of my ear."
+**Gangrel:** You remember that?
+**Corvina:** I didn't. I'd forgotten all of it. All I remembered was a man in a corner who never said anything. But I wrote these. So they happened. "The mad man hums when I can't sleep. Wrong notes. I like it."
+**Gangrel:** *(roughly)* ...That's enough, girl.
+**Corvina:** One more. The last one. "I asked the mad man if he was my papa. He didn't say anything. But he held my hand all the way home."
+**Gangrel:** ...I'd hoped you'd forgotten. A man like me has no business being remembered kindly.
+**Corvina:** Too late. It's in writing. And a written thing can't be changed.
+**Gangrel:** So I'm told.
+**Corvina:** You didn't answer me, back then. So answer me now. Are you my papa?
+**Gangrel:** *(a long silence; then he holds out his hand)* ...Yes. Gods help you, yes.
+**Corvina:** *(she takes it)* Then get out of the corner chair. Be in the room this time.
 **Gangrel:** ...I'll be bad at it.
-**Corvina:** Then be bad at it. Out loud. ...Father.
-**Gangrel:** ...Ha. Don't. You'll ruin my reputation.
+**Corvina:** Then be bad at it out loud. ...Father.
+**Gangrel:** Ha. Don't. You'll ruin my reputation.
 
 ---
 
