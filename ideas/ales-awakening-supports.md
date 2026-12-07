@@ -214,13 +214,17 @@ Where each fits (from the Supports tab's timeline):
 ## Morgan ♥ Corvina
 
 ### C
-**Corvina:** Your flank's exposed.
-**Morgan:** Huh? Oh! Wait, no. That's bait. See, if the enemy takes the flank, the archers—
+**Corvina:** Your flank's exposed, Grima spawn.
+**Morgan:** Huh? Grima what?
+**Corvina:** Your *flank*.
+**Morgan:** Oh! Wait, no. That's bait. See, if the enemy takes the flank, the archers—
 **Corvina:** —are three turns too far back to cover it. I moved them while you were explaining.
 **Morgan:** You... did? *(he looks at the board)* You did! That's brilliant!
 **Corvina:** You're supposed to be annoyed.
-**Morgan:** Why? I learned something! Do it again!
-**Corvina:** ...You're insufferable. Fine. Again. And this time, try to keep up.
+**Morgan:** Why? I learned something! Do it again! ...Oh, and what's a "Grima spawn"? Is it a tactics term?
+**Corvina:** ...Yes. It means "loser."
+**Morgan:** Ha! Then I'll be one until I win. Again!
+**Corvina:** You're insufferable. Fine. Again. And this time, try to keep up.
 
 ### B
 **Corvina:** That's eleven to four. My favor.
@@ -231,6 +235,8 @@ Where each fits (from the Supports tab's timeline):
 **Morgan:** Because she's usually right!
 **Corvina:** Do you even know what she is? My mother served the Grimleal for years. She knows exactly what Validar made Ale for.
 **Morgan:** ...What's that supposed to mean?
+**Corvina:** Did you never wonder why I call you Grima spawn?
+**Morgan:** You said it meant "loser."
 **Corvina:** It means in my world, Grima wore your mother's face. Everyone our age knows it. Lucina knows it. You're the only one who doesn't, because you can't remember a thing.
 **Morgan:** *(his smile is gone)* We're done for today.
 **Corvina:** Morgan—
