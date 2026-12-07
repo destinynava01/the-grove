@@ -537,24 +537,35 @@ Where each fits (from the Supports tab's timeline):
 **Gangrel:** No. It's not. It's just the truth. I'm told you like those written down.
 
 ### A
-**Corvina:** I found something at the bottom of my pack. My first notebook. I was six. Mother had just taught me to write things down, and I wrote *everything*.
-**Gangrel:** Ha! I'll bet it's riveting. "Today I ate porridge."
-**Corvina:** Some of it. But there's a lot about someone else. Listen. "The mad man in the chair gave me his cloak when it rained. It smelled like smoke. I didn't give it back."
+**Corvina:** *(digging through her pack)* Where is it... Ugh.
+**Gangrel:** Lost something, darling?
+**Corvina:** A spare quill. I know I packed— Oh. Oh, no.
+**Gangrel:** What's that?
+**Corvina:** Nothing. An old notebook. My first one. I was six.
+**Gangrel:** Ha! Hand it over.
+**Corvina:** Absolutely not.
+**Gangrel:** Then read me one. Just one. Indulge a deposed king.
+**Corvina:** ...Fine. "Today I ate porridge. It was bad."
+**Gangrel:** Gripping stuff. Another.
+**Corvina:** "The mad man gave me his cloak when it rained. It smelled like smoke. I didn't give it back."
 **Gangrel:** ...
-**Corvina:** "Mother says not to bother the mad man. I bothered him. He showed me a card trick. He made the queen come out of my ear."
-**Gangrel:** You remember that?
-**Corvina:** I didn't. I'd forgotten all of it. All I remembered was a man in a corner who never said anything. But I wrote these. So they happened. "The mad man hums when I can't sleep. Wrong notes. I like it."
-**Gangrel:** *(roughly)* ...That's enough, girl.
-**Corvina:** One more. The last one. "I asked the mad man if he was my papa. He didn't say anything. But he held my hand all the way home."
-**Gangrel:** ...I'd hoped you'd forgotten. A man like me has no business being remembered kindly.
-**Corvina:** Too late. It's in writing. And a written thing can't be changed.
-**Gangrel:** So I'm told.
-**Corvina:** You didn't answer me, back then. So answer me now. Are you my papa?
-**Gangrel:** *(a long silence; then he holds out his hand)* ...Yes. Gods help you, yes.
-**Corvina:** *(she takes it)* Then get out of the corner chair. Be in the room this time.
-**Gangrel:** ...I'll be bad at it.
-**Corvina:** Then be bad at it out loud. ...Father.
-**Gangrel:** Ha. Don't. You'll ruin my reputation.
+**Corvina:** I'd forgotten that. *(she turns a page)* "Mother says not to bother the mad man. I bothered him. He did a card trick. The queen came out of my ear." ...That was you.
+**Gangrel:** Was it? Could've been any madman. There are more of us than you'd think.
+**Corvina:** You're on half the pages.
+**Gangrel:** Then you were a very dull child.
+**Corvina:** *(quieter)* "I asked the mad man if he was my papa. He didn't say anything. He walked me home."
+**Gangrel:** ...
+**Corvina:** All I remembered was a man in a chair who never talked to me.
+**Gangrel:** That's mostly what I was.
+**Corvina:** Mostly.
+**Gangrel:** *(he looks away)* ...Got a deck of cards in that pack of yours?
+**Corvina:** Why?
+**Gangrel:** If I'm going to be in your little book, I'd best get the trick right. I'm sure I fumbled it. Hold still.
+**Corvina:** You didn't fumble it.
+**Gangrel:** *(the queen appears from behind her ear)* Hm. Still works.
+**Corvina:** *(she uncaps her quill and writes)*
+**Gangrel:** Now what are you writing?
+**Corvina:** "Still works."
 
 ---
 
