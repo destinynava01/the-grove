@@ -28,13 +28,19 @@ export const CHAPTERS = [
     ['19: Irreconcilable Paths', 'Irreconcilable Paths'], ['20: A Hard Miracle', 'A Hard Miracle'], ['21: Ghost of a Blade', 'Ghost of a Blade'],
     ['22: The Wellspring of Truth', 'The Wellspring of Truth'], ['23: The Radiant Hero', 'The Radiant Hero (Awakening)'],
   ]],
-  ['DLC (Xenologues)', [
-    'Champions of Yore 1', 'Champions of Yore 2', 'Champions of Yore 3', 'The Golden Gaffe', 'EXPonential Growth', 'Infinite Regalia',
-    'Lost Bloodlines 1', 'Lost Bloodlines 2', 'Lost Bloodlines 3', 'Smash Brethren 1', 'Smash Brethren 2', 'Smash Brethren 3',
-    'Rogues & Redeemers 1', 'Rogues & Redeemers 2', 'Rogues & Redeemers 3', 'Death\'s Embrace', 'Five-Anna Firefight', 'Roster Rescue',
-    'Harvest Scramble', 'Summer Scramble', 'Hot-Spring Scramble', 'The Future Past 1', 'The Future Past 2', 'The Future Past 3', 'Apotheosis',
+  // The game calls every DLC chapter a xenologue; here the ones with story weight are Xenologues, the lighter extras DLC
+  ['Xenologues', [
+    'Champions of Yore 1', 'Champions of Yore 2', 'Champions of Yore 3', 'Lost Bloodlines 1', 'Lost Bloodlines 2', 'Lost Bloodlines 3',
+    'Smash Brethren 1', 'Smash Brethren 2', 'Smash Brethren 3', 'Rogues & Redeemers 1', 'Rogues & Redeemers 2', 'Rogues & Redeemers 3',
+    'Death\'s Embrace', 'The Future Past 1', 'The Future Past 2', 'The Future Past 3', 'Apotheosis',
+  ].map((p) => [p, p])],
+  ['DLC', [
+    'The Golden Gaffe', 'EXPonential Growth', 'Infinite Regalia', 'Five-Anna Firefight', 'Roster Rescue',
+    'Harvest Scramble', 'Summer Scramble', 'Hot-Spring Scramble',
   ].map((p) => [p, p])],
 ]
+// Each group's tab in the script panel
+export const GROUP_TABS = { 'Main story': 'Story', Paralogues: 'Paralogues', Xenologues: 'Xenologues', DLC: 'DLC', 'Support conversations': 'Supports' }
 export const chapterLabel = (page) => CHAPTERS.flatMap(([, list]) => list).find(([, p]) => p === page)?.[0] ?? page
 
 // The cast. Children from the future have one parent fixed by the game (parent); the other is whoever that parent

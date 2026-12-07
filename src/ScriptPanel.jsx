@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CHAPTERS, asAvatar, chapterLabel, draftIndex, inDraft, loadScript, onlyPresent, textPage, versions, wikiUrl } from './awakening'
+import { CHAPTERS, GROUP_TABS, asAvatar, chapterLabel, draftIndex, inDraft, loadScript, onlyPresent, textPage, versions, wikiUrl } from './awakening'
+
+// Which group (Main story, Paralogues...) a wiki page is in
+const groupOf = (page) => CHAPTERS.find(([, list]) => list.some(([, p]) => p === page))?.[0]
 
 // The game's script for the chapter I'm writing (or a DLC chapter, or a character's support conversations), read live
 // from the Fire Emblem Wiki, beside my draft. Each part can be ticked off once my version covers it, so nothing in the
@@ -15,6 +18,10 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
   const [asAle, setAsAle] = useState(true)
   const [mine, setMine] = useState(recallMine)
   const [opened, setOpened] = useState(() => new Set()) // versions not in my story that I've unfolded
+  // The tab I'm browsing: the followed page's own group, until I pick another (and again when the page changes)
+  const [browsing, setBrowsing] = useState({ page: null, group: null })
+  const group = (browsing.page === page && browsing.group) || groupOf(page) || CHAPTERS[0][0]
+  const groupList = CHAPTERS.find(([g]) => g === group)?.[1] ?? []
   useEffect(() => {
     if (!page) return
     let live = true
@@ -73,14 +80,19 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
           <p className="font-display text-xs tracking-[0.3em] text-sky-200/70">THE GAME'S SCRIPT</p>
           <button type="button" onClick={onClose} className="text-2xl leading-none text-lichen/50 hover:text-lichen" aria-label="Close the script">×</button>
         </div>
-        <select value={page} onChange={(e) => choose(e.target.value)} aria-label="Which part of the game this follows"
-          className="mt-3 w-full rounded-lg border border-white/15 bg-black/40 px-3 py-2 text-lg text-lichen focus:border-sky-200/50 focus:outline-none">
-          <option value="">{chapter.kind === 'canon' ? 'Which chapter does this follow?' : 'Where in the game does this fit?'}</option>
-          {CHAPTERS.map(([group, list]) => (
-            <optgroup key={group} label={group}>
-              {list.map(([label, p]) => <option key={p} value={p}>{label.replace(/^Supports: Robin/, `Supports: ${avatar} (Robin)`)}</option>)}
-            </optgroup>
+        <div className="mt-3 flex flex-wrap gap-1" role="tablist" aria-label="Part of the game">
+          {CHAPTERS.map(([g]) => (
+            <button key={g} type="button" role="tab" aria-selected={g === group} onClick={() => setBrowsing({ page, group: g })}
+              className={`rounded-full px-2.5 py-0.5 font-display text-xs tracking-wide transition ${g === group ? 'bg-sky-200/20 text-white' : 'text-lichen/55 hover:text-lichen'}`}>
+              {GROUP_TABS[g] ?? g}{groupOf(page) === g && g !== group ? ' •' : ''}
+            </button>
           ))}
+        </div>
+        <select value={groupOf(page) === group ? page : ''} onChange={(e) => choose(e.target.value)} aria-label={`Which part of the game this follows: ${GROUP_TABS[group] ?? group}`}
+          className="mt-2 w-full rounded-lg border border-white/15 bg-black/40 px-3 py-2 text-lg text-lichen focus:border-sky-200/50 focus:outline-none">
+          <option value="">{page && groupOf(page) !== group ? `Following ${chapterLabel(page)}: pick here to change it`
+            : chapter.kind === 'canon' ? 'Which chapter does this follow?' : 'Where in the game does this fit?'}</option>
+          {groupList.map(([label, p]) => <option key={p} value={p}>{label.replace(/^Supports: Robin/, `Supports: ${avatar} (Robin)`)}</option>)}
         </select>
         {page && (
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-display text-xs tracking-wide text-lichen/55">
