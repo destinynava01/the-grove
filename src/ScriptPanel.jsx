@@ -1,8 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CHAPTERS, GROUP_TABS, asAvatar, chapterLabel, draftIndex, inDraft, loadScript, onlyPresent, textPage, versions, wikiUrl } from './awakening'
+import { CHAPTERS, CREATED, GROUP_TABS, asAvatar, chapterLabel, draftIndex, draftsToScripts, inDraft, isCreated, loadScript, onlyPresent, parseCreated, textPage, versions, wikiUrl } from './awakening'
+import DRAFTS from '../ideas/ales-awakening-supports.md?raw'
 
-// Which group (Main story, Paralogues...) a wiki page is in
-const groupOf = (page) => CHAPTERS.find(([, list]) => list.some(([, p]) => p === page))?.[0]
+// Scripts of my own sit in a tab of their own, after the game's
+const MY = 'Created'
+const TABS = [...CHAPTERS.map(([g]) => g), MY]
+const SCRIPT_KINDS = { paralogue: { label: 'Paralogue', mark: '✦' }, support: { label: 'Support', mark: '♥' }, lines: { label: 'Added lines', mark: '✎' } }
+// Which group (Main story, Paralogues... or mine) a page is in
+const groupOf = (page) => (isCreated(page) ? MY : CHAPTERS.find(([, list]) => list.some(([, p]) => p === page))?.[0])
 
 // The game's script for the chapter I'm writing (or a DLC chapter, or a character's support conversations), read live
 // from the Fire Emblem Wiki, beside my draft. Each part can be ticked off once my version covers it, so nothing in the
@@ -12,7 +17,7 @@ const groupOf = (page) => CHAPTERS.find(([, list]) => list.some(([, p]) => p ===
 const MINE = 'grove-story-mine'
 const recallMine = () => { try { return localStorage.getItem(MINE) !== 'all' } catch { return true } }
 
-export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
+export function ScriptPanel({ chapter, api, avatar, world, scripts, onClose }) {
   const page = chapter.script_page ?? ''
   const [got, setGot] = useState({ page: null, sections: null, error: '' })
   const [asAle, setAsAle] = useState(true)
@@ -21,9 +26,13 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
   // The tab I'm browsing: the followed page's own group, until I pick another (and again when the page changes)
   const [browsing, setBrowsing] = useState({ page: null, group: null })
   const group = (browsing.page === page && browsing.group) || groupOf(page) || CHAPTERS[0][0]
-  const groupList = CHAPTERS.find(([g]) => g === group)?.[1] ?? []
+  const mineList = scripts.scripts.filter((x) => x.kind !== 'lines').map((x) => [`${SCRIPT_KINDS[x.kind].mark} ${x.title || 'Untitled'}`, CREATED + x.id])
+  const groupList = group === MY ? mineList : CHAPTERS.find(([g]) => g === group)?.[1] ?? []
+  const own = isCreated(page) ? scripts.scripts.find((x) => CREATED + x.id === page) : null
+  const pageLabel = (p) => (isCreated(p) ? (scripts.scripts.find((x) => CREATED + x.id === p)?.title || 'a script of your own') : chapterLabel(p))
+  const [editing, setEditing] = useState(null) // a script of mine being written: { id?, kind, title, body, game_page }
   useEffect(() => {
-    if (!page) return
+    if (!page || isCreated(page)) return
     let live = true
     loadScript(page).then(
       (sections) => { if (live) setGot({ page, sections, error: '' }) },
@@ -32,7 +41,15 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
     return () => { live = false }
   }, [page])
 
-  const sections = got.page === page ? got.sections : null
+  // The game's script (or mine), and after it any lines I've added to this chapter
+  const added = useMemo(() => (isCreated(page) ? [] : scripts.scripts.filter((x) => x.kind === 'lines' && x.game_page && x.game_page === page)), [page, scripts.scripts])
+  const sections = useMemo(() => {
+    const base = isCreated(page) ? (own ? parseCreated(own.body) : null) : got.page === page ? got.sections : null
+    return base && [...base, ...added.flatMap((x) => [
+      { level: 2, title: `✎ ${x.title || 'Added lines'}`, key: `added:${x.id}`, lines: [] },
+      ...parseCreated(x.body).map((sec) => ({ ...sec, level: Math.min(5, sec.level + 1), key: `added:${x.id} › ${sec.key}` })),
+    ])]
+  }, [page, own, got, added])
   const fate = useMemo(() => (sections ? versions(sections, world) : new Map()), [sections, world])
   const beats = Array.isArray(chapter.beats) ? chapter.beats : []
   const toggle = (key) => api.update(chapter.id, { beats: beats.includes(key) ? beats.filter((k) => k !== key) : [...beats, key] })
@@ -81,7 +98,7 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
           <button type="button" onClick={onClose} className="text-2xl leading-none text-lichen/50 hover:text-lichen" aria-label="Close the script">×</button>
         </div>
         <div className="mt-3 flex flex-wrap gap-1" role="tablist" aria-label="Part of the game">
-          {CHAPTERS.map(([g]) => (
+          {TABS.map((g) => (
             <button key={g} type="button" role="tab" aria-selected={g === group} onClick={() => setBrowsing({ page, group: g })}
               className={`rounded-full px-2.5 py-0.5 font-display text-xs tracking-wide transition ${g === group ? 'bg-sky-200/20 text-white' : 'text-lichen/55 hover:text-lichen'}`}>
               {GROUP_TABS[g] ?? g}{groupOf(page) === g && g !== group ? ' •' : ''}
@@ -90,10 +107,12 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
         </div>
         <select value={groupOf(page) === group ? page : ''} onChange={(e) => choose(e.target.value)} aria-label={`Which part of the game this follows: ${GROUP_TABS[group] ?? group}`}
           className="mt-2 w-full rounded-lg border border-white/15 bg-black/40 px-3 py-2 text-lg text-lichen focus:border-sky-200/50 focus:outline-none">
-          <option value="">{page && groupOf(page) !== group ? `Following ${chapterLabel(page)}: pick here to change it`
+          <option value="">{page && groupOf(page) !== group ? `Following ${pageLabel(page)}: pick here to change it`
+            : group === MY ? (mineList.length ? 'Which of your scripts does this follow?' : 'No scripts of your own yet')
             : chapter.kind === 'canon' ? 'Which chapter does this follow?' : 'Where in the game does this fit?'}</option>
           {groupList.map(([label, p]) => <option key={p} value={p}>{label.replace(/^Supports: Robin/, `Supports: ${avatar} (Robin)`)}</option>)}
         </select>
+        {group === MY && <MyScripts scripts={scripts} page={page} onWrite={setEditing} />}
         {page && (
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-display text-xs tracking-wide text-lichen/55">
             {sections && <span>{done} of {counted.length} parts covered</span>}
@@ -106,14 +125,18 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
             <label className="flex items-center gap-1.5">
               <input type="checkbox" checked={asAle} onChange={(e) => setAsAle(e.target.checked)} className="h-3.5 w-3.5 accent-sky-300" /> Call Robin {avatar}
             </label>
-            <a href={wikiUrl(textPage(page))} target="_blank" rel="noreferrer" className="ml-auto underline hover:text-lichen">On the wiki ↗</a>
+            {own ? <button type="button" onClick={() => setEditing({ ...own })} className="ml-auto underline hover:text-lichen">Edit this script</button>
+              : !isCreated(page) && <a href={wikiUrl(textPage(page))} target="_blank" rel="noreferrer" className="ml-auto underline hover:text-lichen">On the wiki ↗</a>}
           </div>
         )}
       </div>
 
       <div className="flex-1 overflow-y-auto p-4">
+        {editing && <ScriptEditor script={editing} scripts={scripts} onClose={() => setEditing(null)}
+          onSaved={(id, kind) => { setEditing(null); if (!page && kind !== 'lines') choose(CREATED + id) }} />}
+        {!editing && (<>
         {!page && <p className="text-lg italic text-lichen/55">Pick the game chapter this {chapter.kind === 'canon' ? 'chapter follows' : 'scene sits in'} (or a DLC chapter, or someone's support conversations), and it will open here to write beside.</p>}
-        {page && !sections && !got.error && <p className="text-lg italic text-lichen/55">Fetching {chapterLabel(page)} from the wiki…</p>}
+        {page && !sections && !got.error && !isCreated(page) && <p className="text-lg italic text-lichen/55">Fetching {chapterLabel(page)} from the wiki…</p>}
         {page && got.page === page && got.error && <p className="rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{got.error}</p>}
         {groups.map(({ head, parts }) => (notMine(head) && !opened.has(head.key)
           ? <Folded key={head.key} title={head.title} onOpen={() => unfold(head.key)} />
@@ -144,7 +167,9 @@ export function ScriptPanel({ chapter, api, avatar, world, onClose }) {
               ))}
             </details>
           )))}
-        {sections && <p className="mt-4 text-sm italic text-lichen/40">From the Fire Emblem Wiki (fireemblemwiki.org), read live and never saved here.</p>}
+        {sections && !isCreated(page) && <p className="mt-4 text-sm italic text-lichen/40">From the Fire Emblem Wiki (fireemblemwiki.org), read live and never saved here.{added.length > 0 && ' The parts marked ✎ are lines of your own.'}</p>}
+        {isCreated(page) && !own && <p className="text-lg italic text-lichen/55">This script of yours isn't here anymore. Pick another, or write a new one.</p>}
+        </>)}
       </div>
     </aside>
   )
@@ -182,6 +207,92 @@ function Lines({ lines, text, written }) {
       {lines.map((l, i) => ('who' in l
         ? <p key={i} className={`-ml-2 border-l-2 py-0.5 pl-2 ${MARK[written(l.says)]}`} title={MARK_TITLE[written(l.says)]}><span className="font-bold text-ember/90">{text(l.who) || '???'}:</span> <span className="text-lichen/85">{text(l.says)}</span></p>
         : <p key={i} className={l.choice ? 'pt-2 font-display text-sm font-bold tracking-wide text-sky-200/85' : 'italic text-lichen/50'}>{text(l.note)}</p>))}
+    </div>
+  )
+}
+
+// The Created tab's tools: write a script of my own, bring in the support drafts, and the lines I've added to the
+// game's chapters (they show at the end of the chapter they're added to)
+function MyScripts({ scripts, page, onWrite }) {
+  const drafts = draftsToScripts(DRAFTS).filter((d) => !scripts.scripts.some((x) => x.title === d.title))
+  const lines = scripts.scripts.filter((x) => x.kind === 'lines')
+  return (
+    <div className="mt-2 space-y-2 text-sm">
+      {scripts.error && <p className="rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{scripts.error}</p>}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={() => onWrite({ kind: 'support', title: '', body: '', game_page: '' })}
+          className="rounded-full border border-sky-200/40 px-3 py-1 font-display tracking-wide text-sky-100 hover:bg-sky-200/10">+ Write a script</button>
+        {drafts.length > 0 && (
+          <button type="button" onClick={() => scripts.save(drafts)} title={drafts.map((d) => d.title).join(', ')}
+            className="rounded-full border border-[#f9a8d4]/40 px-3 py-1 font-display tracking-wide text-[#f9a8d4] hover:bg-[#f9a8d4]/10">
+            Bring in {drafts.length} support {drafts.length === 1 ? 'draft' : 'drafts'}
+          </button>
+        )}
+      </div>
+      {lines.length > 0 && (
+        <div>
+          <p className="font-display text-[0.65rem] tracking-[0.25em] text-lichen/45">LINES ADDED TO THE GAME'S CHAPTERS</p>
+          <ul className="mt-1 space-y-0.5">
+            {lines.map((x) => (
+              <li key={x.id}>
+                <button type="button" onClick={() => onWrite({ ...x })} className={`text-left hover:underline ${x.game_page === page ? 'text-white' : 'text-lichen/75'}`}>
+                  ✎ {x.title || 'Untitled'} <span className="text-lichen/45">· {x.game_page ? chapterLabel(x.game_page) : 'no chapter yet'}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// Writing a script of my own, in the panel
+function ScriptEditor({ script, scripts, onClose, onSaved }) {
+  const [draft, setDraft] = useState(script)
+  const [busy, setBusy] = useState(false)
+  const set = (k, v) => setDraft((d) => ({ ...d, [k]: v }))
+  const field = 'mt-1 block w-full rounded-lg border border-white/15 bg-black/40 px-3 py-2 text-base text-lichen focus:border-sky-200/50 focus:outline-none'
+  async function keep() {
+    setBusy(true)
+    const id = await scripts.save(draft)
+    setBusy(false)
+    if (id) onSaved(id, draft.kind)
+  }
+  async function letGo() {
+    if (!window.confirm(`Let "${draft.title || 'this script'}" go? Its words can't be brought back.`)) return
+    if (await scripts.remove(draft.id)) onClose()
+  }
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap gap-1">
+        {Object.entries(SCRIPT_KINDS).map(([k, v]) => (
+          <button key={k} type="button" onClick={() => set('kind', k)} aria-pressed={draft.kind === k}
+            className={`rounded-full px-3 py-1 font-display text-xs tracking-wide ${draft.kind === k ? 'bg-sky-200/25 text-white' : 'text-lichen/60 hover:text-lichen'}`}>{v.mark} {v.label}</button>
+        ))}
+      </div>
+      <input value={draft.title} onChange={(e) => set('title', e.target.value)} maxLength={160} aria-label="Title"
+        placeholder={draft.kind === 'support' ? 'Who: Donnel ♥ Say\'ri' : draft.kind === 'paralogue' ? 'Orso\'s paralogue: …' : 'Orso in the arena'} className={field} />
+      {draft.kind === 'lines' && (
+        <label className="block font-display text-xs tracking-wide text-lichen/60">Added to
+          <select value={draft.game_page} onChange={(e) => set('game_page', e.target.value)} className={field}>
+            <option value="">Choose the game's chapter…</option>
+            {CHAPTERS.filter(([g]) => g !== 'Support conversations').map(([g, list]) => (
+              <optgroup key={g} label={g}>{list.map(([label, p]) => <option key={p} value={p}>{label}</option>)}</optgroup>
+            ))}
+          </select>
+        </label>
+      )}
+      <textarea value={draft.body} onChange={(e) => set('body', e.target.value)} maxLength={60000} rows={16} aria-label="Script"
+        placeholder={'## C\n**Orso:** Ha! A wager, then?\n**Kjelle:** No wagers.\n*(She lowers her lance.)*\n\n## B\n…'}
+        className={`${field} resize-y font-mono text-sm leading-relaxed`} />
+      <p className="text-xs italic text-lichen/45">"## Part" starts a part (a rank, a scene, a turn); "**Name:** words" is a line; anything else is a note.</p>
+      <div className="flex items-center gap-3">
+        <button type="button" onClick={keep} disabled={busy}
+          className="rounded-full bg-sky-200/80 px-4 py-1.5 font-display text-sm font-bold tracking-wide text-[#0b1020] hover:bg-sky-100 disabled:opacity-50">{draft.id ? 'Save' : 'Keep it'}</button>
+        <button type="button" onClick={onClose} className="text-sm text-lichen/60 hover:text-lichen">Cancel</button>
+        {draft.id && <button type="button" onClick={letGo} className="ml-auto text-sm text-lichen/45 hover:text-red-300">Let it go</button>}
+      </div>
     </div>
   )
 }

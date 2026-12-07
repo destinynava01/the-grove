@@ -231,3 +231,74 @@ export async function shrinkPicture(file, { limit = 1400000, sides = [1280, 1024
   }
   throw new Error('That picture is too large to keep, even shrunk.')
 }
+
+// ---- Scripts of my own ----
+// { id, story, kind ('paralogue' | 'support' | 'lines'), title, body, game_page, updated_at }: paralogues and supports
+// the game never wrote, and lines added to one of its chapters (game_page). In grove_story_scripts when signed in,
+// or this browser without the database. save() gives back the script's id.
+const LOCAL_SCRIPTS = 'grove-story-scripts'
+const readScripts = () => { try { return JSON.parse(localStorage.getItem(LOCAL_SCRIPTS) || '[]') } catch { return [] } }
+const SCRIPT_FIELDS = ['kind', 'title', 'body', 'game_page']
+const scriptFields = (s) => Object.fromEntries(SCRIPT_FIELDS.filter((k) => k in s).map((k) => [k, s[k]]))
+const byTitle = (list) => [...list].sort((a, b) => a.kind.localeCompare(b.kind) || a.title.localeCompare(b.title))
+
+export function useStoryScripts(session, story) {
+  const mode = !cloud ? 'local' : session === undefined ? 'loading' : session ? 'cloud' : 'locked'
+  const [scripts, setScripts] = useState(() => (mode === 'local' ? byTitle(readScripts().filter((s) => s.story === story)) : []))
+  const [error, setError] = useState('')
+
+  const load = useCallback(async () => {
+    if (mode === 'local') { setScripts(byTitle(readScripts().filter((s) => s.story === story))); return }
+    if (mode !== 'cloud') { setScripts([]); return }
+    const { data, error: e } = await cloud.from('grove_story_scripts').select('*').eq('story', story)
+    if (e) setError(e.message.includes('grove_story_scripts') ? 'Scripts of your own aren\'t set up yet: run supabase/grove_story.sql again in the Grove\'s database.' : e.message)
+    else { setScripts(byTitle(data)); setError('') }
+  }, [mode, story])
+  useEffect(() => { Promise.resolve().then(load) }, [load])
+
+  // A new script (no id), or several at once (import), or changes to one; gives back the (first) id
+  const save = useCallback(async (input) => {
+    const list = Array.isArray(input) ? input : [input]
+    const now = new Date().toISOString()
+    if (mode === 'local') {
+      let all = readScripts()
+      const ids = []
+      for (const s of list) {
+        if (s.id) { all = all.map((x) => (x.id === s.id ? { ...x, ...scriptFields(s), updated_at: now } : x)); ids.push(s.id) }
+        else { const id = crypto.randomUUID(); all.push({ kind: 'support', title: '', body: '', game_page: '', ...scriptFields(s), id, story, created_at: now, updated_at: now }); ids.push(id) }
+      }
+      try { localStorage.setItem(LOCAL_SCRIPTS, JSON.stringify(all)) } catch { setError('This browser is out of room for scripts.'); return null }
+      setScripts(byTitle(all.filter((x) => x.story === story)))
+      return ids[0]
+    }
+    const fresh = list.filter((s) => !s.id).map((s) => ({ ...scriptFields(s), story }))
+    let id = null
+    if (fresh.length) {
+      const { data, error: e } = await cloud.from('grove_story_scripts').insert(fresh).select('id')
+      if (e) { setError(e.message); return null }
+      id = data[0]?.id ?? null
+    }
+    for (const s of list.filter((x) => x.id)) {
+      const { error: e } = await cloud.from('grove_story_scripts').update({ ...scriptFields(s), updated_at: now }).eq('id', s.id)
+      if (e) { setError(e.message); return null }
+      id ??= s.id
+    }
+    await load()
+    return id
+  }, [mode, load, story])
+
+  const remove = useCallback(async (id) => {
+    if (mode === 'local') {
+      const all = readScripts().filter((s) => s.id !== id)
+      try { localStorage.setItem(LOCAL_SCRIPTS, JSON.stringify(all)) } catch { /* storage blocked */ }
+      setScripts(byTitle(all.filter((s) => s.story === story)))
+      return true
+    }
+    const { error: e } = await cloud.from('grove_story_scripts').delete().eq('id', id)
+    if (e) { setError(e.message); return false }
+    await load()
+    return true
+  }, [mode, load, story])
+
+  return { scripts, error, save, remove }
+}

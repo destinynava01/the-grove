@@ -83,3 +83,29 @@ create policy "read my story notes" on public.grove_story_notes for select to au
 create policy "write my story notes" on public.grove_story_notes for insert to authenticated with check (user_id = auth.uid());
 create policy "change my story notes" on public.grove_story_notes for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "delete my story notes" on public.grove_story_notes for delete to authenticated using (user_id = auth.uid());
+
+-- Scripts of my own: paralogues, supports, and lines added to one of the game's chapters (game_page: the wiki page
+-- they're added to). Written like the support drafts: "## C" headings and "**Name:** line" lines. Only the owner reads them.
+create table if not exists public.grove_story_scripts (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  story text not null check (length(story) between 1 and 40),
+  kind text not null default 'support' check (kind in ('paralogue', 'support', 'lines')),
+  title text not null default '' check (length(title) <= 160),
+  body text not null default '' check (length(body) <= 60000),
+  game_page text not null default '' check (length(game_page) <= 200),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists grove_story_scripts_idx on public.grove_story_scripts (user_id, story, title);
+
+alter table public.grove_story_scripts enable row level security;
+
+drop policy if exists "read my scripts" on public.grove_story_scripts;
+drop policy if exists "write my scripts" on public.grove_story_scripts;
+drop policy if exists "change my scripts" on public.grove_story_scripts;
+drop policy if exists "delete my scripts" on public.grove_story_scripts;
+create policy "read my scripts" on public.grove_story_scripts for select to authenticated using (user_id = auth.uid());
+create policy "write my scripts" on public.grove_story_scripts for insert to authenticated with check (user_id = auth.uid());
+create policy "change my scripts" on public.grove_story_scripts for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy "delete my scripts" on public.grove_story_scripts for delete to authenticated using (user_id = auth.uid());

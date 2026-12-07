@@ -12,6 +12,9 @@ Where each fits (from the Supports tab's timeline):
 | Kjelle ♥ Orso | When Orso arrives | After both arrive; his paralogue is a scene of my own |
 | Morgan ♥ Corvina | When Corvina arrives | Late, after Gangrel and Aversa's S |
 | Brady ♥ Fay'lin | When Fay'lin arrives | After Valm, once Donnel and Say'ri are wed |
+| Priam & Anna (to A) | After Ch 25 | A light breather between the heavier late scenes |
+| Walhart & Tiki (to A) | After Ch 25 | Before the Endgame, when faith in Naga matters most |
+| Yen'fay & Emmeryn (to A) | After Ch 25 | Quiet scenes; after Yen'fay and Say'ri's first talk |
 
 ---
 
@@ -278,3 +281,107 @@ Where each fits (from the Supports tab's timeline):
 **Brady:** Is that a yes?
 **Fay'lin:** It's a yes! And now I'm crying, and it's your fault!
 **Brady:** Ha! Now you know how it feels.
+
+---
+
+# Supports to A (friendships, not couples)
+
+## Priam & Anna
+
+### C
+**Anna:** Well, hello there, tall, dark and descended! Is it true? You're the Radiant Hero's great-great-something?
+**Priam:** I am of his blood. Why?
+**Anna:** Because "Radiant Hero" is the best brand I've heard in years! Picture it: Radiant Hero headbands. Radiant Hero tonic. "Fight like a legend, for only nine gold!"
+**Priam:** ...My ancestor did not fight for gold.
+**Anna:** And you won't have to! I'll handle the gold. You just stand there looking heroic. You're already doing it! See? Natural talent.
+**Priam:** I seek only strong opponents. Not customers.
+**Anna:** Strong opponents need weapons, don't they? And weapons need a seller. Hee hee! We're practically business partners already!
+
+### B
+**Priam:** You followed me to the training yard.
+**Anna:** Market research! I'm studying what the Radiant Hero's descendant eats, drinks, and swings. Your fans will want to know.
+**Priam:** I have no fans.
+**Anna:** You will once I'm through. ...Can I ask something off the books, though? Why do you push so hard? You're the strongest swordsman here, and you train like you're about to lose.
+**Priam:** Because a name is a debt. My ancestor's legend is told everywhere. Every day I must earn the right to carry it.
+**Anna:** Huh. I know a little about that. Every woman in my family is named Anna. We all look the same. And somehow every one of us is expected to be the best merchant in her world.
+**Priam:** ...And are you?
+**Anna:** Ha! Obviously. But some days it's tiring, being one of a hundred.
+**Priam:** Then we both carry names bigger than ourselves.
+**Anna:** Ooh, that's good. Can I put it on a headband?
+
+### A
+**Anna:** I've decided. I'm not selling the Radiant Hero line.
+**Priam:** You're not? I thought it was "the best brand in years."
+**Anna:** It is. But I watched you fight today, and you didn't fight like a legend. You fought like Priam. And Priam's better. He doesn't need a story sold on top of him.
+**Priam:** ...That is the kindest thing anyone has said of me.
+**Anna:** Don't get used to it! Kindness is bad for business. ...But if you ever want a sword that's yours, not your ancestor's, come see me. Friends' prices.
+**Priam:** I will. And Anna? You are not one of a hundred. Not to me.
+**Anna:** Hee hee. Careful. That one I *will* put on a headband.
+
+---
+
+## Walhart & Tiki
+
+### C
+**Tiki:** You are Walhart. The Conqueror.
+**Walhart:** And you are the dragon who speaks for Naga. The army's voice of the divine.
+**Tiki:** You say it as if it were an insult.
+**Walhart:** It is a fact. I built an empire on the conviction that gods are a crutch. Men pray, and men wait, and while they wait, they die. I chose not to wait.
+**Tiki:** I have lived for thousands of years, Walhart. I have seen a great many men choose not to wait.
+**Walhart:** And?
+**Tiki:** Most of them are dust now. So are most of the gods they did not wait for. I have outlived both.
+
+### B
+**Walhart:** You did not flinch when I insulted your goddess.
+**Tiki:** Naga has been insulted by better men than you. She has not minded yet.
+**Walhart:** Hmph. Tell me, then, dragon. If your Naga is so great, why did she let the world come so close to ruin? Why did the Fell Dragon rise at all?
+**Tiki:** Because she does not rule the world. She helps those who stand up in it. She lent her power to the first exalt, and to Marth before him. Not one of them waited. They fought, and she answered.
+**Walhart:** That sounds very much like what I did.
+**Tiki:** It is. Except that you fought alone, and they did not.
+**Walhart:** ...Strength shared is strength weakened.
+**Tiki:** And yet here you are. Fighting beside a Shepherd prince who beat you.
+
+### A
+**Walhart:** I have been thinking on what you said. That I fought alone.
+**Tiki:** You were thinking? Mar-Mar would be proud. He always said conquerors do it so rarely.
+**Walhart:** I do not know your Mar-Mar. But I know this. I meant to unite the world by force, to make it strong enough to stand against Grima without any god's help. And I lost. To a man who leans on everyone around him.
+**Tiki:** Does that make you angry?
+**Walhart:** It makes me wonder whether I was wrong. I am unused to wondering.
+**Tiki:** Wondering is how the old learn, Walhart. I am very old. I wonder every day.
+**Walhart:** ...Then perhaps your goddess and I are not such enemies. She helps those who fight. I fight.
+**Tiki:** And now you fight with us. She would like that. So would I.
+
+---
+
+## Yen'fay & Emmeryn
+*Emmeryn speaks in short, simple phrases; her memory and speech have not fully returned.*
+
+### C
+**Emmeryn:** You. Quiet. Like me.
+**Yen'fay:** ...Lady Emmeryn. Forgive me. I did not mean to intrude.
+**Emmeryn:** Not intruding. Sitting. Is nice. ...Sit?
+**Yen'fay:** *(he sits, at a distance)* The others speak a great deal. You do not.
+**Emmeryn:** Words... hard. Sometimes they come. Sometimes not.
+**Yen'fay:** I have found words hard as well. Though mine are hard for other reasons.
+**Emmeryn:** Then... we sit. No words.
+**Yen'fay:** ...Yes. I would like that.
+
+### B
+**Emmeryn:** You watch Say'ri. Always. From far away.
+**Yen'fay:** She is my sister. I failed her once, terribly. I watch so that I do not fail her again.
+**Emmeryn:** Chrom... is my brother. They say. I don't remember. But he looks at me... the same way. Like you look at her.
+**Yen'fay:** As if he is afraid you will vanish.
+**Emmeryn:** Yes. I think... I did. Once. Fell. And came back... different.
+**Yen'fay:** ...So did I, in my way.
+**Emmeryn:** Then he... and she... are lucky. We came back.
+
+### A
+**Yen'fay:** Lady Emmeryn. I wanted to tell you something. They say you gave your life to end a war. That you stepped from a cliff so that your people would not have to fight.
+**Emmeryn:** They say. I don't... remember it.
+**Yen'fay:** I gave my honor to save my sister. I served a conqueror, and I let her believe me a traitor. I remember every day of it.
+**Emmeryn:** Which is... harder? Remembering? Or not?
+**Yen'fay:** ...I do not know. I have wondered.
+**Emmeryn:** Maybe... both hard. But you came back. To her. That is... the brave part.
+**Yen'fay:** You are kind, my lady. Kinder than I deserve.
+**Emmeryn:** Not lady. Just... Emm. Friends... say Emm.
+**Yen'fay:** ...Then thank you, Emm.

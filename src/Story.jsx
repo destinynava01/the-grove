@@ -4,7 +4,7 @@ import { Sealed } from './Notes'
 import { ScriptPanel } from './ScriptPanel'
 import { Supports } from './Supports'
 import { StoryNotes } from './StoryNotes'
-import { useBonds, useStory, useStoryNotes } from './storyStore'
+import { useBonds, useStory, useStoryNotes, useStoryScripts } from './storyStore'
 
 // A writing desk in the Starfall Well: a retelling of Fire Emblem Awakening as Ale lived it. Chapters either follow
 // the game ('canon', with my own take on the dialogue) or are scenes of my own in the gaps between ('extra').
@@ -40,6 +40,7 @@ export function StoryPage({ session }) {
   const world = storyWorld(bonds.pairs)
   const api = useStory(session, STORY.id)
   const notes = useStoryNotes(session, STORY.id)
+  const scripts = useStoryScripts(session, STORY.id)
   const [picked, setPicked] = useState(() => recall('chapter'))
   const [reading, setReading] = useState(false)
   const [tab, setTab] = useState(() => (['bonds', 'supports', 'notes'].includes(recall('tab')) ? recall('tab') : 'pages'))
@@ -121,7 +122,7 @@ export function StoryPage({ session }) {
                   ? <Reading chapter={current} number={index + 1} prev={chapters[index - 1]} next={chapters[index + 1]} onPick={pick} onWrite={() => setReading(false)} />
                   : <Desk key={current.id} chapter={current} number={index + 1} api={api} first={index === 0} last={index === chapters.length - 1}
                       scriptOpen={scriptOpen} onScript={() => showScript(!scriptOpen)} onRead={() => setReading(true)} onRemove={() => remove(current)} />)}
-                {side && <ScriptPanel chapter={current} api={api} avatar={STORY.avatar} world={world} onClose={() => showScript(false)} />}
+                {side && <ScriptPanel chapter={current} api={api} avatar={STORY.avatar} world={world} scripts={scripts} onClose={() => showScript(false)} />}
               </div>
             )}
             </>)}

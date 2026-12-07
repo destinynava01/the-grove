@@ -285,3 +285,51 @@ export const castWith = (originals = []) => [
   ...CAST,
   ...originals.map((o) => ({ id: o.id, name: o.name || 'Unnamed child', wiki: null, gen: 2, parent: o.parent, original: true, portrait: o.portrait || '' })),
 ]
+
+// ---- Scripts of my own ----
+// Written like the support drafts: "#" headings for parts ("## C", "### At the start of turn 1"), "**Name:** words"
+// (or "Name: words") for lines, and anything else, like "*(After Ch 18)*", as a note. The shallowest heading is a
+// top-level part. A chapter follows one as script_page 'created:<id>'.
+export const CREATED = 'created:'
+export const isCreated = (page) => typeof page === 'string' && page.startsWith(CREATED)
+
+export function parseCreated(text = '') {
+  const raw = text.split('\n').map((l) => l.trim())
+  const depths = raw.map((l) => l.match(/^(#{1,6})\s/)?.[1].length).filter(Boolean)
+  const top = depths.length ? Math.min(...depths) : 1
+  const sections = []
+  let current = { level: 2, title: 'The scene', key: 'start', lines: [] }
+  const path = []
+  const clean = (s) => s.replace(/\*\*|__/g, '').replace(/(^|\s)[*_]([^*_]+)[*_](?=\s|$|[.,!?])/g, '$1$2').trim()
+  for (const line of raw) {
+    if (!line || /^-{3,}$/.test(line)) continue
+    const head = line.match(/^(#{1,6})\s+(.*)$/)
+    if (head) {
+      if (current.lines.length || current.key !== 'start') sections.push(current)
+      const level = Math.min(5, 2 + head[1].length - top)
+      path.length = level - 2
+      path[level - 2] = clean(head[2])
+      current = { level, title: clean(head[2]), key: path.join(' › '), lines: [] }
+      continue
+    }
+    const said = line.match(/^\*\*([^*]{1,40}?):\*\*\s*(.*)$/) ?? line.match(/^([A-Z][\w'’ .-]{0,30}):\s+(.+)$/)
+    if (said) current.lines.push({ who: clean(said[1]), says: clean(said[2]) })
+    else current.lines.push({ note: clean(line).replace(/^\((.*)\)$/, '$1') })
+  }
+  sections.push(current)
+  return sections.filter((s) => s.lines.length || sections.some((o) => o.key.startsWith(`${s.key} › `)))
+}
+
+// The support drafts file (ideas/ales-awakening-supports.md) as scripts to bring in: each "## Name & Name" is one
+// support, its "### C" and so on the ranks. The table and notes above the first one are left out.
+export function draftsToScripts(md = '') {
+  const out = []
+  let current = null
+  for (const line of md.split('\n')) {
+    const h2 = line.match(/^##\s+(.*)$/)
+    if (h2 && !line.startsWith('###')) { current = { kind: 'support', title: h2[1].trim(), body: '', game_page: '' }; out.push(current); continue }
+    if (/^#\s/.test(line)) { current = null; continue }
+    if (current) current.body += `${line.replace(/^###/, '##')}\n`
+  }
+  return out.map((s) => ({ ...s, body: s.body.trim() })).filter((s) => s.body)
+}
