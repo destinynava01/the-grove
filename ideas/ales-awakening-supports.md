@@ -516,14 +516,14 @@ Where each fits (from the Supports tab's timeline):
 ---
 
 ## Gangrel & Corvina
-*In Corvina's world, Gangrel was always around and never there: a man in the corner chair by the fire, drinking, brooding, barely speaking. Aversa never called him her husband, or Corvina's father. Only "him."*
+*In Corvina's world, Gangrel was always around and never there: the man at the back of the column and the edge of every camp, muttering to himself, laughing at nothing. The other survivors called him "the mad man." Aversa never called him her husband, or Corvina's father. Only "him."*
 
 ### C
 **Corvina:** ...You.
 **Gangrel:** Me? Have we met, darling? I'd remember a scowl like that.
-**Corvina:** In my world, you lived in our house. You sat in the corner chair by the fire. Every day, for as long as I can remember.
+**Corvina:** In my world, you traveled with us. You walked at the back, behind everyone, and made your own fire at the edge of camp. Every night, for as long as I can remember.
 **Gangrel:** Did I? Doing what?
-**Corvina:** Nothing. Drinking. Staring at the coals. Mother would say, "Leave him be, he's having a bad day." They were all bad days.
+**Corvina:** Talking to yourself. Laughing at nothing. The others called you the mad man. Mother would say, "Leave him be, he's having a bad day." They were all bad days.
 **Gangrel:** ...And what did I say to you? In all those days?
 **Corvina:** "Mind the step." Once, when I hit the target from fifty paces, "Good shot." I kept that one for a year.
 **Gangrel:** *(he goes very still, counting something in his head)* ...I see.
@@ -534,8 +534,8 @@ Where each fits (from the Supports tab's timeline):
 **Gangrel:** And what did she say?
 **Corvina:** She said, "Knowing the two of us? Everything, and we'd never have said so." ...You're my father. Aren't you.
 **Gangrel:** ...Probably. And knowing me, I never told you.
-**Corvina:** You were *right there*. Ten feet away. Every single day. I used to pretend my father was a knight. A scholar. A tactician, once, mostly to annoy Morgan. And all that time, he was in the corner chair.
-**Gangrel:** A man can be in a room and still not be in it, girl. Whatever the calendar said, I spent those years at the bottom of a cliff.
+**Corvina:** You were *right there*. At the edge of every camp. Every single day. I used to pretend my father was a knight. A scholar. A tactician, once, mostly to annoy Morgan. And all that time, he was the mad man at the back of the column.
+**Gangrel:** I walked behind you for years, girl, and most days I was still at the bottom of that cliff.
 **Corvina:** That isn't an excuse.
 **Gangrel:** No. It's not. It's just the truth. I'm told you like those written down.
 
@@ -556,9 +556,9 @@ Where each fits (from the Supports tab's timeline):
 **Gangrel:** Was it? Could've been any madman. There are more of us than you'd think.
 **Corvina:** You're on half the pages.
 **Gangrel:** Then you were a very dull child.
-**Corvina:** *(quieter)* "I asked the mad man if he was my papa. He didn't say anything. He walked me home."
+**Corvina:** *(quieter)* "I asked the mad man if he was my papa. He didn't say anything. He walked me back to Mother's fire."
 **Gangrel:** ...
-**Corvina:** All I remembered was a man in a chair who never talked to me.
+**Corvina:** All I remembered was a man at the edge of camp who never talked to me.
 **Gangrel:** That's mostly what I was.
 **Corvina:** Mostly.
 **Gangrel:** *(he looks away)* ...Got a deck of cards in that pack of yours?
