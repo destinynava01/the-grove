@@ -35,10 +35,10 @@ Where each fits (from the Supports tab's timeline):
 **Say'ri:** Donnel. You hold your blade as one holds a hoe.
 **Donnel:** Aw, shucks. Is it that obvious?
 **Say'ri:** You swing from the shoulders. Each strike costs you twice what it should. In Chon'sin, a child of eight would be corrected.
-**Donnel:** Well, back home a child of eight's already pullin' turnips. Reckon we all learn what we need.
-**Say'ri:** ...A fair answer. Yet you need the sword now, not the turnip.
-**Donnel:** Then teach me! I'd be mighty grateful. I can pay ya back... in turnips, mostly.
-**Say'ri:** I require no payment. Dawn, tomorrow. Bring the blade. Leave the turnips.
+**Donnel:** Well, back home a child of eight's already pullin' weeds. Reckon we all learn what we need.
+**Say'ri:** ...A fair answer. Yet you need the sword now, not the hoe.
+**Donnel:** Then teach me! I'd be mighty grateful. I can pay ya back... in vegetables, mostly.
+**Say'ri:** I require no payment. Dawn, tomorrow. Bring the blade. Leave the vegetables.
 **Donnel:** Yes'm! Er, Lady Say'ri! Er... which one's proper?
 **Say'ri:** Say'ri will suffice. The ladies of my house are long gone.
 
@@ -300,8 +300,8 @@ Where each fits (from the Supports tab's timeline):
 **Brady:** I wrote somethin'. A song. It's, uh. It's for you.
 **Fay'lin:** For me? Play it!
 **Brady:** It's got your laugh in it. That bit there, the high part. And this low part's your ma's sword forms. And this one's... dumb. Forget it.
-**Fay'lin:** It's turnips! You wrote my pa's turnips into a song!
-**Brady:** You talk about 'em so much! Look, I ain't good with words, so the song's the words. It says I wanna hear you laugh every day, for the rest of my life. That's what it says.
+**Fay'lin:** That's Pa's whistle! You put Pa's whistling in it!
+**Brady:** You do it all the time without noticin'! Look, I ain't good with words, so the song's the words. It says I wanna hear you laugh every day, for the rest of my life. That's what it says.
 **Fay'lin:** ...Brady. That's the best thing anybody's ever planted for me.
 **Brady:** Is that a yes?
 **Fay'lin:** It's a yes! And now I'm crying, and it's your fault!
@@ -733,36 +733,35 @@ Where each fits (from the Supports tab's timeline):
 ## Ale & Fay'lin
 
 ### C
-**Fay'lin:** Ale! I found you a flower. It's for your tent. Tents are all so *brown*.
-**Ale:** Oh, thank you. ...It still has its roots on.
-**Fay'lin:** Course it does! It's not dead, silly. You plant it.
-**Ale:** In my tent?
-**Fay'lin:** In a cup! Or a helmet. Frederick's got lots of spare helmets.
-**Ale:** I'm not asking Frederick for a helmet to plant a flower in.
-**Fay'lin:** I'll ask him! He likes me. He says I'm "spirited." I think that's good.
+**Fay'lin:** Ale? Why is there a battle map next to the stew pot?
+**Ale:** It's not a battle map. It's a plan for supper.
+**Fay'lin:** You drew arrows on the onions.
+**Ale:** The onions go in first, then the carrots flank from the left...
+**Fay'lin:** Ale. It's stew. Everything just goes in.
+**Ale:** ...All at once? With no order?
+**Fay'lin:** Hee hee! You've never cooked before, have you?
+**Ale:** I don't know. I don't remember. But judging by what Chrom says about my last attempt, probably not.
 
 ### B
-**Fay'lin:** Your flower's doing great!
-**Ale:** I've been watering it. It's the only thing in my tent that's grown.
-**Fay'lin:** Ma says you don't remember anything from before you met Chrom.
-**Ale:** No. Just my name, and a few scraps.
-**Fay'lin:** I don't remember Chon'sin either. Not really. I was too little. Everyone talks about it like it's this big lost thing, and I just... nod.
-**Ale:** Does it bother you?
-**Fay'lin:** Sometimes! But then I think, a seed doesn't remember the tree it fell from either. It just grows where it lands.
-**Ale:** ...That's surprisingly wise.
-**Fay'lin:** Pa said it first. I'm just borrowing it.
+**Fay'lin:** Okay! Lesson two. Taste it.
+**Ale:** *(tasting)* ...It tastes like hot water.
+**Fay'lin:** That's 'cause you didn't salt it. You measured the salt, put it on the map, and then forgot it was there.
+**Ale:** I was recalculating the carrots.
+**Fay'lin:** Pa always said cooking's like a field. You can plan all you want, but mostly you just keep checking on it.
+**Ale:** That's the opposite of how I do anything.
+**Fay'lin:** I know! That's why it's funny.
 
 ### A
-**Ale:** Fay'lin. I planted something.
-**Fay'lin:** You did? What?
-**Ale:** I asked Donnel for a seed. He gave me a turnip. I didn't know what else to do with it.
-**Fay'lin:** You planted a turnip! On purpose!
-**Ale:** In Frederick's spare helmet. He was very confused.
-**Fay'lin:** *(laughing)* Ale! That's the best thing anyone's done in this whole army!
-**Ale:** I wanted to grow something that was mine. From here, not from before. You gave me the idea.
-**Fay'lin:** Then it's ours. Half yours, half mine. And when it's grown, we'll make soup.
-**Ale:** I can't cook.
-**Fay'lin:** I know. I've heard. I'll cook, you plan. It's what you're good at!
+**Ale:** Fay'lin. Try this.
+**Fay'lin:** You made stew? By yourself? *(she tastes it)* ...Huh.
+**Ale:** Be honest.
+**Fay'lin:** It's... good? It's actually good! What did you do?
+**Ale:** I threw out the map. I just kept checking on it, like you said.
+**Fay'lin:** Ale! That's the best thing anyone's cooked in this whole army!
+**Ale:** That's a low bar. Vaike made soup last week.
+**Fay'lin:** ...Okay, that *is* a low bar. Can I have another bowl anyway?
+**Ale:** Only if you don't tell Chrom. I want to surprise him.
+**Fay'lin:** Ha! He's going to think Frederick made it!
 
 ---
 
@@ -1048,7 +1047,7 @@ Where each fits (from the Supports tab's timeline):
 **Yen'fay:** ...It is effective. Strangely.
 **Fay'lin:** Uncle Yen, did you know I'm named after you?
 **Yen'fay:** *(he goes still)* ...I did not.
-**Fay'lin:** The "Fay" part. Ma picked it. Pa wanted to call me Turnip.
+**Fay'lin:** The "Fay" part. Ma picked it. Pa wanted to name me after Grandma.
 **Yen'fay:** She named her daughter for the brother who served Walhart.
 **Fay'lin:** She never said that part. She said you were the best swordsman she ever knew. And that you were quiet, and you liked plum blossoms.
 **Yen'fay:** ...I do like plum blossoms.
