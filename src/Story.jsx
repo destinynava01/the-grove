@@ -3,7 +3,8 @@ import { Bonds } from './Bonds'
 import { Sealed } from './Notes'
 import { ScriptPanel } from './ScriptPanel'
 import { Supports } from './Supports'
-import { useBonds, useStory } from './storyStore'
+import { StoryNotes } from './StoryNotes'
+import { useBonds, useStory, useStoryNotes } from './storyStore'
 
 // A writing desk in the Starfall Well: a retelling of Fire Emblem Awakening as Ale lived it. Chapters either follow
 // the game ('canon', with my own take on the dialogue) or are scenes of my own in the gaps between ('extra').
@@ -38,9 +39,10 @@ export function StoryPage({ session }) {
   const bonds = useBonds(session, STORY.id, STORY.bonds)
   const world = storyWorld(bonds.pairs)
   const api = useStory(session, STORY.id)
+  const notes = useStoryNotes(session, STORY.id)
   const [picked, setPicked] = useState(() => recall('chapter'))
   const [reading, setReading] = useState(false)
-  const [tab, setTab] = useState(() => (['bonds', 'supports'].includes(recall('tab')) ? recall('tab') : 'pages'))
+  const [tab, setTab] = useState(() => (['bonds', 'supports', 'notes'].includes(recall('tab')) ? recall('tab') : 'pages'))
   const [scriptOpen, setScriptOpen] = useState(() => recall('script') === 'open')
   const { chapters } = api
   const index = Math.max(0, chapters.findIndex((c) => c.id === picked))
@@ -73,12 +75,13 @@ export function StoryPage({ session }) {
         : (
           <>
             <div className="mt-8 flex w-fit rounded-full border border-white/15 p-1" role="tablist" aria-label="Story views">
-              {[['pages', '✦ The pages'], ['bonds', '♥ Bonds & families'], ['supports', '✧ Supports']].map(([t, label]) => (
+              {[['pages', '✦ The pages'], ['bonds', '♥ Bonds & families'], ['supports', '✧ Supports'], ['notes', '✎ Notes']].map(([t, label]) => (
                 <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => showTab(t)}
                   className={`rounded-full px-4 py-1.5 font-display text-sm tracking-wide transition ${tab === t ? 'bg-ember text-[#1a1404]' : 'text-lichen/70 hover:text-white'}`}>{label}</button>
               ))}
             </div>
             {tab === 'bonds' ? <Bonds bonds={bonds} avatar={STORY.avatar} />
+              : tab === 'notes' ? <StoryNotes api={notes} />
               : tab === 'supports' ? <Supports bonds={bonds} chapters={chapters} avatar={STORY.avatar} female={world.female} /> : (<>
             {api.error && <p className="mt-6 rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{api.error}</p>}
             {chapters.length === 0 ? <Beginning onAdd={add} /> : (

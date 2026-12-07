@@ -153,3 +153,80 @@ export function useBonds(session, story, fallback) {
 
   return { pairs, pair, tracker, setTracker, error, mode }
 }
+
+// ---- A story's notes board ----
+// { id, story, kind ('note' | 'picture' | 'song' | 'link'), title, body, url, image, pinned, updated_at }. In the
+// grove_story_notes table when signed in (only I can read them), or this browser without the database. A picture
+// is shrunk before it's saved (shrinkPicture) and kept in the row as a data URL, so there's no file storage to set up.
+const LOCAL_NOTES = 'grove-story-notes'
+const readNotes = () => { try { return JSON.parse(localStorage.getItem(LOCAL_NOTES) || '[]') } catch { return [] } }
+const NOTE_FIELDS = ['kind', 'title', 'body', 'url', 'image', 'pinned']
+const noteFields = (n) => Object.fromEntries(NOTE_FIELDS.filter((k) => k in n).map((k) => [k, n[k]]))
+const newestFirst = (list) => [...list].sort((a, b) => Number(b.pinned) - Number(a.pinned) || String(b.updated_at).localeCompare(String(a.updated_at)))
+
+export function useStoryNotes(session, story) {
+  const mode = !cloud ? 'local' : session === undefined ? 'loading' : session ? 'cloud' : 'locked'
+  const [notes, setNotes] = useState(() => (mode === 'local' ? newestFirst(readNotes().filter((n) => n.story === story)) : []))
+  const [error, setError] = useState('')
+
+  const load = useCallback(async () => {
+    if (mode === 'local') { setNotes(newestFirst(readNotes().filter((n) => n.story === story))); return }
+    if (mode !== 'cloud') { setNotes([]); return }
+    const { data, error: e } = await cloud.from('grove_story_notes').select('*').eq('story', story)
+    if (e) setError(e.message.includes('grove_story_notes') ? 'The notes board isn\'t set up yet: run supabase/grove_story.sql again in the Grove\'s database.' : e.message)
+    else { setNotes(newestFirst(data)); setError('') }
+  }, [mode, story])
+  useEffect(() => { Promise.resolve().then(load) }, [load])
+
+  // A new note (no id) or changes to one
+  const save = useCallback(async (note) => {
+    const now = new Date().toISOString()
+    if (mode === 'local') {
+      const all = readNotes()
+      const next = note.id
+        ? all.map((n) => (n.id === note.id ? { ...n, ...noteFields(note), updated_at: now } : n))
+        : [...all, { kind: 'note', title: '', body: '', url: '', image: '', pinned: false, ...noteFields(note), id: crypto.randomUUID(), story, created_at: now, updated_at: now }]
+      try { localStorage.setItem(LOCAL_NOTES, JSON.stringify(next)) } catch { setError('This browser is out of room for notes (pictures take the most).'); return false }
+      setNotes(newestFirst(next.filter((n) => n.story === story)))
+      return true
+    }
+    const { error: e } = note.id
+      ? await cloud.from('grove_story_notes').update({ ...noteFields(note), updated_at: now }).eq('id', note.id)
+      : await cloud.from('grove_story_notes').insert({ ...noteFields(note), story })
+    if (e) { setError(e.message); return false }
+    await load()
+    return true
+  }, [mode, load, story])
+
+  const remove = useCallback(async (id) => {
+    if (mode === 'local') {
+      const next = readNotes().filter((n) => n.id !== id)
+      try { localStorage.setItem(LOCAL_NOTES, JSON.stringify(next)) } catch { /* storage blocked */ }
+      setNotes(newestFirst(next.filter((n) => n.story === story)))
+      return true
+    }
+    const { error: e } = await cloud.from('grove_story_notes').delete().eq('id', id)
+    if (e) { setError(e.message); return false }
+    await load()
+    return true
+  }, [mode, load, story])
+
+  return { notes, mode, error, save, remove }
+}
+
+// A picture, shrunk to fit 1280px and re-encoded (WebP keeps transparency; JPEG if the browser can't), small enough to
+// keep in a row. Gives back a data URL, or throws if the file isn't a picture the browser can read.
+export async function shrinkPicture(file, limit = 1400000) {
+  const bitmap = await createImageBitmap(file)
+  for (const [side, quality] of [[1280, 0.85], [1024, 0.8], [800, 0.75], [640, 0.7]]) {
+    const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height))
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.round(bitmap.width * scale)
+    canvas.height = Math.round(bitmap.height * scale)
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    let url = canvas.toDataURL('image/webp', quality)
+    if (!url.startsWith('data:image/webp')) url = canvas.toDataURL('image/jpeg', quality)
+    if (url.length <= limit) return url
+  }
+  throw new Error('That picture is too large to keep, even shrunk.')
+}

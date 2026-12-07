@@ -54,3 +54,31 @@ create policy "change my bonds" on public.grove_story_bonds for update to authen
 -- each support rank, and supports I've made up: { "met": { "lissa": "<chapter id>" },
 -- "ranks": { "chrom+robin": { "C": "<chapter id>" } }, "custom": [{ "a": "gangrel", "b": "emmeryn", "max": "A" }] }
 alter table public.grove_story_bonds add column if not exists tracker jsonb not null default '{}'::jsonb;
+
+-- Each story's notes board: things to keep while writing. A note (words), a picture for the vision board (shrunk in
+-- the browser and kept in the row, or a link to one), a song, or any other link. Only the owner can read them.
+create table if not exists public.grove_story_notes (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  story text not null check (length(story) between 1 and 40),
+  kind text not null default 'note' check (kind in ('note', 'picture', 'song', 'link')),
+  title text not null default '' check (length(title) <= 160),
+  body text not null default '' check (length(body) <= 20000),
+  url text not null default '' check (length(url) <= 2000),
+  image text not null default '' check (length(image) <= 1500000),
+  pinned boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists grove_story_notes_idx on public.grove_story_notes (user_id, story, updated_at desc);
+
+alter table public.grove_story_notes enable row level security;
+
+drop policy if exists "read my story notes" on public.grove_story_notes;
+drop policy if exists "write my story notes" on public.grove_story_notes;
+drop policy if exists "change my story notes" on public.grove_story_notes;
+drop policy if exists "delete my story notes" on public.grove_story_notes;
+create policy "read my story notes" on public.grove_story_notes for select to authenticated using (user_id = auth.uid());
+create policy "write my story notes" on public.grove_story_notes for insert to authenticated with check (user_id = auth.uid());
+create policy "change my story notes" on public.grove_story_notes for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy "delete my story notes" on public.grove_story_notes for delete to authenticated using (user_id = auth.uid());
