@@ -229,9 +229,9 @@ Where each fits (from the Supports tab's timeline):
 **Morgan:** Not really! Mother says a tactician who sulks over a loss only learns how to sulk.
 **Corvina:** "Mother says." Everything's "Mother says" with you.
 **Morgan:** Because she's usually right!
-**Corvina:** Usually. Was she right about Validar? My mother served that man for years. She says Ale was the thing he was proudest of making.
+**Corvina:** Do you even know what she is? My mother served the Grimleal for years. She knows exactly what Validar made Ale for.
 **Morgan:** ...What's that supposed to mean?
-**Corvina:** It means your perfect mother was built to be Grima's puppet. At least mine *chose* who she served.
+**Corvina:** It means in my world, Grima wore your mother's face. Everyone our age knows it. Lucina knows it. You're the only one who doesn't, because you can't remember a thing.
 **Morgan:** *(his smile is gone)* We're done for today.
 **Corvina:** Morgan—
 **Morgan:** I said we're done. Eleven to four. Write it down.
@@ -240,17 +240,19 @@ Where each fits (from the Supports tab's timeline):
 **Corvina:** You've been avoiding me.
 **Morgan:** I've been busy.
 **Corvina:** You've played Laurent three times. You hate playing Laurent. He takes an hour a move.
-**Morgan:** He doesn't say things about my mother.
-**Corvina:** ...No. He doesn't.
-**Morgan:** I don't remember much, Corvina. But I remember her. That's most of what I've got. And you went straight for it.
-**Corvina:** I know. I wanted to win something you actually cared about. That's not an excuse.
-**Morgan:** No, it isn't.
-**Corvina:** I wrote down what I said. Every word. So I'd have to look at it. It's ugly. And it isn't even true. I've watched her. Nobody's pulling her strings.
-**Morgan:** ...
-**Corvina:** I'm sorry. That's all. You can go back to Laurent if you want.
-**Morgan:** *(a long pause)* ...Eleven to four.
-**Corvina:** What?
-**Morgan:** You had me eleven to four. I want a rematch. And this time, I'm keeping score.
+**Morgan:** Laurent doesn't tell me my mother's a monster.
+**Corvina:** ...I didn't say that.
+**Morgan:** You said it was her face. So I asked Lucina. She told me all of it.
+**Corvina:** I'm sorry. Not for it being true. For how I said it. I wanted to win something you cared about.
+**Morgan:** It's not even her I keep thinking about. It's me. I don't remember my world, Corvina. Nobody knows where I came from. Not even me. What if I'm part of it somehow?
+**Corvina:** ...That's what you've been thinking? This whole time?
+**Morgan:** Since Lucina. Yes.
+**Corvina:** Then listen. I wrote down what I said to you. Every word. But I've been writing down your mother, too. Every time she puts herself between Grima's people and ours. Forty-three times, so far.
+**Morgan:** You've been keeping score on her?
+**Corvina:** I keep score on everything. Grima doesn't do that forty-three times. And you lose to me at tactics and *thank* me for it. Grima definitely doesn't do that.
+**Morgan:** *(a small laugh)* ...That's your proof?
+**Corvina:** It's written down. You know what I think of written things.
+**Morgan:** ...Eleven to four. I want a rematch. And this time, I'm keeping score.
 **Corvina:** You *never* keep score.
 **Morgan:** I'm starting. Write that down.
 
