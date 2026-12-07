@@ -513,38 +513,43 @@ Where each fits (from the Supports tab's timeline):
 ---
 
 ## Gangrel & Corvina
+*In Corvina's world, Gangrel died when she was a baby, and Aversa never once spoke his name. Corvina knows him only from the history books: the Mad King.*
 
 ### C
-**Gangrel:** You're the one who keeps beating the tactician's boy at chess.
-**Corvina:** Morgan. And it's not chess, it's tactics. Chess is for people with no imagination.
-**Gangrel:** Ha! Spoken like a true Plegian. You've got my mouth, girl.
-**Corvina:** Mother says I've got your *timing*. She says that isn't a compliment.
-**Gangrel:** She's right. Terrible timing, mine. Started a war, lost a kingdom, met your mother. Two out of three were disasters.
-**Corvina:** Which one wasn't?
-**Gangrel:** *(a wolfish grin)* Work it out, clever girl.
+**Gangrel:** You've a proper Plegian scowl, girl. Who taught you that?
+**Corvina:** No one. It came naturally. Like my mother's temper.
+**Gangrel:** Your mother's? And who's your mother?
+**Corvina:** Aversa. ...Why do you ask?
+**Gangrel:** No reason. And your father?
+**Corvina:** I don't have one. Mother never said who he was. Whenever I asked, she'd change the subject, or leave the room.
+**Gangrel:** *(he goes very still, counting something in his head)* ...I see.
+**Corvina:** Don't. Whatever you're thinking. Don't.
+**Gangrel:** I wasn't thinking anything, darling. I never do. Ask anyone.
 
 ### B
-**Corvina:** Can I ask about the war?
-**Gangrel:** No.
-**Corvina:** About Emmeryn, then.
-**Gangrel:** ...You're as stubborn as your mother. Fine. What about her?
-**Corvina:** In my world, you told me it was the worst thing you ever did. Then you wouldn't say anything else for a week.
-**Gangrel:** Sounds like me.
-**Corvina:** I wanted to know why it was the worst. You'd done a lot of bad things.
-**Gangrel:** Because she didn't fight. Everyone else I hurt, I could tell myself they'd have done the same to me. Not her. She just... stepped off. To stop me.
-**Corvina:** ...And did it? Stop you?
-**Gangrel:** Took a while. But yes. Your mother finished the job.
+**Corvina:** It's you. Isn't it.
+**Gangrel:** Ah. You've been doing sums.
+**Corvina:** I've been watching her. The way she looks at you. And I've read about you. The Mad King of Plegia. The man who drove the Exalt off a cliff, and laughed.
+**Gangrel:** All true. Every word.
+**Corvina:** Then that's why. That's why she never said your name. She was ashamed of you.
+**Gangrel:** ...Most likely. I'd be ashamed of me. Most days, I am.
+**Corvina:** I wanted a father my whole life. I made them up. A knight. A scholar. A tactician, once, though that was mostly to annoy Morgan.
+**Gangrel:** And instead you got me. Ha! Bad luck, girl. The worst.
+**Corvina:** *(quietly)* ...I haven't decided yet.
 
 ### A
-**Gangrel:** You told the tactician's boy you'd write down how much you love him. I heard.
-**Corvina:** You were *eavesdropping*?
-**Gangrel:** I'm a former king of Plegia. I'm always eavesdropping. ...Is he good to you?
-**Corvina:** He's an idiot. He forgets everything. He doesn't even care that I keep beating him.
-**Gangrel:** That's not what I asked.
-**Corvina:** ...Yes. He's good to me.
-**Gangrel:** Then I'll only threaten him a little.
-**Corvina:** Father!
-**Gangrel:** A *little*, I said. Nothing on fire. You're the only real treasure I've got, Corvina. I'll not hand you to just anyone.
+**Corvina:** I need you to read something. It was my mother's, in my world. I've carried it since she died. I've never been able to open it.
+**Gangrel:** A notebook? Locked?
+**Corvina:** Not locked. Written in a cipher. I've tried for years. I can't crack it.
+**Gangrel:** *(he takes it, and laughs, then stops)* ...This is the Plegian court cipher. I taught it to her. Gods, she used to write her grocery lists in it, just to vex me.
+**Corvina:** You can read it?
+**Gangrel:** *(he turns the pages, slower and slower)* "G. made tea again. Terrible. Drank it anyway." ..."G. hummed the lullaby to the baby tonight. Wrong notes. He thinks no one heard. I wrote it down, so no one can tell me it didn't happen."
+**Corvina:** ...Mother's lullaby. You sang it to me?
+**Gangrel:** Picked it up from her humming. Badly, apparently. *(the last page)* "G. went north this morning. If she ever asks about her father, and I can't say it aloud, tell her: he was the kindest real thing I ever found."
+**Corvina:** She never could say it.
+**Gangrel:** No. Saying it would have made it hurt. Writing it was all she could manage.
+**Corvina:** Then I'll say it. For both of us. *(she takes the notebook back, holding it close)* ...Father.
+**Gangrel:** ...Ha. Don't. You'll ruin my reputation.
 
 ---
 
