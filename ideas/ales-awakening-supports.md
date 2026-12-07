@@ -176,11 +176,13 @@ Where each fits (from the Supports tab's timeline):
 **Kjelle:** Shut up. You won by a hair.
 **Orso:** By a hair's a win! Rematch?
 **Kjelle:** Not yet. You fight strangely. You laugh in the middle of it. Like none of it's real.
-**Orso:** Oh, it's real. In my world, Ferox fell, and they made me Khan of whoever was left. Mostly crows. If I don't laugh, Kjelle, I'll never stop doing the other thing.
+**Orso:** Oh, it's real. In my world, Mother and Father fell when I was fifteen. Ferox crowns whoever wins the arena, so the throne went to me. And so did every challenger who thought a boy would be easy.
+**Kjelle:** How many?
+**Orso:** I stopped counting at forty. The laughing helps. If they think the Khan's scared, the line gets longer.
 **Kjelle:** ...My mother died fighting. I never laughed once after.
 **Orso:** And has it made you stronger?
 **Kjelle:** It made me harder. I thought that was the same.
-**Orso:** It's not. Trust a Khan of crows.
+**Orso:** It's not. Ask anyone who's tried for my throne.
 
 ### A
 **Kjelle:** I watched your mother in the arena today. She fights the way you do.
@@ -190,7 +192,7 @@ Where each fits (from the Supports tab's timeline):
 **Kjelle:** I've spent my whole life afraid to lose. To anyone. Even to you.
 **Orso:** And?
 **Kjelle:** And losing to you didn't feel like dying. It felt like... being seen.
-**Orso:** ...Huh. That's the nicest thing anyone's said to me since the crows.
+**Orso:** ...Huh. Nobody's said anything that nice to me since they put the crown on. Mostly they just say "I challenge you."
 
 ### S
 **Orso:** Kjelle, I've got a wager for you. Last one.
@@ -400,7 +402,7 @@ Where each fits (from the Supports tab's timeline):
 # Parents and children (to A, as the game's are)
 
 ## Flavia & Orso
-*After Orso arrives. In his world, Ferox fell and Flavia with it.*
+*After Orso arrives. In his world, Flavia and Basilio fell when he was fifteen, and he was left to hold Ferox alone.*
 
 ### C
 **Flavia:** So. You're my son.
@@ -420,7 +422,7 @@ Where each fits (from the Supports tab's timeline):
 **Flavia:** ...Fourteen years?
 **Orso:** Since I was six. You beat me every morning. "Again," you'd say. "Again, cub, until you win."
 **Flavia:** And did you? Win?
-**Orso:** *(a pause)* Not before the fall. I never got the chance.
+**Orso:** *(a pause)* Not before you were gone. After that, the only races I ran were for the throne.
 **Flavia:** Then what are you standing there for? The wall's not getting shorter.
 **Orso:** Ha! There she is. *Go!*
 
@@ -460,7 +462,7 @@ Where each fits (from the Supports tab's timeline):
 **Basilio:** ...
 **Orso:** Six months later you walked into the hall, laughing. "A ruse!" you said. "Had them fooled, eh?" Everyone cheered. Mother hit you. I hid in the stables for two days.
 **Basilio:** Orso...
-**Orso:** And when Ferox fell, I waited. Every night, I watched the door, waiting for you to walk in laughing. You never did. I've buried you twice, West-Khan. I won't start on a third.
+**Orso:** And when the Risen took you and Mother for real, I waited. I was in the arena three days later, holding your throne against men twice my age, and every night after, I watched the door for you to walk in laughing. You never did. I've buried you twice, West-Khan. I won't start on a third.
 
 ### A
 **Basilio:** I'm not going to tell you I won't die. It's a war. I'd be lying, and you'd know.
