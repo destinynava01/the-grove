@@ -109,3 +109,37 @@ create policy "read my scripts" on public.grove_story_scripts for select to auth
 create policy "write my scripts" on public.grove_story_scripts for insert to authenticated with check (user_id = auth.uid());
 create policy "change my scripts" on public.grove_story_scripts for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 create policy "delete my scripts" on public.grove_story_scripts for delete to authenticated using (user_id = auth.uid());
+
+-- Added later: sharing a story with a friend. A share is a secret link (#/read/<token>) that lets anyone holding it
+-- read that story's chapters, and nothing else: not the notes, bonds, supports or scripts. The chapters table stays
+-- owner-only; the reader goes through grove_read_shared, which hands back a shared story's chapters to whoever has
+-- its token. Deleting the share ends the link.
+create table if not exists public.grove_story_shares (
+  token uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  story text not null check (length(story) between 1 and 40),
+  created_at timestamptz not null default now(),
+  unique (user_id, story)
+);
+
+alter table public.grove_story_shares enable row level security;
+
+drop policy if exists "read my shares" on public.grove_story_shares;
+drop policy if exists "make my shares" on public.grove_story_shares;
+drop policy if exists "end my shares" on public.grove_story_shares;
+create policy "read my shares" on public.grove_story_shares for select to authenticated using (user_id = auth.uid());
+create policy "make my shares" on public.grove_story_shares for insert to authenticated with check (user_id = auth.uid());
+create policy "end my shares" on public.grove_story_shares for delete to authenticated using (user_id = auth.uid());
+
+create or replace function public.grove_read_shared(share uuid)
+returns table (story text, kind text, title text, body text, chapter_position integer)
+language sql stable security definer set search_path = public
+as $$
+  select s.story, s.kind, s.title, s.body, s.position
+  from public.grove_story_shares sh
+  join public.grove_story s on s.user_id = sh.user_id and s.story = sh.story
+  where sh.token = share and length(trim(s.body)) > 0
+  order by s.position
+$$;
+revoke all on function public.grove_read_shared(uuid) from public;
+grant execute on function public.grove_read_shared(uuid) to anon, authenticated;

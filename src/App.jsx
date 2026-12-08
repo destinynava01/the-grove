@@ -14,6 +14,7 @@ import { Cabinet } from './Cabinet'
 import { AmbienceControl } from './Ambience'
 import { MonarchsPage } from './Monarchs'
 import { StoryPage } from './Story'
+import { SharedStoryPage } from './SharedStory'
 import { AnimatePresence, motion } from 'motion/react'
 import { Reveal } from './Reveal'
 import { JukeboxProp, MusicBoundary, MusicPlayer } from './Jukebox'
@@ -35,6 +36,8 @@ export default function App() {
   const api = useNotes(session)
   const [look, setLook, lookSynced] = useTraveler(session)
   const place = PLACES.find((p) => p.id === route)
+  // A story shared with a friend: #/read/<token>
+  const shared = route.startsWith('read/') ? route.slice('read/'.length) : null
   // The jukebox's player lives up here so the music keeps playing from page to page
   const [music, setMusic] = useState({ open: false, playing: false, small: false, record: 0 })
   const playMusic = () => setMusic((m) => ({ ...m, open: true, small: false }))
@@ -45,11 +48,12 @@ export default function App() {
         {!place && route === 'wardrobe' && <WardrobePage look={look} setLook={setLook} synced={lookSynced} />}
         {!place && route === 'monarchs' && <MonarchsPage session={session} />}
         {!place && route === 'story' && <StoryPage session={session} />}
-        {!place && !['wardrobe', 'monarchs', 'story'].includes(route) && <Clearing api={api} look={look} music={music} playMusic={playMusic} />}
+        {!place && shared && <SharedStoryPage token={shared} />}
+        {!place && !shared && !['wardrobe', 'monarchs', 'story'].includes(route) && <Clearing api={api} look={look} music={music} playMusic={playMusic} />}
         {place?.kind === 'well' && <WellPage place={place} api={api} look={look} />}
         {place && place.id !== 'journal' && place.kind !== 'well' && <PlacePage place={place} api={api} look={look} />}
         {place?.id === 'journal' && <JournalPage api={api} look={look} />}
-        <Footer session={session} api={api} />
+        {!shared && <Footer session={session} api={api} />}
       </main>
       <AnimatePresence>
         {music.open && (

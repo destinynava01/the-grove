@@ -5,25 +5,14 @@ import { Roster } from './Roster'
 import { ScriptPanel } from './ScriptPanel'
 import { Supports } from './Supports'
 import { StoryNotes } from './StoryNotes'
-import { useBonds, useStory, useStoryNotes, useStoryScripts } from './storyStore'
+import { useBonds, useShare, useStory, useStoryNotes, useStoryScripts } from './storyStore'
+import { KINDS, STORY } from './storyInfo'
+import { Reading } from './StoryReading'
 
 // A writing desk in the Starfall Well: a retelling of Fire Emblem Awakening as Ale lived it. Chapters either follow
 // the game ('canon', with my own take on the dialogue) or are scenes of my own in the gaps between ('extra').
 // Everything saves as I type, and lives in the Grove's database so I can pick it up on any device.
 
-const STORY = {
-  id: 'awakening',
-  title: 'Ale\'s Awakening',
-  kicker: 'A FIRE EMBLEM AWAKENING RETELLING',
-  tagline: 'The story as Ale lived it: the same road, my own words, and the scenes the game never showed.',
-  avatar: 'Ale', // stands in for Robin, in the script and the bonds
-  bonds: [['robin', 'chrom']], // where the bonds start, before any are saved
-}
-
-const KINDS = {
-  canon: { label: 'From the game', mark: '✦', color: '#fde68a', hint: 'follows the story, in my own words' },
-  extra: { label: 'My own scene', mark: '❦', color: '#f9a8d4', hint: 'a moment the game never showed' },
-}
 const words = (text) => (text.trim() ? text.trim().split(/\s+/).length : 0)
 const recall = (key) => { try { return localStorage.getItem(`grove-story-${key}`) } catch { return null } }
 const remember = (key, value) => { try { localStorage.setItem(`grove-story-${key}`, value) } catch { /* storage blocked */ } }
@@ -42,6 +31,7 @@ export function StoryPage({ session }) {
   const api = useStory(session, STORY.id)
   const notes = useStoryNotes(session, STORY.id)
   const scripts = useStoryScripts(session, STORY.id)
+  const sharing = useShare(session, STORY.id)
   const [picked, setPicked] = useState(() => recall('chapter'))
   const [reading, setReading] = useState(false)
   const [tab, setTab] = useState(() => (['bonds', 'supports', 'notes'].includes(recall('tab')) ? recall('tab') : 'pages'))
@@ -72,6 +62,7 @@ export function StoryPage({ session }) {
         <p className="font-display text-xs tracking-[0.5em] text-ember/75">{STORY.kicker}</p>
         <h1 className="glow-title mt-2 text-4xl sm:text-6xl">{STORY.title}</h1>
         <p className="mt-2 max-w-2xl text-xl italic text-lichen/80">{STORY.tagline}</p>
+        {sharing.on && sharing.ready && <ShareLink sharing={sharing} />}
       </header>
 
       {api.mode === 'loading' || !api.loaded ? <p className="mt-8 text-lg italic text-lichen/60">Finding the pages…</p>
@@ -235,26 +226,33 @@ function Desk({ chapter, number, api, first, last, scriptOpen, onScript, onRead,
   )
 }
 
-// Reading a chapter as a page of a book, with the next one a tap away
-function Reading({ chapter, number, prev, next, onPick, onWrite }) {
-  const kind = KINDS[chapter.kind] ?? KINDS.canon
-  const paragraphs = chapter.body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
-  const turn = (c) => { onPick(c.id); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+// Sharing the story with a friend: a secret link that shows only the written chapters, in a reading view. Anyone with
+// the link can read; ending it makes the link stop working (sharing again makes a new one).
+function ShareLink({ sharing }) {
+  const [copied, setCopied] = useState(false)
+  const url = sharing.token ? `${window.location.origin}${window.location.pathname}#/read/${sharing.token}` : ''
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { /* the field can still be copied by hand */ }
+  }
+  const stop = () => { if (window.confirm('Stop sharing? The link will stop working for anyone who has it.')) sharing.unshare() }
+  const button = 'rounded-full border px-3 py-1 font-display text-xs tracking-wide transition'
   return (
-    <article className="story-desk rounded-2xl border bg-night/70 px-5 py-8 backdrop-blur-sm sm:px-12 sm:py-12" style={{ borderColor: `${kind.color}33` }}>
-      <div className="flex items-center justify-between gap-3">
-        <p className="font-display text-xs tracking-[0.3em]" style={{ color: kind.color }}>{kind.mark} {number} · {kind.label.toUpperCase()}</p>
-        <button type="button" onClick={onWrite} className="rounded-full border border-white/15 px-3 py-1 font-display text-xs tracking-wide text-lichen/75 hover:border-white/35 hover:text-white">Write</button>
-      </div>
-      <h2 className="mt-4 text-center font-display text-3xl font-bold text-white sm:text-4xl">{chapter.title || 'Untitled'}</h2>
-      <div className="mx-auto mt-8 max-w-[38rem] space-y-5 text-xl leading-relaxed text-lichen/90">
-        {paragraphs.length ? paragraphs.map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)
-          : <p className="text-center italic text-lichen/45">Nothing written here yet.</p>}
-      </div>
-      <nav className="mx-auto mt-12 flex max-w-[38rem] items-center justify-between gap-4 border-t border-white/10 pt-5 font-display text-sm tracking-wide">
-        {prev ? <button type="button" onClick={() => turn(prev)} className="text-left text-lichen/70 hover:text-white">← {prev.title || 'Previous'}</button> : <span />}
-        {next ? <button type="button" onClick={() => turn(next)} className="text-right text-lichen/70 hover:text-white">{next.title || 'Next'} →</button> : <span className="italic text-lichen/40">The end, for now</span>}
-      </nav>
-    </article>
+    <div className="mt-4 max-w-2xl">
+      {sharing.token ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-display text-xs tracking-wide text-sky-200/80">Shared:</span>
+          <input readOnly value={url} onFocus={(e) => e.target.select()} aria-label="Link to read your story"
+            className="min-w-0 flex-1 rounded-lg border border-white/15 bg-black/40 px-2 py-1 text-sm text-lichen focus:outline-none" />
+          <button type="button" onClick={copy} className={`${button} border-sky-200/40 text-sky-100 hover:bg-sky-200/10`}>{copied ? 'Copied' : 'Copy'}</button>
+          <button type="button" onClick={stop} className={`${button} border-white/15 text-lichen/60 hover:text-red-300`}>Stop sharing</button>
+        </div>
+      ) : (
+        <button type="button" onClick={sharing.share} className={`${button} border-sky-200/30 text-sky-100/80 hover:bg-sky-200/10`}>Share with a friend</button>
+      )}
+      <p className="mt-1 text-xs italic text-lichen/45">
+        {sharing.token ? 'Anyone with this link can read your written chapters, but not your notes, bonds or supports. Your edits show up for them right away.' : 'Makes a private link to read your chapters, and only your chapters.'}
+      </p>
+      {sharing.error && <p className="mt-1 text-sm text-red-200">{sharing.error}</p>}
+    </div>
   )
 }

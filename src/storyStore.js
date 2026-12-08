@@ -302,3 +302,42 @@ export function useStoryScripts(session, story) {
 
   return { scripts, error, save, remove }
 }
+
+// Sharing a story with a friend: one secret link per story (#/read/<token>), made and ended by its owner.
+// token: the link's secret, or null when the story isn't shared; ready: false until we know which.
+export function useShare(session, story) {
+  const on = Boolean(cloud && session)
+  const [token, setToken] = useState(null)
+  const [ready, setReady] = useState(false)
+  const [error, setError] = useState('')
+  const missing = (e) => (e.message.includes('grove_story_shares') ? "Sharing isn't set up yet: run supabase/grove_story.sql in the Grove's database." : e.message)
+  useEffect(() => {
+    if (!on) return
+    cloud.from('grove_story_shares').select('token').eq('story', story).maybeSingle().then(({ data, error: e }) => {
+      if (e) setError(missing(e))
+      else setToken(data?.token ?? null)
+      setReady(true)
+    })
+  }, [on, story])
+  const share = useCallback(async () => {
+    const { data, error: e } = await cloud.from('grove_story_shares').insert({ story }).select('token').single()
+    if (e) { setError(missing(e)); return }
+    setToken(data.token)
+    setError('')
+  }, [story])
+  const unshare = useCallback(async () => {
+    const { error: e } = await cloud.from('grove_story_shares').delete().eq('story', story)
+    if (e) { setError(missing(e)); return }
+    setToken(null)
+    setError('')
+  }, [story])
+  return { on, token, ready, error, share, unshare }
+}
+
+// A shared story, as a friend with the link reads it: its written chapters, in order (or an error to show)
+export async function readShared(token) {
+  if (!cloud) return { error: 'This copy of the Grove has no database to read from.' }
+  const { data, error } = await cloud.rpc('grove_read_shared', { share: token })
+  if (error) return { error: /uuid/i.test(error.message) ? "This link isn't quite right. Check it was copied in full." : error.message }
+  return { chapters: data.map((c) => ({ ...c, id: String(c.chapter_position), position: c.chapter_position })) }
+}
