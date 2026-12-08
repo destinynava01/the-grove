@@ -1,6 +1,14 @@
 // Reading a chapter: shared by the writing desk (Story.jsx) and a friend's shared link (SharedStory.jsx)
 import { KINDS } from './storyInfo'
 
+// *Words between single asterisks* read in italics (the desk is plain text, so that's how italics are written).
+// A lone asterisk, or one that never closes, stays as it is.
+function withItalics(text) {
+  return text.split(/(\*(?=[^\s*])[^*\n]*?[^\s*]\*)/g).map((part, i) => (
+    part.length > 2 && part.startsWith('*') && part.endsWith('*') ? <em key={i}>{part.slice(1, -1)}</em> : part
+  ))
+}
+
 // Reading a chapter as a page of a book, with the next one a tap away (onWrite: back to the desk; left out for a friend)
 export function Reading({ chapter, number, prev, next, onPick, onWrite }) {
   const kind = KINDS[chapter.kind] ?? KINDS.canon
@@ -14,7 +22,7 @@ export function Reading({ chapter, number, prev, next, onPick, onWrite }) {
       </div>
       <h2 className="mt-4 text-center font-display text-3xl font-bold text-white sm:text-4xl">{chapter.title || 'Untitled'}</h2>
       <div className="mx-auto mt-8 max-w-[38rem] space-y-5 text-xl leading-relaxed text-lichen/90">
-        {paragraphs.length ? paragraphs.map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)
+        {paragraphs.length ? paragraphs.map((p, i) => <p key={i} className="whitespace-pre-line">{withItalics(p)}</p>)
           : <p className="text-center italic text-lichen/45">Nothing written here yet.</p>}
       </div>
       <nav className="mx-auto mt-12 flex max-w-[38rem] items-center justify-between gap-4 border-t border-white/10 pt-5 font-display text-sm tracking-wide">
