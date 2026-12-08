@@ -121,7 +121,7 @@ export function StoryPage({ session }) {
                 </aside>}
 
                 {current && (reading
-                  ? <Reading chapter={current} number={index + 1} prev={chapters[index - 1]} next={chapters[index + 1]} onPick={pick} onWrite={() => setReading(false)} />
+                  ? <Reading chapter={current} number={index + 1} prev={chapters[index - 1]} next={chapters[index + 1]} first={chapters[0]} onPick={pick} onWrite={() => setReading(false)} />
                   : <Desk key={current.id} chapter={current} number={index + 1} api={api} first={index === 0} last={index === chapters.length - 1}
                       scriptOpen={scriptOpen} onScript={() => showScript(!scriptOpen)} onRead={() => setReading(true)} onRemove={() => remove(current)} />)}
                 {side && <ScriptPanel chapter={current} api={api} avatar={STORY.avatar} world={world} scripts={scripts} onClose={() => showScript(false)} />}

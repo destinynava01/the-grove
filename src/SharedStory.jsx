@@ -45,7 +45,7 @@ export function SharedStoryPage({ token }) {
                 ))}
               </ol>
             </nav>
-            <Reading chapter={current} number={index + 1} prev={chapters[index - 1]} next={chapters[index + 1]} onPick={setPicked} />
+            <Reading chapter={current} number={index + 1} prev={chapters[index - 1]} next={chapters[index + 1]} first={chapters[0]} onPick={setPicked} />
           </div>
         )}
     </>
