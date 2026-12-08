@@ -92,12 +92,13 @@ export function suggestTimes(a, b, { paired, top, joinOf = joinAt }) {
   const jb = joinOf(b)
   if (ja === null || jb === null) return []
   const ranks = RANKS.slice(0, RANKS.indexOf(top) + 1)
-  const start = Math.min(Math.max(ja, jb, 1), LAST)
+  // Supports are earned in battle, a few points a map, so none before the first map after the Prologue (Ch 1)
+  const start = Math.min(Math.max(ja, jb, CH(1)), LAST)
   const couple = paired && ranks.includes('S')
   const end = !couple ? null : start <= WEDDING ? WEDDING : Math.min(start + 3, LAST)
   return ranks.map((rank, i) => {
     const at = end === null ? Math.min(start + 3 * i, LAST) : Math.round(start + ((end - start) * i) / Math.max(ranks.length - 1, 1))
-    let label = at === 1 ? 'end of the Prologue' : at >= LAST ? 'after Ch 25, before the Endgame' : `after ${short(at)}`
+    let label = at >= LAST ? 'after Ch 25, before the Endgame' : `after ${short(at)}`
     if (rank === 'S' && at === WEDDING) label = a === 'chrom' || b === 'chrom' ? 'by the end of Ch 11, before the wedding' : 'in the time skip, between Ch 11 and 12'
     return { rank, at, label }
   })
