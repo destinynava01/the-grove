@@ -14,6 +14,7 @@ import { Cabinet } from './Cabinet'
 import { AmbienceControl } from './Ambience'
 import { MonarchsPage } from './Monarchs'
 import { StoryPage } from './Story'
+import { HopesPeakPage } from './HopesPeak'
 import { SharedStoryPage } from './SharedStory'
 import { AnimatePresence, motion } from 'motion/react'
 import { Reveal } from './Reveal'
@@ -48,8 +49,9 @@ export default function App() {
         {!place && route === 'wardrobe' && <WardrobePage look={look} setLook={setLook} synced={lookSynced} />}
         {!place && route === 'monarchs' && <MonarchsPage session={session} />}
         {!place && route === 'story' && <StoryPage session={session} />}
+        {!place && route === 'hopes-peak' && <HopesPeakPage session={session} />}
         {!place && shared && <SharedStoryPage token={shared} />}
-        {!place && !shared && !['wardrobe', 'monarchs', 'story'].includes(route) && <Clearing api={api} look={look} music={music} playMusic={playMusic} />}
+        {!place && !shared && !['wardrobe', 'monarchs', 'story', 'hopes-peak'].includes(route) && <Clearing api={api} look={look} music={music} playMusic={playMusic} />}
         {place?.kind === 'well' && <WellPage place={place} api={api} look={look} />}
         {place && place.id !== 'journal' && place.kind !== 'well' && <PlacePage place={place} api={api} look={look} />}
         {place?.id === 'journal' && <JournalPage api={api} look={look} />}
