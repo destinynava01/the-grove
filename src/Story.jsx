@@ -122,7 +122,7 @@ export function StoryPage({ session }) {
 
                 {current && (reading
                   ? <Reading chapter={current} number={index + 1} prev={chapters[index - 1]} next={chapters[index + 1]} first={chapters[0]} onPick={pick} onWrite={() => setReading(false)} />
-                  : <Desk key={current.id} chapter={current} number={index + 1} api={api} first={index === 0} last={index === chapters.length - 1}
+                  : <Desk key={current.id} chapter={current} chapters={chapters} number={index + 1} api={api} first={index === 0} last={index === chapters.length - 1}
                       scriptOpen={scriptOpen} onScript={() => showScript(!scriptOpen)} onRead={() => setReading(true)} onRemove={() => remove(current)} />)}
                 {side && <ScriptPanel chapter={current} api={api} avatar={STORY.avatar} world={world} scripts={scripts} onClose={() => showScript(false)} />}
               </div>
@@ -149,9 +149,12 @@ function Beginning({ onAdd }) {
 }
 
 // Writing one chapter. It saves itself a moment after I stop typing, when I switch chapters, and on Ctrl + S.
-function Desk({ chapter, number, api, first, last, scriptOpen, onScript, onRead, onRemove }) {
+function Desk({ chapter, chapters, number, api, first, last, scriptOpen, onScript, onRead, onRemove }) {
   const [draft, setDraft] = useState({ title: chapter.title, kind: chapter.kind, body: chapter.body })
   const [state, setState] = useState('saved') // saved · waiting · saving · failed
+  const [replacing, setReplacing] = useState(false)
+  // What the last replace-all changed, to undo it: kept only until I type or leave this chapter
+  const [undo, setUndo] = useState(null)
   const latest = useRef(draft)
   const dirty = useRef(false)
   const update = useRef(api.update)
@@ -170,6 +173,26 @@ function Desk({ chapter, number, api, first, last, scriptOpen, onScript, onRead,
     setDraft((d) => { const next = { ...d, [k]: v }; latest.current = next; return next })
     dirty.current = true
     setState('waiting')
+    setUndo(null)
+  }
+  // New words for this page that are already saved (by replace-all or its undo)
+  const showBody = (body) => setDraft((d) => { const next = { ...d, body }; latest.current = next; return next })
+
+  // Replace in every chapter at once: save this page first, so nothing typed is lost; gives back how many changed
+  async function replaceEverywhere(find, replacement) {
+    await flush()
+    if (dirty.current) return null
+    const before = await api.replaceAll(find, replacement, { [chapter.id]: latest.current.body })
+    if (!before) return null
+    if (before.some((c) => c.id === chapter.id)) showBody(latest.current.body.split(find).join(replacement))
+    setUndo(before.length ? before : null)
+    return before.length
+  }
+  async function undoReplace() {
+    if (!undo || !(await api.restore(undo))) return
+    const mine = undo.find((c) => c.id === chapter.id)
+    if (mine) showBody(mine.body)
+    setUndo(null)
   }
   useEffect(() => {
     if (state !== 'waiting') return
@@ -203,10 +226,14 @@ function Desk({ chapter, number, api, first, last, scriptOpen, onScript, onRead,
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <button type="button" className={tool} disabled={first} onClick={() => { flush(); api.move(chapter.id, -1) }} aria-label="Move this chapter earlier">↑</button>
           <button type="button" className={tool} disabled={last} onClick={() => { flush(); api.move(chapter.id, 1) }} aria-label="Move this chapter later">↓</button>
+          <button type="button" className={tool} onClick={() => setReplacing(!replacing)} aria-pressed={replacing}>Replace all</button>
           <button type="button" className={tool} onClick={onScript} aria-pressed={scriptOpen}>{scriptOpen ? 'Hide script' : 'Script'}</button>
           <button type="button" className={tool} onClick={() => { flush(); onRead() }}>Read</button>
         </div>
       </div>
+
+      {replacing && <ReplaceAll chapters={chapters} open={{ id: chapter.id, body: draft.body }} onReplace={replaceEverywhere}
+        undo={undo} onUndo={undoReplace} onClose={() => setReplacing(false)} />}
 
       <input value={draft.title} onChange={(e) => set('title', e.target.value)} maxLength={160} placeholder={draft.kind === 'canon' ? 'Chapter title (say, Prologue: The Field)' : 'Scene title (say, The Night After)'}
         className="mt-5 w-full bg-transparent font-display text-2xl font-bold text-white placeholder:text-lichen/30 focus:outline-none sm:text-3xl" aria-label="Chapter title" />
@@ -223,6 +250,46 @@ function Desk({ chapter, number, api, first, last, scriptOpen, onScript, onRead,
         <button type="button" onClick={onRemove} className="ml-auto text-red-300/70 hover:text-red-200">Let this chapter go</button>
       </div>
     </section>
+  )
+}
+
+// Find some words in every chapter and swap them all at once (exact matches, capitals included; titles are left alone).
+// `open` is the chapter on the desk, whose newest words may not be saved yet.
+function ReplaceAll({ chapters, open, onReplace, undo, onUndo, onClose }) {
+  const [find, setFind] = useState('')
+  const [replacement, setReplacement] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState('')
+  const counts = chapters.map((c) => (find ? (c.id === open.id ? open.body : c.body).split(find).length - 1 : 0))
+  const times = counts.reduce((a, b) => a + b, 0)
+  const where = counts.filter(Boolean).length
+  const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`
+  async function go() {
+    if (!times || find === replacement) return
+    if (!window.confirm(`Replace ${plural(times, 'match')} in ${plural(where, 'chapter')}?`)) return
+    setBusy(true)
+    const changed = await onReplace(find, replacement)
+    setBusy(false)
+    setDone(changed === null ? 'Something didn\'t save. Check the chapters and try again.' : `Replaced in ${plural(changed, 'chapter')}.`)
+  }
+  const field = 'min-w-0 flex-1 rounded-lg border border-white/15 bg-black/40 px-3 py-1.5 text-base text-lichen placeholder:text-lichen/30 focus:border-white/30 focus:outline-none'
+  const button = 'rounded-full border px-3 py-1 font-display text-xs tracking-wide transition disabled:opacity-30'
+  return (
+    <div className="mt-4 rounded-xl border border-white/10 bg-black/25 p-3">
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <input value={find} onChange={(e) => { setFind(e.target.value); setDone('') }} placeholder="Find, in every chapter" aria-label="Find" className={field} />
+        <input value={replacement} onChange={(e) => { setReplacement(e.target.value); setDone('') }} placeholder="Replace with" aria-label="Replace with" className={field} />
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-2 font-display text-xs tracking-wide text-lichen/60">
+        <span aria-live="polite">{done || (find ? (times ? `${plural(times, 'match')} in ${plural(where, 'chapter')}` : 'Not found in any chapter') : 'Matches exactly, capitals included. Titles are left alone.')}</span>
+        <div className="ml-auto flex gap-2">
+          {undo && <button type="button" onClick={onUndo} className={`${button} border-white/15 text-lichen/75 hover:text-white`}>Undo</button>}
+          <button type="button" onClick={go} disabled={busy || !times || find === replacement}
+            className={`${button} border-ember/50 text-ember hover:bg-ember/10`}>{busy ? 'Replacing…' : 'Replace in every chapter'}</button>
+          <button type="button" onClick={onClose} className={`${button} border-white/15 text-lichen/60 hover:text-white`}>Close</button>
+        </div>
+      </div>
+    </div>
   )
 }
 

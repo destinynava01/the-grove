@@ -91,7 +91,33 @@ export function useStory(session, story) {
     put((rows) => rows.map((c) => (c.id === a.id ? { ...c, position: a.position } : c.id === b.id ? { ...c, position: b.position } : c)))
   }, [chapters, mode, put])
 
-  return { mode, loaded, error, chapters, add, update, remove, move, reload: load }
+  // Save new words for several chapters at once ([{ id, body }]); keeps whichever saved, and says whether all did
+  const saveBodies = useCallback(async (list) => {
+    const updated_at = new Date().toISOString()
+    let saved = list
+    if (mode !== 'local') {
+      const results = await Promise.all(list.map((c) => cloud.from('grove_story').update({ body: c.body, updated_at }).eq('id', c.id)))
+      saved = list.filter((_, i) => !results[i].error)
+      const failed = results.find((r) => r.error)
+      if (failed) setError(failed.error.message)
+    }
+    const bodies = new Map(saved.map((c) => [c.id, c.body]))
+    put((rows) => rows.map((c) => (bodies.has(c.id) ? { ...c, body: bodies.get(c.id), updated_at } : c)))
+    if (saved.length === list.length) setError('')
+    return saved.length === list.length
+  }, [mode, put])
+
+  // Swap every exact match of `find` for `replacement` in every chapter's words. `open` holds words newer than the
+  // saved ones ({ [id]: body }, for the chapter on the desk). Gives back what each changed chapter said before (for
+  // restore, to undo it), or null if a save failed.
+  const replaceAll = useCallback(async (find, replacement, open = {}) => {
+    if (!find) return []
+    const changed = chapters.map((c) => ({ id: c.id, body: open[c.id] ?? c.body })).filter((c) => c.body.includes(find))
+    const ok = await saveBodies(changed.map((c) => ({ id: c.id, body: c.body.split(find).join(replacement) })))
+    return ok ? changed : null
+  }, [chapters, saveBodies])
+
+  return { mode, loaded, error, chapters, add, update, remove, move, replaceAll, restore: saveBodies, reload: load }
 }
 
 // A story's bonds: pairs of cast ids, like [['robin', 'chrom']]. One row per story in grove_story_bonds (or this
