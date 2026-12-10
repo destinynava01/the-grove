@@ -45,5 +45,7 @@ export const PROJECTS = [
   // the plan: ideas/back-to-myself.md
   { name: 'Back to Myself', area: 'memories', blurb: 'A ghost caring for its shell until they are whole again, through calm and storms', status: 'seed', rune: 'ᛒ' },
   { name: "Ale's Awakening", area: 'wishes', blurb: 'Fire Emblem Awakening as Ale lived it: the same road, my own words, and the scenes the game never showed', status: 'sprout', url: '#/story', rune: 'ᚨ' },
+  // the plan: ideas/danganronpa-college.md (working title)
+  { name: "Hope's Peak University", area: 'wishes', blurb: 'Danganronpa as a college AU: Ale, a freshman, between her oldest friend and the Overlord of Ice', status: 'seed', rune: 'ᛞ' },
   // { name: 'Firefly Trails', area: 'workshop', blurb: 'Trying out particle effects', status: 'sprout', url: 'https://…', rune: 'ᛃ' },
 ]
