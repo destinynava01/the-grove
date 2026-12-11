@@ -148,8 +148,15 @@ function Beginning({ onAdd }) {
   )
 }
 
+// What the empty fields suggest, by kind of chapter
+const AWAKENING_HINTS = {
+  canon: { title: 'Chapter title (say, Prologue: The Field)', body: 'What happens, the way Ale lived it…' },
+  extra: { title: 'Scene title (say, The Night After)', body: 'The moment the game skipped…' },
+}
+
 // Writing one chapter. It saves itself a moment after I stop typing, when I switch chapters, and on Ctrl + S.
-function Desk({ chapter, chapters, number, api, first, last, scriptOpen, onScript, onRead, onRemove }) {
+// Shared with Hope's Peak, which brings its own kinds and hints and has no script beside the page (no onScript).
+export function Desk({ chapter, chapters, number, api, first, last, scriptOpen, onScript, onRead, onRemove, kinds = KINDS, hints = AWAKENING_HINTS }) {
   const [draft, setDraft] = useState({ title: chapter.title, kind: chapter.kind, body: chapter.body })
   const [state, setState] = useState('saved') // saved · waiting · saving · failed
   const [replacing, setReplacing] = useState(false)
@@ -207,7 +214,8 @@ function Desk({ chapter, chapters, number, api, first, last, scriptOpen, onScrip
     return () => window.removeEventListener('beforeunload', warn)
   }, [])
 
-  const kind = KINDS[draft.kind] ?? KINDS.canon
+  const kind = kinds[draft.kind] ?? kinds.canon
+  const hint = hints[draft.kind] ?? hints.canon
   const count = words(draft.body)
   const status = { saved: 'Saved', waiting: 'Writing…', saving: 'Saving…', failed: 'Couldn\'t save' }[state]
   const tool = 'rounded-full border border-white/15 px-3 py-1 font-display text-xs tracking-wide text-lichen/75 transition hover:border-white/35 hover:text-white disabled:opacity-30 disabled:hover:border-white/15'
@@ -217,7 +225,7 @@ function Desk({ chapter, chapters, number, api, first, last, scriptOpen, onScrip
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-display text-xs tracking-[0.3em]" style={{ color: kind.color }}>{kind.mark} {number}</span>
         <div className="flex rounded-full border border-white/10 p-0.5" role="group" aria-label="What this chapter is">
-          {Object.entries(KINDS).map(([id, k]) => (
+          {Object.entries(kinds).map(([id, k]) => (
             <button key={id} type="button" onClick={() => set('kind', id)} aria-pressed={draft.kind === id} title={k.hint}
               className={`rounded-full px-3 py-1 font-display text-xs tracking-wide transition ${draft.kind === id ? 'text-[#14100a]' : 'text-lichen/60 hover:text-lichen'}`}
               style={draft.kind === id ? { background: k.color } : undefined}>{k.label}</button>
@@ -227,7 +235,7 @@ function Desk({ chapter, chapters, number, api, first, last, scriptOpen, onScrip
           <button type="button" className={tool} disabled={first} onClick={() => { flush(); api.move(chapter.id, -1) }} aria-label="Move this chapter earlier">↑</button>
           <button type="button" className={tool} disabled={last} onClick={() => { flush(); api.move(chapter.id, 1) }} aria-label="Move this chapter later">↓</button>
           <button type="button" className={tool} onClick={() => setReplacing(!replacing)} aria-pressed={replacing}>Replace all</button>
-          <button type="button" className={tool} onClick={onScript} aria-pressed={scriptOpen}>{scriptOpen ? 'Hide script' : 'Script'}</button>
+          {onScript && <button type="button" className={tool} onClick={onScript} aria-pressed={scriptOpen}>{scriptOpen ? 'Hide script' : 'Script'}</button>}
           <button type="button" className={tool} onClick={() => { flush(); onRead() }}>Read</button>
         </div>
       </div>
@@ -235,10 +243,10 @@ function Desk({ chapter, chapters, number, api, first, last, scriptOpen, onScrip
       {replacing && <ReplaceAll chapters={chapters} open={{ id: chapter.id, body: draft.body }} onReplace={replaceEverywhere}
         undo={undo} onUndo={undoReplace} onClose={() => setReplacing(false)} />}
 
-      <input value={draft.title} onChange={(e) => set('title', e.target.value)} maxLength={160} placeholder={draft.kind === 'canon' ? 'Chapter title (say, Prologue: The Field)' : 'Scene title (say, The Night After)'}
+      <input value={draft.title} onChange={(e) => set('title', e.target.value)} maxLength={160} placeholder={hint.title}
         className="mt-5 w-full bg-transparent font-display text-2xl font-bold text-white placeholder:text-lichen/30 focus:outline-none sm:text-3xl" aria-label="Chapter title" />
       <textarea value={draft.body} onChange={(e) => set('body', e.target.value)} maxLength={300000}
-        placeholder={draft.kind === 'canon' ? 'What happens, the way Ale lived it…' : 'The moment the game skipped…'}
+        placeholder={hint.body}
         className="story-page mt-4 min-h-[60vh] w-full resize-y rounded-xl border border-white/10 bg-black/25 p-4 text-xl leading-relaxed text-lichen placeholder:text-lichen/30 focus:border-white/25 focus:outline-none sm:p-6"
         aria-label="Chapter text" spellCheck />
 

@@ -10,6 +10,18 @@ export const HOPES_PEAK = {
   tagline: 'No killing game. Just classes nobody goes to, parties nobody planned, and Ale between her oldest friend and the Overlord of Ice.',
 }
 
+// The story's two kinds of chapter. The ids are the same as Ale's Awakening's (they share the chapters table),
+// only the names differ: there's no game to follow here.
+export const CHAPTER_KINDS = {
+  canon: { label: 'Chapter', mark: '◆', color: '#ff2e88', hint: 'the main story' },
+  extra: { label: 'Side story', mark: '✚', color: '#7dd3fc', hint: 'a scene off to one side' },
+}
+
+export const CHAPTER_HINTS = {
+  canon: { title: 'Chapter title (say, Chapter 1: Orientation Week)', body: 'What happens, the way Ale lived it…' },
+  extra: { title: 'Side story title (say, The Party Nobody Planned)', body: 'A night, a hallway, a text she shouldn\'t have sent…' },
+}
+
 export const YEARS = [
   { id: 'junior', label: 'Juniors', one: 'Junior', from: 'The Danganronpa 2 class' },
   { id: 'sophomore', label: 'Sophomores', one: 'Sophomore', from: 'The Danganronpa 1 class' },

@@ -64,9 +64,9 @@ function useReadAloud(chapter, paragraphs, next, onPick) {
 }
 
 // Reading a chapter as a page of a book, with the next one a tap away (onWrite: back to the desk; left out for a friend;
-// first: the story's first chapter, where "Read all" begins)
-export function Reading({ chapter, number, prev, next, first, onPick, onWrite }) {
-  const kind = KINDS[chapter.kind] ?? KINDS.canon
+// first: the story's first chapter, where "Read all" begins; kinds: the story's own names for its two kinds of chapter)
+export function Reading({ chapter, number, prev, next, first, onPick, onWrite, kinds = KINDS }) {
+  const kind = kinds[chapter.kind] ?? kinds.canon
   const paragraphs = chapter.body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
   const turn = (c) => { onPick(c.id); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const voice = useReadAloud(chapter, paragraphs, next, onPick)

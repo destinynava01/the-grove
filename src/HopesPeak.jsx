@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BOND_KINDS, BY_ID, CAST, FACTS, HOPES_PEAK, STARTING_BONDS, YEARS, loadPortraits, loadReportCard, wikiUrl } from './hopesPeakData'
+import { HopesPeakPages } from './HopesPeakPages'
 import { Sealed } from './Notes'
 import { StoryNotes } from './StoryNotes'
 import { shrinkPicture, useBonds, useStoryNotes } from './storyStore'
 
-// Hope's Peak University, a planet in the Starfall Well: a Danganronpa college AU, still a seed. For now it holds
-// the student files (everyone's report card, major and my notes on them), the bonds between them (a web, not
-// pairs: a triangle needs more than one line per person) and a notes board. Kept with the story's bonds row.
+// Hope's Peak University, a planet in the Starfall Well: a Danganronpa college AU. It holds the chapters (the same
+// writing desk as Ale's Awakening, in HopesPeakPages), the student files (everyone's report card, major and my notes
+// on them), the bonds between them (a web, not pairs: a triangle needs more than one line per person) and a notes
+// board. The files and bonds are kept with the story's bonds row; the chapters in the same table as Awakening's.
 
 const PINK = '#ff2e88'
 const STRIPES = { backgroundImage: `repeating-linear-gradient(-45deg, ${PINK} 0 10px, #11040a 10px 20px)` }
@@ -19,7 +21,7 @@ export function HopesPeakPage({ session }) {
   const bonds = useBonds(session, HOPES_PEAK.id, [])
   const notes = useStoryNotes(session, HOPES_PEAK.id)
   const { tracker } = bonds
-  const [tab, setTab] = useState(() => (['bonds', 'notes'].includes(recall('tab')) ? recall('tab') : 'students'))
+  const [tab, setTab] = useState(() => (['pages', 'bonds', 'notes'].includes(recall('tab')) ? recall('tab') : 'students'))
   const [open, setOpen] = useState(null)
   const [wiki, setWiki] = useState({})
   useEffect(() => { let live = true; loadPortraits().then((p) => { if (live) setWiki(p) }); return () => { live = false } }, [])
@@ -50,7 +52,7 @@ export function HopesPeakPage({ session }) {
         : (
           <>
             <div className="mt-8 flex w-fit -skew-x-12 border-2 border-white/80 bg-black" role="tablist" aria-label="Hope's Peak views">
-              {[['students', 'Student files'], ['bonds', 'Bonds'], ['notes', 'Notes']].map(([t, label]) => (
+              {[['pages', 'Chapters'], ['students', 'Student files'], ['bonds', 'Bonds'], ['notes', 'Notes']].map(([t, label]) => (
                 <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => show(t)}
                   className={`px-5 py-2 font-display text-sm font-bold uppercase tracking-widest transition ${tab === t ? 'text-black' : 'text-white/70 hover:text-white'}`}
                   style={tab === t ? { background: PINK } : undefined}>
@@ -59,6 +61,7 @@ export function HopesPeakPage({ session }) {
               ))}
             </div>
             {bonds.error && <p className="mt-4 rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{bonds.error}</p>}
+            {tab === 'pages' && <HopesPeakPages session={session} />}
             {tab === 'students' && <Students {...people} links={links} />}
             {tab === 'bonds' && <BondWeb {...people} links={links} setLinks={setLinks} />}
             {tab === 'notes' && <StoryNotes api={notes} />}
