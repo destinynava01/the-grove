@@ -2,7 +2,7 @@
 //   name    what it's called
 //   area    'workshop' (feature tests), 'memories' (diary games) or 'wishes' (fan games, in the Starfall Well)
 //   blurb   one line about it
-//   status  'seed' (just an idea), 'sprout' (being built) or 'bloom' (done)
+//   status  'seed' (just an idea), 'sprout' (being built), 'trim' (written once, being reshaped) or 'bloom' (done)
 //   url     where it lives (leave it out until it has a link)
 //   rune    one symbol carved on its stone (any character)
 
@@ -37,6 +37,7 @@ export const AREAS = [
 export const STATUS = {
   seed: { label: 'Seed', note: 'just an idea' },
   sprout: { label: 'Sprout', note: 'growing' },
+  trim: { label: 'Trimming', note: 'being shaped' },
   bloom: { label: 'Bloom', note: 'ready to play' },
 }
 
@@ -44,7 +45,7 @@ export const PROJECTS = [
   { name: 'The Four Monarchs', area: 'memories', blurb: 'Four rulers, four kingdoms, one cycle to break', status: 'seed', url: '#/monarchs', rune: 'ᛟ' },
   // the plan: ideas/back-to-myself.md
   { name: 'Back to Myself', area: 'memories', blurb: 'A ghost caring for its shell until they are whole again, through calm and storms', status: 'seed', rune: 'ᛒ' },
-  { name: "Ale's Awakening", area: 'wishes', blurb: 'Fire Emblem Awakening as Ale lived it: the same road, my own words, and the scenes the game never showed', status: 'sprout', url: '#/story', rune: 'ᚨ' },
+  { name: "Ale's Awakening", area: 'wishes', blurb: 'Fire Emblem Awakening as Ale lived it: the same road, my own words, and the scenes the game never showed', status: 'trim', url: '#/story', rune: 'ᚨ' },
   // the plan: ideas/danganronpa-college.md (working title)
   { name: "Hope's Peak University", area: 'wishes', blurb: 'Danganronpa as a college AU: Ale, a freshman, between her oldest friend and the Overlord of Ice', status: 'seed', url: '#/hopes-peak', rune: 'ᛞ' },
   // { name: 'Firefly Trails', area: 'workshop', blurb: 'Trying out particle effects', status: 'sprout', url: 'https://…', rune: 'ᛃ' },

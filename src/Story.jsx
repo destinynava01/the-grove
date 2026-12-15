@@ -4,6 +4,7 @@ import { Sealed } from './Notes'
 import { Roster } from './Roster'
 import { ScriptPanel } from './ScriptPanel'
 import { Supports } from './Supports'
+import { Trimming } from './Trimming'
 import { StoryNotes } from './StoryNotes'
 import { useBonds, useShare, useStory, useStoryNotes, useStoryScripts } from './storyStore'
 import { KINDS, STORY } from './storyInfo'
@@ -34,7 +35,7 @@ export function StoryPage({ session }) {
   const sharing = useShare(session, STORY.id)
   const [picked, setPicked] = useState(() => recall('chapter'))
   const [reading, setReading] = useState(false)
-  const [tab, setTab] = useState(() => (['bonds', 'supports', 'notes'].includes(recall('tab')) ? recall('tab') : 'pages'))
+  const [tab, setTab] = useState(() => (['bonds', 'supports', 'notes', 'trim'].includes(recall('tab')) ? recall('tab') : 'pages'))
   const [scriptOpen, setScriptOpen] = useState(() => recall('script') === 'open')
   const { chapters } = api
   const index = Math.max(0, chapters.findIndex((c) => c.id === picked))
@@ -70,12 +71,13 @@ export function StoryPage({ session }) {
         : (
           <>
             <div className="mt-8 flex w-fit rounded-full border border-white/15 p-1" role="tablist" aria-label="Story views">
-              {[['pages', '✦ The pages'], ['bonds', '♥ Bonds & families'], ['supports', '✧ Supports'], ['notes', '✎ Notes']].map(([t, label]) => (
+              {[['pages', '✦ The pages'], ['bonds', '♥ Bonds & families'], ['supports', '✧ Supports'], ['notes', '✎ Notes'], ['trim', '✂ Trimming']].map(([t, label]) => (
                 <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => showTab(t)}
                   className={`rounded-full px-4 py-1.5 font-display text-sm tracking-wide transition ${tab === t ? 'bg-ember text-[#1a1404]' : 'text-lichen/70 hover:text-white'}`}>{label}</button>
               ))}
             </div>
-            {tab === 'bonds' ? <Bonds bonds={bonds} avatar={STORY.avatar} />
+            {tab === 'trim' ? <Trimming chapters={chapters} bonds={bonds} kinds={KINDS} avatar={STORY.avatar} />
+              : tab === 'bonds' ? <Bonds bonds={bonds} avatar={STORY.avatar} />
               : tab === 'notes' ? (<>
                 <div className="mt-6 flex gap-1" role="tablist" aria-label="Notes">
                   {[['board', 'The board'], ['roster', 'The roster']].map(([v, label]) => (

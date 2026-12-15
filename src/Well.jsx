@@ -13,7 +13,7 @@ import { reducedMotion, starfallLook } from './travelerLook'
 
 const hash = (s) => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h) }
 const WORLD_COLORS = ['#fde68a', '#f9a8d4', '#7dd3fc', '#c4b5fd', '#86efac', '#fdba74', '#fca5a5', '#5eead4']
-const WORLD_SIZES = { seed: 36, sprout: 48, bloom: 60 }
+const WORLD_SIZES = { seed: 36, sprout: 48, trim: 54, bloom: 60 }
 
 const SPACE_STARS = (() => {
   const r = rng(91)
