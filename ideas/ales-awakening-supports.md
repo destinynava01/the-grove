@@ -212,6 +212,7 @@ Where each fits (from the Supports tab's timeline):
 ---
 
 ## Morgan ♥ Corvina
+*In Corvina's world, Morgan and the other children were all there. She hated him: the vessel's son, "another Grimleal" like her, except everyone loved him anyway. He doesn't remember any of it. She bullies him here and he takes it with a smile, because being hated the same way is practically being remembered (Interlude: Grima Spawn).*
 
 ### C
 **Corvina:** Your flank's exposed, Grima spawn.
@@ -233,9 +234,11 @@ Where each fits (from the Supports tab's timeline):
 **Morgan:** Not really! Mother says a tactician who sulks over a loss only learns how to sulk.
 **Corvina:** "Mother says." Everything's "Mother says" with you.
 **Morgan:** Because she's usually right!
-**Corvina:** Then ask her where you came from.
+**Corvina:** Then ask her why the Grimleal wanted you.
 **Morgan:** ...What's that supposed to mean?
-**Corvina:** My mother served the Grimleal for years. She knew every one of Validar's plans for his vessel. Not one of them had a son in it. I'd never heard of a Morgan until I came through that gate. So where *did* you come from, Grima spawn?
+**Corvina:** You keep asking what you were like in my world. Fine. You were the vessel's son. The Grimleal came for you twice. They stood outside the walls and chanted your name like a prayer. They said you were *theirs*.
+**Morgan:** That's... I don't...
+**Corvina:** And everyone looked at me and saw Validar's witch's daughter. And everyone looked at you and *smiled*. You were the only other one like me, and you got away with it. That's why I hated you. You asked.
 **Morgan:** *(his smile is gone)* We're done for today.
 **Corvina:** Morgan—
 **Morgan:** I said we're done. Eleven to four. Write it down.
@@ -246,8 +249,8 @@ Where each fits (from the Supports tab's timeline):
 **Corvina:** You've played Laurent three times. You hate playing Laurent. He takes an hour a move.
 **Morgan:** Laurent doesn't ask me where I came from.
 **Corvina:** ...No. He doesn't.
-**Morgan:** I asked Lucina, after. Whether there was a Morgan in her world. She'd never heard of me either.
-**Corvina:** I'm sorry. Not for asking. For how I asked. I wanted to win something you cared about.
+**Morgan:** I asked Lucina, after. Whether the Grimleal ever came for a Morgan in her world. There wasn't a Morgan in her world at all.
+**Corvina:** I'm sorry. Not for telling you. For how I told you. I wanted to win something you cared about.
 **Morgan:** I don't remember my world, Corvina. Nobody knows where I came from. Not even me. What if I'm part of it somehow? Part of *him*?
 **Corvina:** ...That's what you've been thinking? This whole time?
 **Morgan:** Since Lucina. Yes.
@@ -502,7 +505,7 @@ Where each fits (from the Supports tab's timeline):
 ---
 
 ## Aversa & Corvina
-*After Corvina arrives. Corvina came through the Outrealm Gate, and which future she's from is left open: Lucina's, or Morgan's. In hers, Aversa learned the truth about her past at the Wellspring of Truth (her paralogue), never joined the Shepherds, and stayed by the Wellspring to raise her daughter.*
+*After Corvina arrives. Corvina came through the Outrealm Gate (A Reflection Scattered). Her world isn't Lucina's: Morgan and the other children were all there, so it's Morgan's or another. She never calls Aversa or Gangrel her parent to their faces. In hers, Aversa learned the truth about her past at the Wellspring of Truth (her paralogue), never joined the Shepherds, and stayed by the Wellspring to raise her daughter.*
 
 ### C
 **Aversa:** You're writing again.
@@ -1150,7 +1153,7 @@ Where each fits (from the Supports tab's timeline):
 ---
 
 ## Lucina & Corvina
-*Lucina keeps things to herself; Corvina writes everything down. Aversa stood at Gangrel's side when Emmeryn fell (Ch 9).*
+*C used in Interlude: Grima Spawn. Lucina keeps things to herself; Corvina writes everything down. Aversa stood at Gangrel's side when Emmeryn fell (Ch 9).*
 
 ### C
 **Corvina:** That's four.
