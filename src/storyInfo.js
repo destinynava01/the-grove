@@ -9,6 +9,11 @@ export const STORY = {
   bonds: [['robin', 'chrom']], // where the bonds start, before any are saved
 }
 
+// Oneshots: what-ifs outside the story, on their own tab, private (never on the shared link)
+export const ONESHOTS = {
+  oneshot: { label: 'Oneshot', mark: '\u2727', color: '#c4b5fd', hint: 'a what-if, outside the story' },
+}
+
 export const KINDS = {
   canon: { label: 'From the game', mark: '✦', color: '#fde68a', hint: 'follows the story, in my own words' },
   extra: { label: 'My own scene', mark: '❦', color: '#f9a8d4', hint: 'a moment the game never showed' },

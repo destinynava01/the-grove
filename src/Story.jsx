@@ -7,12 +7,13 @@ import { Supports } from './Supports'
 import { Trimming } from './Trimming'
 import { StoryNotes } from './StoryNotes'
 import { useBonds, useShare, useStory, useStoryNotes, useStoryScripts } from './storyStore'
-import { KINDS, STORY } from './storyInfo'
+import { KINDS, ONESHOTS, STORY } from './storyInfo'
 import { Reading } from './StoryReading'
 
 // A writing desk in the Starfall Well: a retelling of Fire Emblem Awakening as Ale lived it. Chapters either follow
 // the game ('canon', with my own take on the dialogue) or are scenes of my own in the gaps between ('extra').
-// Everything saves as I type, and lives in the Grove's database so I can pick it up on any device.
+// Everything saves as I type, and lives in the Grove's database so I can pick it up on any device. Oneshots (what-ifs
+// outside the story) have a tab of their own, and are private: they're never on the shared link.
 
 const words = (text) => (text.trim() ? text.trim().split(/\s+/).length : 0)
 const recall = (key) => { try { return localStorage.getItem(`grove-story-${key}`) } catch { return null } }
@@ -35,9 +36,13 @@ export function StoryPage({ session }) {
   const sharing = useShare(session, STORY.id)
   const [picked, setPicked] = useState(() => recall('chapter'))
   const [reading, setReading] = useState(false)
-  const [tab, setTab] = useState(() => (['bonds', 'supports', 'notes', 'trim'].includes(recall('tab')) ? recall('tab') : 'pages'))
+  const [tab, setTab] = useState(() => (['oneshots', 'bonds', 'supports', 'notes', 'trim'].includes(recall('tab')) ? recall('tab') : 'pages'))
   const [scriptOpen, setScriptOpen] = useState(() => recall('script') === 'open')
-  const { chapters } = api
+  // the story's chapters (from the game, and scenes of my own), apart from the oneshots; each moves and is
+  // replaced in among its own
+  const chapters = api.chapters.filter((c) => c.kind !== 'oneshot')
+  const oneshots = api.chapters.filter((c) => c.kind === 'oneshot')
+  const pagesApi = { ...api, move: (id, dir) => api.move(id, dir, chapters), replaceAll: (f, r, open) => api.replaceAll(f, r, open, chapters) }
   const index = Math.max(0, chapters.findIndex((c) => c.id === picked))
   const current = chapters[index]
   const pick = (id) => { setPicked(id); remember('chapter', id) }
@@ -71,12 +76,13 @@ export function StoryPage({ session }) {
         : (
           <>
             <div className="mt-8 flex w-fit rounded-full border border-white/15 p-1" role="tablist" aria-label="Story views">
-              {[['pages', '✦ The pages'], ['bonds', '♥ Bonds & families'], ['supports', '✧ Supports'], ['notes', '✎ Notes'], ['trim', '✂ Trimming']].map(([t, label]) => (
+              {[['pages', '✦ The pages'], ['oneshots', '\u2727 Oneshots'], ['bonds', '♥ Bonds & families'], ['supports', '✧ Supports'], ['notes', '✎ Notes'], ['trim', '✂ Trimming']].map(([t, label]) => (
                 <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => showTab(t)}
                   className={`rounded-full px-4 py-1.5 font-display text-sm tracking-wide transition ${tab === t ? 'bg-ember text-[#1a1404]' : 'text-lichen/70 hover:text-white'}`}>{label}</button>
               ))}
             </div>
-            {tab === 'trim' ? <Trimming chapters={chapters} bonds={bonds} kinds={KINDS} avatar={STORY.avatar} />
+            {tab === 'oneshots' ? <Oneshots api={api} oneshots={oneshots} />
+              : tab === 'trim' ? <Trimming chapters={chapters} bonds={bonds} kinds={KINDS} avatar={STORY.avatar} />
               : tab === 'bonds' ? <Bonds bonds={bonds} avatar={STORY.avatar} />
               : tab === 'notes' ? (<>
                 <div className="mt-6 flex gap-1" role="tablist" aria-label="Notes">
@@ -124,7 +130,7 @@ export function StoryPage({ session }) {
 
                 {current && (reading
                   ? <Reading chapter={current} number={index + 1} prev={chapters[index - 1]} next={chapters[index + 1]} first={chapters[0]} onPick={pick} onWrite={() => setReading(false)} />
-                  : <Desk key={current.id} chapter={current} chapters={chapters} number={index + 1} api={api} first={index === 0} last={index === chapters.length - 1}
+                  : <Desk key={current.id} chapter={current} chapters={chapters} number={index + 1} api={pagesApi} first={index === 0} last={index === chapters.length - 1}
                       scriptOpen={scriptOpen} onScript={() => showScript(!scriptOpen)} onRead={() => setReading(true)} onRemove={() => remove(current)} />)}
                 {side && <ScriptPanel chapter={current} api={api} avatar={STORY.avatar} world={world} scripts={scripts} onClose={() => showScript(false)} />}
               </div>
@@ -135,6 +141,72 @@ export function StoryPage({ session }) {
     </>
   )
 }
+
+// Oneshots: what-ifs and AUs outside Ale's Awakening, written at the same desk. They aren't numbered with the story,
+// read in "Read all" with it, or counted in its supports, roster or trimming, and they're never on the shared link.
+function Oneshots({ api, oneshots }) {
+  const [picked, setPicked] = useState(() => recall('oneshot'))
+  const [reading, setReading] = useState(false)
+  const index = Math.max(0, oneshots.findIndex((c) => c.id === picked))
+  const current = oneshots[index]
+  const pick = (id) => { setPicked(id); remember('oneshot', id) }
+  const scoped = { ...api, move: (id, dir) => api.move(id, dir, oneshots), replaceAll: (f, r, open) => api.replaceAll(f, r, open, oneshots) }
+  const { color, mark } = ONESHOTS.oneshot
+  async function add() {
+    const id = await api.add('oneshot')
+    if (id) { pick(id); setReading(false) }
+  }
+  async function remove(shot) {
+    if (!window.confirm(`Let "${shot.title || 'this oneshot'}" go? Its words can't be brought back.`)) return
+    if (await api.remove(shot.id)) pick(oneshots[index + 1]?.id ?? oneshots[index - 1]?.id ?? null)
+  }
+  const total = oneshots.reduce((n, c) => n + words(c.body), 0)
+
+  if (!oneshots.length) {
+    return (
+      <section className="mx-auto mt-12 max-w-lg rounded-2xl border bg-night/60 p-8 text-center backdrop-blur-sm" style={{ borderColor: `${color}40` }}>
+        <p className="text-4xl" style={{ color }} aria-hidden="true">{mark}</p>
+        <h2 className="mt-3 font-display text-2xl font-bold text-white">What if…?</h2>
+        <p className="mt-2 text-lg italic text-lichen/75">Oneshots live outside Ale&apos;s Awakening: what-ifs, AUs, anything that isn&apos;t canon. They&apos;re only for you, and never on the link you share.</p>
+        {api.error && <p className="mt-4 rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{api.error}</p>}
+        <button type="button" onClick={add} className="mt-6 rounded-full px-6 py-2.5 font-display font-bold tracking-wide text-[#14100a] hover:brightness-110" style={{ background: color }}>Write a oneshot</button>
+      </section>
+    )
+  }
+  return (<>
+    {api.error && <p className="mt-6 rounded-lg bg-red-950/60 px-3 py-2 text-red-200">{api.error}</p>}
+    <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[17rem_1fr]">
+      <aside className="story-shelf h-fit rounded-2xl border bg-night/60 p-4 backdrop-blur-sm lg:sticky lg:top-6" style={{ borderColor: `${color}26` }}>
+        <p className="font-display text-[0.7rem] tracking-[0.3em] text-lichen/50">{oneshots.length} {oneshots.length === 1 ? 'ONESHOT' : 'ONESHOTS'} · {total.toLocaleString()} {total === 1 ? 'WORD' : 'WORDS'}</p>
+        <ol className="mt-3 max-h-72 space-y-1 overflow-y-auto pr-1 lg:max-h-[60vh]">
+          {oneshots.map((c, i) => (
+            <li key={c.id}>
+              <button type="button" onClick={() => pick(c.id)} aria-current={c.id === current?.id ? 'true' : undefined}
+                className={`w-full rounded-lg px-2.5 py-1.5 text-left leading-snug transition ${c.id === current?.id ? 'bg-white/10 text-white' : 'text-lichen/75 hover:bg-white/5 hover:text-lichen'}`}>
+                <span className="flex items-baseline gap-2 text-lg">
+                  <span style={{ color }} aria-hidden="true">{mark}</span>
+                  <span className="min-w-0 flex-1 truncate">{c.title || <span className="italic text-lichen/45">Untitled {i + 1}</span>}</span>
+                </span>
+                {c.premise && <span className="block truncate pl-6 text-sm italic text-lichen/50">{c.premise}</span>}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-4 border-t border-white/10 pt-4">
+          <button type="button" onClick={add} className="w-full rounded-full border px-4 py-1.5 text-left font-display text-sm tracking-wide transition hover:bg-white/5"
+            style={{ borderColor: `${color}55`, color }}>+ A oneshot</button>
+        </div>
+        <p className="mt-4 text-sm italic text-lichen/45">Only for you: oneshots are never on the link you share.</p>
+      </aside>
+      {current && (reading
+        ? <Reading chapter={current} number={index + 1} prev={oneshots[index - 1]} next={oneshots[index + 1]} first={oneshots[0]} onPick={pick} onWrite={() => setReading(false)} kinds={ONESHOTS} />
+        : <Desk key={current.id} chapter={current} chapters={oneshots} number={index + 1} api={scoped} first={index === 0} last={index === oneshots.length - 1}
+            onRead={() => setReading(true)} onRemove={() => remove(current)} kinds={ONESHOTS} hints={ONESHOT_HINTS} premise />)}
+    </div>
+  </>)
+}
+
+const ONESHOT_HINTS = { oneshot: { title: 'Oneshot title (say, The Crown Prince\'s Tactician)', body: 'The story, if things had gone another way…' } }
 
 function Beginning({ onAdd }) {
   return (
@@ -158,8 +230,9 @@ const AWAKENING_HINTS = {
 
 // Writing one chapter. It saves itself a moment after I stop typing, when I switch chapters, and on Ctrl + S.
 // Shared with Hope's Peak, which brings its own kinds and hints and has no script beside the page (no onScript).
-export function Desk({ chapter, chapters, number, api, first, last, scriptOpen, onScript, onRead, onRemove, kinds = KINDS, hints = AWAKENING_HINTS }) {
-  const [draft, setDraft] = useState({ title: chapter.title, kind: chapter.kind, body: chapter.body })
+// premise: a oneshot's what-if line, written above its title
+export function Desk({ chapter, chapters, number, api, first, last, scriptOpen, onScript, onRead, onRemove, kinds = KINDS, hints = AWAKENING_HINTS, premise = false }) {
+  const [draft, setDraft] = useState(() => ({ title: chapter.title, kind: chapter.kind, body: chapter.body, ...(premise ? { premise: chapter.premise ?? '' } : {}) }))
   const [state, setState] = useState('saved') // saved · waiting · saving · failed
   const [replacing, setReplacing] = useState(false)
   // What the last replace-all changed, to undo it: kept only until I type or leave this chapter
@@ -226,13 +299,13 @@ export function Desk({ chapter, chapters, number, api, first, last, scriptOpen, 
       onKeyDown={(e) => { if (e.key === 's' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); flush() } }}>
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-display text-xs tracking-[0.3em]" style={{ color: kind.color }}>{kind.mark} {number}</span>
-        <div className="flex rounded-full border border-white/10 p-0.5" role="group" aria-label="What this chapter is">
+        {Object.keys(kinds).length > 1 && <div className="flex rounded-full border border-white/10 p-0.5" role="group" aria-label="What this chapter is">
           {Object.entries(kinds).map(([id, k]) => (
             <button key={id} type="button" onClick={() => set('kind', id)} aria-pressed={draft.kind === id} title={k.hint}
               className={`rounded-full px-3 py-1 font-display text-xs tracking-wide transition ${draft.kind === id ? 'text-[#14100a]' : 'text-lichen/60 hover:text-lichen'}`}
               style={draft.kind === id ? { background: k.color } : undefined}>{k.label}</button>
           ))}
-        </div>
+        </div>}
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <button type="button" className={tool} disabled={first} onClick={() => { flush(); api.move(chapter.id, -1) }} aria-label="Move this chapter earlier">↑</button>
           <button type="button" className={tool} disabled={last} onClick={() => { flush(); api.move(chapter.id, 1) }} aria-label="Move this chapter later">↓</button>
@@ -245,8 +318,12 @@ export function Desk({ chapter, chapters, number, api, first, last, scriptOpen, 
       {replacing && <ReplaceAll chapters={chapters} open={{ id: chapter.id, body: draft.body }} onReplace={replaceEverywhere}
         undo={undo} onUndo={undoReplace} onClose={() => setReplacing(false)} />}
 
+      {premise && (
+        <input value={draft.premise} onChange={(e) => set('premise', e.target.value)} maxLength={300} placeholder="What if… (say, Emmeryn survived the fall)"
+          className="mt-5 w-full bg-transparent text-lg italic text-lichen/80 placeholder:text-lichen/30 focus:outline-none" aria-label="What if" />
+      )}
       <input value={draft.title} onChange={(e) => set('title', e.target.value)} maxLength={160} placeholder={hint.title}
-        className="mt-5 w-full bg-transparent font-display text-2xl font-bold text-white placeholder:text-lichen/30 focus:outline-none sm:text-3xl" aria-label="Chapter title" />
+        className={`${premise ? 'mt-2' : 'mt-5'} w-full bg-transparent font-display text-2xl font-bold text-white placeholder:text-lichen/30 focus:outline-none sm:text-3xl`} aria-label="Chapter title" />
       <textarea value={draft.body} onChange={(e) => set('body', e.target.value)} maxLength={300000}
         placeholder={hint.body}
         className="story-page mt-4 min-h-[60vh] w-full resize-y rounded-xl border border-white/10 bg-black/25 p-4 text-xl leading-relaxed text-lichen placeholder:text-lichen/30 focus:border-white/25 focus:outline-none sm:p-6"

@@ -100,6 +100,7 @@ export function Reading({ chapter, number, prev, next, first, onPick, onWrite, k
         </div>
       </div>
       <h2 ref={(el) => { lines.current.title = el }} className={`mt-4 rounded-lg text-center font-display text-3xl font-bold text-white transition-colors sm:text-4xl ${lit(-1)}`}>{chapter.title || 'Untitled'}</h2>
+      {chapter.premise && <p className="mx-auto mt-2 max-w-[38rem] text-center text-lg italic text-lichen/60">{chapter.premise}</p>}
       <div className="mx-auto mt-8 max-w-[38rem] space-y-5 text-xl leading-relaxed text-lichen/90">
         {paragraphs.length ? paragraphs.map((p, i) => (
           <p key={i} ref={(el) => { lines.current[i] = el }} className={`-mx-3 whitespace-pre-line rounded-lg px-3 transition-colors ${lit(i)}`}>{withItalics(p)}</p>

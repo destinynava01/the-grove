@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { cloud } from './cloud'
 
-// The chapters of a story: { id, story, kind ('canon': follows the game, 'extra': a scene of my own), title, body,
+// The chapters of a story: { id, story, kind ('canon': follows the game, 'extra': a scene of my own, 'oneshot': a
+// what-if outside the story), title, body, premise (a oneshot's what-if line),
 // position, updated_at }. With the Grove's database set up they live in the grove_story table, readable only by the
 // signed-in owner, so they follow me to any device. Without it, they live in this browser.
 
@@ -9,6 +10,10 @@ const LOCAL = 'grove-story'
 const readLocal = () => { try { return JSON.parse(localStorage.getItem(LOCAL) || '[]') } catch { return [] } }
 const writeLocal = (rows) => { try { localStorage.setItem(LOCAL, JSON.stringify(rows)) } catch { /* storage blocked */ } }
 const byPosition = (list) => [...list].sort((a, b) => a.position - b.position)
+// The database not knowing oneshots yet (supabase/grove_story.sql hasn't been run again since they were added)
+const plainly = (message) => (/grove_story_kind_check|premise/.test(message)
+  ? 'Oneshots aren\'t set up in the database yet: run supabase/grove_story.sql again in the Grove\'s database.'
+  : message)
 
 // mode: 'local' (this device), 'cloud' (signed in), 'locked' (database set up, signed out), 'loading'
 export function useStory(session, story) {
@@ -48,7 +53,7 @@ export function useStory(session, story) {
       return row.id
     }
     const { data, error: e } = await cloud.from('grove_story').insert(fresh).select().single()
-    if (e) { setError(e.message); return null }
+    if (e) { setError(plainly(e.message)); return null }
     put((rows) => [...rows, data])
     return data.id
   }, [chapters, mode, put, story])
@@ -58,7 +63,7 @@ export function useStory(session, story) {
     const updated_at = new Date().toISOString()
     if (mode !== 'local') {
       const { error: e } = await cloud.from('grove_story').update({ ...fields, updated_at }).eq('id', id)
-      if (e) { setError(e.message); return false }
+      if (e) { setError(plainly(e.message)); return false }
     }
     put((rows) => rows.map((c) => (c.id === id ? { ...c, ...fields, updated_at } : c)))
     setError('')
@@ -74,13 +79,14 @@ export function useStory(session, story) {
     return true
   }, [mode, put])
 
-  // Swap a chapter with the one before (-1) or after (1)
-  const move = useCallback(async (id, dir) => {
-    const i = chapters.findIndex((c) => c.id === id)
-    const other = chapters[i + dir]
+  // Swap a chapter with the one before (-1) or after (1) in `list` (the chapters, or the oneshots: each moves among
+  // its own kind)
+  const move = useCallback(async (id, dir, list = chapters) => {
+    const i = list.findIndex((c) => c.id === id)
+    const other = list[i + dir]
     if (!other) return
-    const a = { id, position: other.position === chapters[i].position ? chapters[i].position + dir : other.position }
-    const b = { id: other.id, position: chapters[i].position }
+    const a = { id, position: other.position === list[i].position ? list[i].position + dir : other.position }
+    const b = { id: other.id, position: list[i].position }
     if (mode !== 'local') {
       const [r1, r2] = await Promise.all([
         cloud.from('grove_story').update({ position: a.position }).eq('id', a.id),
@@ -110,9 +116,9 @@ export function useStory(session, story) {
   // Swap every exact match of `find` for `replacement` in every chapter's words. `open` holds words newer than the
   // saved ones ({ [id]: body }, for the chapter on the desk). Gives back what each changed chapter said before (for
   // restore, to undo it), or null if a save failed.
-  const replaceAll = useCallback(async (find, replacement, open = {}) => {
+  const replaceAll = useCallback(async (find, replacement, open = {}, list = chapters) => {
     if (!find) return []
-    const changed = chapters.map((c) => ({ id: c.id, body: open[c.id] ?? c.body })).filter((c) => c.body.includes(find))
+    const changed = list.map((c) => ({ id: c.id, body: open[c.id] ?? c.body })).filter((c) => c.body.includes(find))
     const ok = await saveBodies(changed.map((c) => ({ id: c.id, body: c.body.split(find).join(replacement) })))
     return ok ? changed : null
   }, [chapters, saveBodies])
